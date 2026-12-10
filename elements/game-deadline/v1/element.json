@@ -1,0 +1,17 @@
+{
+  "id": "game-deadline",
+  "version": 1,
+  "title": "基于截止时间的倒计时",
+  "kind": "游戏组件",
+  "tags": [
+    "小游戏",
+    "20秒挑战",
+    "计时",
+    "超时结算"
+  ],
+  "summary": "按单调时间计算剩余时间，输入时同时检查截止时间。",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创规格及对应示例代码",
+  "stack": "静态 HTML、CSS、JavaScript"
+}

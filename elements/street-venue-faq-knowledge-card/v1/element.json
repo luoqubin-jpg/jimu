@@ -1,0 +1,24 @@
+{
+  "id": "street-venue-faq-knowledge-card",
+  "version": 1,
+  "title": "知识卡",
+  "kind": "问答导览",
+  "tags": [
+    "展厅",
+    "导览",
+    "问答",
+    "FAQ"
+  ],
+  "summary": "每张卡只描述一个业务主题，包含来源、编号、生效日期与状态",
+  "sources": [
+    {
+      "name": "Microsoft Learn 检索增强生成",
+      "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

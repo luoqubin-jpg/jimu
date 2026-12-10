@@ -1,0 +1,31 @@
+{
+  "id": "reception-content-views",
+  "version": 1,
+  "title": "赛事社区资料与场馆入口",
+  "kind": "业务功能",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "活动介绍",
+    "社区介绍",
+    "场馆问答同步"
+  ],
+  "summary": "把赛事、社区、场馆角色和可核查出处集中成内容模块。介绍页、接待回复和地图共用场馆 ID。日期、票务、入口等字段在移植时由甲方重新确认。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "赛事社区资料与场馆入口",
+      "expected": "修改模拟场馆名与入口后，核对介绍、回复和地图行动指向同一地点。旧赛事信息不得出现在新客户页面。"
+    }
+  ],
+  "source_files": [
+    "src/saig.ts",
+    "src/spu.ts",
+    "src/referenceReplies.ts",
+    "src/components/EventView.vue",
+    "src/components/CommunityView.vue"
+  ]
+}

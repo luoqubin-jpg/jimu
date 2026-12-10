@@ -1,0 +1,34 @@
+{
+  "screen_order": [
+    "填写",
+    "复核",
+    "回执"
+  ],
+  "form": {
+    "title": "老街建筑导览",
+    "fields": [
+      "选择场次",
+      "参加人数"
+    ],
+    "button": "核对登记信息"
+  },
+  "review": {
+    "title": "核对登记信息",
+    "slot": "12 月 19 日 15:00–15:30",
+    "party_size": 2,
+    "actions": [
+      "更改选择",
+      "提交意向"
+    ]
+  },
+  "success": {
+    "title": "意向已登记",
+    "receipt_id": "DEMO-042",
+    "caption": "名额以现场确认结果为准。"
+  },
+  "errors": {
+    "slot": "请选择一个场次。",
+    "party_size": "请输入 1 至 4 人。",
+    "save_failed": "登记暂未保存。你的选择已保留，请重试。"
+  }
+}

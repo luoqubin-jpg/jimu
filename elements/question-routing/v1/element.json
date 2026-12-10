@@ -1,0 +1,30 @@
+{
+  "id": "question-routing",
+  "version": 1,
+  "title": "问题分流",
+  "kind": "问答规则",
+  "tags": [
+    "导览",
+    "问答",
+    "客服",
+    "知识库"
+  ],
+  "summary": "问题分流",
+  "sources": [
+    {
+      "name": "GDS 工程复盘",
+      "url": "https://insidegovuk.blog.gov.uk/2026/05/15/developing-gov-uk-chat-our-data-science-and-ai-engineering-journey/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "GDS 试点复盘",
+      "url": "https://insidegovuk.blog.gov.uk/2026/03/16/5-things-we-learned-testing-gov-uk-chat-an-ai-assistant-for-government/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "依据公开工程复盘编写的中文迁移指令",
+  "stack": "不限"
+}

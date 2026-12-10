@@ -1,0 +1,23 @@
+{
+  "id": "approval-workflow-routing",
+  "version": 1,
+  "title": "分流条件",
+  "kind": "业务流程",
+  "tags": [
+    "审批",
+    "工单",
+    "自动化"
+  ],
+  "summary": "海报数量小于等于 5 自动通过。其它有效请求进入审核",
+  "sources": [
+    {
+      "name": "Microsoft Learn 审批工作流",
+      "url": "https://learn.microsoft.com/en-us/power-automate/modern-approvals",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

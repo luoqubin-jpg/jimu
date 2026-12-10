@@ -1,0 +1,30 @@
+{
+  "id": "event-registration-review",
+  "version": 1,
+  "title": "复核组件",
+  "kind": "页面交互",
+  "tags": [
+    "预约",
+    "活动",
+    "手机",
+    "表单"
+  ],
+  "summary": "显示人能看懂的时段和人数。更改后保留其它值。提交按钮只执行一次请求",
+  "sources": [
+    {
+      "name": "GOV.UK 表单设计",
+      "url": "https://www.gov.uk/service-manual/design/form-structure",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "GOV.UK 提交前复核模式",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

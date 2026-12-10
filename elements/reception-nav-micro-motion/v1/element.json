@@ -1,0 +1,29 @@
+{
+  "id": "reception-nav-micro-motion",
+  "version": 1,
+  "title": "导航滑线与回信微动效",
+  "kind": "动效",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "下面那条线滑过去",
+    "回信展开",
+    "等回复的三点"
+  ],
+  "summary": "导航用当前栏目索引移动指示线，源过渡为 260ms。内容切换位移约 7px，回信进场约 5px，等待点使用有限次数动画。状态文字随真实请求变化，尊重减少动态效果设置。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "导航滑线与回信微动效",
+      "expected": "快速往返切换、键盘焦点及请求完成都核对一次。关闭动效后当前栏目和等待状态仍可识别。"
+    }
+  ],
+  "source_files": [
+    "src/App.vue",
+    "src/style.css",
+    "src/components/WorkspaceView.vue"
+  ]
+}

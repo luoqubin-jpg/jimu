@@ -1,0 +1,149 @@
+{
+  "title": "里份游艺厅",
+  "entry_point": "index.html",
+  "verification": "CHECKS.md",
+  "cases": [
+    {
+      "id": "old-street-hunt@1",
+      "title": "老街寻物",
+      "mode": "hunt",
+      "aliases": [
+        "在图里找东西",
+        "照片找细节",
+        "看线索点目标"
+      ],
+      "summary": "原创街景上的线索寻物，点击热点或文字选项完成三关。",
+      "edit_at": "config.js → hunt",
+      "use": [
+        "game-rounds@1",
+        "game-hotspots@1",
+        "game-score-feedback@1",
+        "game-result-replay@1",
+        "game-theme@1"
+      ]
+    },
+    {
+      "id": "museum-card-sort@1",
+      "title": "文物归档",
+      "mode": "sort",
+      "aliases": [
+        "把卡片按类别分组",
+        "分类小游戏",
+        "给物品归档"
+      ],
+      "summary": "根据材质点选类别，六题逐题给出正误反馈。",
+      "edit_at": "config.js → sort",
+      "use": [
+        "game-rounds@1",
+        "game-card-categories@1",
+        "game-score-feedback@1",
+        "game-result-replay@1",
+        "game-theme@1"
+      ]
+    },
+    {
+      "id": "lantern-tap-game@1",
+      "title": "限时点灯",
+      "mode": "lights",
+      "aliases": [
+        "点亮出现的目标",
+        "20秒小游戏",
+        "越快越好"
+      ],
+      "summary": "20 秒内点击移动目标，结束时显示点亮数量。",
+      "edit_at": "config.js → lights",
+      "use": [
+        "game-deadline@1",
+        "game-score-feedback@1",
+        "game-result-replay@1",
+        "game-theme@1"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "game-rounds@1",
+      "title": "关卡与重试规则",
+      "aliases": [
+        "下一关",
+        "答错再试",
+        "闯关进度"
+      ],
+      "edit_at": "engine.js → createGame / advance",
+      "summary": "数据驱动的逐关状态。配置答错重试或给反馈后推进。",
+      "check": "重复答题每关最多计一次，末关后退出答题态。"
+    },
+    {
+      "id": "game-hotspots@1",
+      "title": "图片百分比热点",
+      "aliases": [
+        "看图寻宝",
+        "点图片找目标",
+        "图片点击区域"
+      ],
+      "edit_at": "config.js → hunt.objects；app.js → hunt",
+      "summary": "使用图片相对中心坐标和宽高百分比，配套文字选项。",
+      "check": "375 像素宽手机上热点与画面匹配，键盘可选文字按钮。"
+    },
+    {
+      "id": "game-card-categories@1",
+      "title": "卡片与类别判定",
+      "aliases": [
+        "卡片分类",
+        "选标签",
+        "用类别分组"
+      ],
+      "edit_at": "config.js → sort；app.js → sort",
+      "summary": "将题库卡片关联到类别 ID，显示正误和正确类别。",
+      "check": "答错显示正确类别，该题不会被第二次计分。"
+    },
+    {
+      "id": "game-deadline@1",
+      "title": "基于截止时间的倒计时",
+      "aliases": [
+        "20秒挑战",
+        "计时",
+        "超时结算"
+      ],
+      "edit_at": "config.js → lights.durationMs；engine.js → tick",
+      "summary": "按单调时间计算剩余时间，输入时同时检查截止时间。",
+      "check": "剩余时间归零后停止计分，重开获得全新截止时间。"
+    },
+    {
+      "id": "game-score-feedback@1",
+      "title": "记分与点击反馈",
+      "aliases": [
+        "分数",
+        "点中反馈",
+        "防重复得分"
+      ],
+      "edit_at": "engine.js → answer；app.js → choose",
+      "summary": "每项有效动作只计一次，并显示及时反馈。",
+      "check": "连续点同一目标只命中一次，错选无分。"
+    },
+    {
+      "id": "game-result-replay@1",
+      "title": "结算与重玩",
+      "aliases": [
+        "结束页",
+        "再玩一局",
+        "通关庆祝"
+      ],
+      "edit_at": "app.js → result / start；theme.css → .stage-result",
+      "summary": "结算信息和庆祝样式独立。重玩重新初始化本局状态。",
+      "check": "再次开局从首题和零分开始，减少动态效果时仍可查看成绩。"
+    },
+    {
+      "id": "game-theme@1",
+      "title": "统一视觉主题",
+      "aliases": [
+        "老街风",
+        "换颜色",
+        "市集主题"
+      ],
+      "edit_at": "theme.css → :root",
+      "summary": "统一主题颜色、圆角、排版与移动端规则。",
+      "check": "替换主题后，触屏操作、焦点和文字可读。"
+    }
+  ]
+}

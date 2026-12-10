@@ -1,0 +1,30 @@
+{
+  "id": "event-registration-design-tokens",
+  "version": 1,
+  "title": "视觉变量",
+  "kind": "页面交互",
+  "tags": [
+    "预约",
+    "活动",
+    "手机",
+    "表单"
+  ],
+  "summary": "使用单列移动布局。背景 #F6F4EE、主文本 #1C2824、主按钮 #15483B、按钮文字 #FFFFFF。间距用 8/16/24 像素，正文 16 像素、标题 28 像素",
+  "sources": [
+    {
+      "name": "GOV.UK 表单设计",
+      "url": "https://www.gov.uk/service-manual/design/form-structure",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "GOV.UK 提交前复核模式",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

@@ -1,0 +1,4 @@
+* text=auto
+# Content hashes pin exact bytes in every versioned catalog entry.
+cases/** -text
+elements/** -text

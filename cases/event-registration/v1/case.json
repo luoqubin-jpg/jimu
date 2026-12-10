@@ -1,0 +1,75 @@
+{
+  "id": "event-registration",
+  "version": 1,
+  "title": "活动意向登记",
+  "kind": "页面交互",
+  "tags": [
+    "预约",
+    "活动",
+    "手机",
+    "表单"
+  ],
+  "summary": "原创赛前练习 · 三状态手机登记页和使用说明",
+  "sources": [
+    {
+      "name": "SAIG 赛事场景背景",
+      "url": "https://www.dlife.love/saig/",
+      "checked_on": "2026-11-28",
+      "note": "赛事背景。练习数据由本案例库编写。"
+    },
+    {
+      "name": "GOV.UK 表单设计",
+      "url": "https://www.gov.uk/service-manual/design/form-structure",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "GOV.UK 提交前复核模式",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "用 375 像素宽的手机视口填写和返回",
+      "expected": "页面不横向溢出，返回保留输入"
+    },
+    {
+      "scenario": "填 5 人或留空时段",
+      "expected": "逐字段提示且不发起保存"
+    },
+    {
+      "scenario": "保存失败后重试",
+      "expected": "保留选择，成功之前无回执，重试也只产生一个登记结果"
+    }
+  ],
+  "deliverable": "三状态手机登记页和使用说明",
+  "use": [
+    {
+      "ref": "event-registration-design-tokens@1",
+      "required": true,
+      "digest": "b4685c977b7ca494989a640337993f9a30b3bdfd89f444826455ac2a84de7edc"
+    },
+    {
+      "ref": "event-registration-form@1",
+      "required": true,
+      "digest": "d5913a46cd7b40ac479802e353988b2790ee48897bf9386af9641eb5a5331504"
+    },
+    {
+      "ref": "event-registration-review@1",
+      "required": true,
+      "digest": "cc36da58a460fe8f243419dc1c8c6f67affb1e1f72ead45530288a0093ecf155"
+    },
+    {
+      "ref": "event-registration-states@1",
+      "required": true,
+      "digest": "3b01a792661701cdabec59503ba91d0ac865ac6991c1cb0d1ba23e544f14386e"
+    },
+    {
+      "ref": "event-registration-interaction@1",
+      "required": true,
+      "digest": "2ec13a2beab84d556a8ae354997b670eaf1fde5d1d41400d16c5a427341b9b14"
+    }
+  ]
+}

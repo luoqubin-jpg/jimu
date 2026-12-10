@@ -1,0 +1,17 @@
+{
+  "id": "game-rounds",
+  "version": 1,
+  "title": "关卡与重试规则",
+  "kind": "游戏组件",
+  "tags": [
+    "小游戏",
+    "下一关",
+    "答错再试",
+    "闯关进度"
+  ],
+  "summary": "数据驱动的逐关状态。配置答错重试或给反馈后推进。",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创规格及对应示例代码",
+  "stack": "静态 HTML、CSS、JavaScript"
+}

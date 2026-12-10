@@ -1,0 +1,31 @@
+{
+  "id": "check-before-submit",
+  "version": 1,
+  "title": "提交前复核与修改",
+  "kind": "业务流程",
+  "tags": [
+    "表单",
+    "预约",
+    "报名",
+    "复核",
+    "手机"
+  ],
+  "summary": "填写后集中复核，可返回改单项，保存成功后显示回执。",
+  "sources": [
+    {
+      "name": "GOV.UK Check Answers",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "GOV.UK 表单结构",
+      "url": "https://www.gov.uk/service-manual/design/form-structure",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "参考公开政府设计模式编写的场景规格",
+  "stack": "不限"
+}

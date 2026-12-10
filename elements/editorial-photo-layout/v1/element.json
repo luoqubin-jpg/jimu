@@ -1,0 +1,31 @@
+{
+  "id": "editorial-photo-layout",
+  "version": 1,
+  "title": "编辑式图文版面",
+  "kind": "视觉布局",
+  "tags": [
+    "展厅",
+    "文旅",
+    "作品集",
+    "手机",
+    "摄影"
+  ],
+  "summary": "窄幅摄影、分层标题、图注和有节奏的留白。",
+  "sources": [
+    {
+      "name": "MERSI 原站",
+      "url": "https://www.mersi-architecture.com/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "设计团队复盘",
+      "url": "https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原站设计分析，使用自己的版式、图片和品牌素材",
+  "stack": "CSS Grid 可实现"
+}

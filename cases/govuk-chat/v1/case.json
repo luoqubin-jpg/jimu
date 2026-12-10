@@ -1,0 +1,77 @@
+{
+  "id": "govuk-chat",
+  "version": 1,
+  "title": "GOV.UK Chat 政务问答案例",
+  "kind": "问答导览",
+  "tags": [
+    "导览",
+    "客服",
+    "知识库",
+    "带出处",
+    "RAG"
+  ],
+  "summary": "GDS 真实项目。面向赛场的中文展厅样例使用模拟资料。",
+  "sources": [
+    {
+      "name": "GDS 工程复盘",
+      "url": "https://insidegovuk.blog.gov.uk/2026/05/15/developing-gov-uk-chat-our-data-science-and-ai-engineering-journey/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "GDS 试点复盘",
+      "url": "https://insidegovuk.blog.gov.uk/2026/03/16/5-things-we-learned-testing-gov-uk-chat-an-ai-assistant-for-government/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "东仓 12 月 19 日 17:15 还能进吗？",
+      "expected": "按入场时间，17:15 仍在入场时段。东仓 17:30 停止入场。[K01]"
+    },
+    {
+      "scenario": "12 月 19 日几点开门？",
+      "expected": "你问的是东仓还是西仓？"
+    },
+    {
+      "scenario": "东仓 12 月 19 日几点停止入场，学生票是 20 元吗？",
+      "expected": "东仓 17:30 停止入场。[K01] 学生票价待确认，请向南门服务台核实。[K03]"
+    },
+    {
+      "scenario": "东仓学生票多少钱？",
+      "expected": "目前没有已确认的学生票价。请向南门服务台核实。[K03]"
+    },
+    {
+      "scenario": "旧公告写东仓 16:30 截止，12 月 19 日以哪个为准？",
+      "expected": "以生效公告为准，东仓 17:30 停止入场。[K01]"
+    },
+    {
+      "scenario": "西仓 12 月 21 日 11 点开放吗？",
+      "expected": "西仓 12 月 21 日的开放时间仍需向活动方确认。"
+    }
+  ],
+  "deliverable": "可加载的问答提示词、经确认的知识卡和验收题",
+  "use": [
+    {
+      "ref": "knowledge-cards@1",
+      "required": true,
+      "digest": "065549384038373d44b744e61ca1f13a57b284f74749780d0738358026b3137d"
+    },
+    {
+      "ref": "question-routing@1",
+      "required": true,
+      "digest": "430d267bab803b3a47c7142e0d7b6d9efa5a86e59542a86dbfa748d630f32bb2"
+    },
+    {
+      "ref": "answer-with-source@1",
+      "required": true,
+      "digest": "595b9a94fe92a3d5dba3b4b1973b297a9fa4f10fa29794652095f67bf51085a7"
+    },
+    {
+      "ref": "faq-acceptance@1",
+      "required": true,
+      "digest": "0c5bdccb1690c04df5e54bdcbd0681d37362d9039e955f6faf414f6849abc7b3"
+    }
+  ]
+}

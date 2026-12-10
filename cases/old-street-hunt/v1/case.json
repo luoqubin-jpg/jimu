@@ -1,0 +1,71 @@
+{
+  "id": "old-street-hunt",
+  "version": 1,
+  "title": "老街寻物",
+  "kind": "小游戏",
+  "tags": [
+    "小游戏",
+    "在图里找东西",
+    "照片找细节",
+    "看线索点目标"
+  ],
+  "summary": "原创街景上的线索寻物，点击热点或文字选项完成三关。",
+  "sources": [
+    {
+      "name": "Hidden Folks 官网",
+      "url": "https://hiddenfolks.com/",
+      "note": "用于拆解一般交互机制",
+      "checked_on": "2026-12-03"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "关卡与重试规则",
+      "expected": "重复答题每关最多计一次，末关后退出答题态。"
+    },
+    {
+      "scenario": "图片百分比热点",
+      "expected": "375 像素宽手机上热点与画面匹配，键盘可选文字按钮。"
+    },
+    {
+      "scenario": "记分与点击反馈",
+      "expected": "连续点同一目标只命中一次，错选无分。"
+    },
+    {
+      "scenario": "结算与重玩",
+      "expected": "再次开局从首题和零分开始，减少动态效果时仍可查看成绩。"
+    },
+    {
+      "scenario": "统一视觉主题",
+      "expected": "替换主题后，触屏操作、焦点和文字可读。"
+    }
+  ],
+  "deliverable": "可运行浏览器游戏、参数和验收步骤",
+  "use": [
+    {
+      "ref": "game-rounds@1",
+      "required": true,
+      "digest": "c789d26bed8ce7a0b61ee05bc3cac5b71c2c445c0256b288d227cd90786e8375"
+    },
+    {
+      "ref": "game-hotspots@1",
+      "required": true,
+      "digest": "7d693738576955d6df4b14ab9829635b769dfc281a6b83c6834f38da38a14731"
+    },
+    {
+      "ref": "game-score-feedback@1",
+      "required": true,
+      "digest": "5648d117236643cea2352211d67a07fc97470cb95e5c915838622c40b3f2cf8d"
+    },
+    {
+      "ref": "game-result-replay@1",
+      "required": true,
+      "digest": "df997a547323897d681f9624887bc64f2ca6374b4c37416a5ff1ccc1b1efca81"
+    },
+    {
+      "ref": "game-theme@1",
+      "required": true,
+      "digest": "9b57af473d4feed960b916d383af5c6b85d111220c413ff21393488a7f80384f"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "bento-service-grid",
+  "version": 1,
+  "title": "主卡与辅助卡网格",
+  "kind": "视觉布局",
+  "tags": [
+    "首页",
+    "服务导航",
+    "活动",
+    "手机",
+    "卡片"
+  ],
+  "summary": "不等宽卡片组织入口，主卡表达用户当前最重要的行动。",
+  "sources": [
+    {
+      "name": "Magic UI 演示",
+      "url": "https://magicui.design/docs/components/bento-grid",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "项目与许可",
+      "url": "https://github.com/magicuidesign/magicui",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "结构参考。采用项目代码时保留适用许可，示例素材单独核对",
+  "stack": "CSS Grid 或 React 与 Tailwind"
+}

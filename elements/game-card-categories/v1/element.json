@@ -1,0 +1,17 @@
+{
+  "id": "game-card-categories",
+  "version": 1,
+  "title": "卡片与类别判定",
+  "kind": "游戏组件",
+  "tags": [
+    "小游戏",
+    "卡片分类",
+    "选标签",
+    "用类别分组"
+  ],
+  "summary": "将题库卡片关联到类别 ID，显示正误和正确类别。",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创规格及对应示例代码",
+  "stack": "静态 HTML、CSS、JavaScript"
+}

@@ -1,0 +1,42 @@
+{
+  "restock": [
+    {
+      "sku": "B01",
+      "name": "鲜肉包",
+      "on_hand": 8,
+      "order_qty": 22
+    },
+    {
+      "sku": "B05",
+      "name": "烧麦",
+      "on_hand": 0,
+      "order_qty": 10
+    }
+  ],
+  "no_restock_skus": [
+    "B02"
+  ],
+  "exceptions": [
+    {
+      "row": 3,
+      "sku": "B03",
+      "reason": "现存量缺失"
+    },
+    {
+      "row": 4,
+      "sku": "B04",
+      "reason": "SKU 重复"
+    },
+    {
+      "row": 5,
+      "sku": "B04",
+      "reason": "SKU 重复"
+    }
+  ],
+  "row_counts": {
+    "read": 6,
+    "restock": 2,
+    "no_restock": 1,
+    "exceptions": 3
+  }
+}

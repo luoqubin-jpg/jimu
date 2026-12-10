@@ -1,0 +1,32 @@
+{
+  "id": "reception-atlas-art",
+  "version": 1,
+  "title": "手绘地图与地标层次",
+  "kind": "视觉风格",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "画报地图",
+    "手绘底图",
+    "武汉地标风格"
+  ],
+  "summary": "把水域、道路等底图放在 Canvas 层，把地标插画、路线、标注与交互件放在上层。沿江河建立视觉主轴。用选中、经过、路线重叠和视口状态决定地标层次与标签避让。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "手绘地图与地标层次",
+      "expected": "缩放并选中江边地标，核对水陆关系、站点和路线。显示低精度底图时保留图例和来源说明。"
+    }
+  ],
+  "source_files": [
+    "src/components/MapBackdrop.vue",
+    "src/components/MapArtwork.vue",
+    "src/components/MapMarker.vue",
+    "src/mock/mapBackdrop.ts",
+    "src/mock/mapIllustrations.ts",
+    "public/art/osm-source.txt"
+  ]
+}

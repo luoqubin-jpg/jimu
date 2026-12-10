@@ -1,0 +1,31 @@
+{
+  "id": "reception-multiday",
+  "version": 1,
+  "title": "多日行程与地图同步",
+  "kind": "业务功能",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "安排两日游",
+    "按天看路线",
+    "预算和停留时间"
+  ],
+  "summary": "抽取用户指定地点、天数和顺序。每个行程站点含日期组、地点、时段和估算费用。选中日期统一控制停靠点列表、路线与细节。时间和预算口径要写明，换城市时替换地点词表、推荐行程和数字规则。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "多日行程与地图同步",
+      "expected": "输入「第一天黄鹤楼、粮道街，第二天武大、东湖」，核对四处的分日和顺序。切换日期时，地图和详情同时更新。"
+    }
+  ],
+  "source_files": [
+    "src/itineraryRequest.ts",
+    "src/services/ai.ts",
+    "src/receptionContract.ts",
+    "src/components/WorkspaceView.vue",
+    "src/components/TripJournal.vue"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "modal-detail",
+  "version": 1,
+  "title": "有焦点管理的详情弹窗",
+  "kind": "组件交互",
+  "tags": [
+    "弹窗",
+    "详情",
+    "展品",
+    "键盘",
+    "手机"
+  ],
+  "summary": "在当前页面展示简短详情并可靠返回。",
+  "sources": [
+    {
+      "name": "Radix Dialog 示例",
+      "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "Radix MIT 许可",
+      "url": "https://github.com/radix-ui/primitives/blob/main/LICENSE",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "本地规格，采用 Radix 代码时遵循项目许可",
+  "stack": "HTML dialog 或 Radix Dialog"
+}

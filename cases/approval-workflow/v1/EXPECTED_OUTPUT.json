@@ -1,0 +1,28 @@
+{
+  "states": {
+    "R101": "approved",
+    "R102": "approved",
+    "R103": "invalid",
+    "R104": "rejected"
+  },
+  "review_queues": [
+    "R102",
+    "R104"
+  ],
+  "decisions": {
+    "R101": "自动通过",
+    "R102": "人工通过",
+    "R104": "本周物料不足"
+  },
+  "ignored_duplicate_events": [
+    "E1"
+  ],
+  "blocked_events": {
+    "E3": "角色无审核权限"
+  },
+  "result_notifications": [
+    "R101",
+    "R102",
+    "R104"
+  ]
+}

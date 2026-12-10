@@ -1,0 +1,24 @@
+{
+  "id": "shop-promo-poster",
+  "version": 1,
+  "title": "海报",
+  "kind": "内容创作",
+  "tags": [
+    "短视频",
+    "宣传",
+    "海报",
+    "AIGC"
+  ],
+  "summary": "标题、商品主体、活动价、时段与到店行动五层。成品复核同一事实表",
+  "sources": [
+    {
+      "name": "Google Ads 视频创意 ABCD 原则",
+      "url": "https://support.google.com/google-ads/answer/14783551?hl=en",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

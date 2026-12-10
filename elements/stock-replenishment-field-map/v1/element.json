@@ -1,0 +1,16 @@
+{
+  "id": "stock-replenishment-field-map",
+  "version": 1,
+  "title": "字段映射",
+  "kind": "表格处理",
+  "tags": [
+    "补货",
+    "盘点",
+    "数据校验"
+  ],
+  "summary": "保留商品唯一键、现存量、预警线、目标库存四类字段。只映射已确认的列",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

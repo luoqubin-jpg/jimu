@@ -1,0 +1,32 @@
+{
+  "id": "reception-answer-contract",
+  "version": 1,
+  "title": "结构化接待回复与来源",
+  "kind": "业务功能",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "接模型",
+    "本地演示",
+    "回答附来源",
+    "断网问答"
+  ],
+  "summary": "将固定资料回复、本地演示和联网服务作为明确模式。接口输入为问题、条件和历史，输出为文本、可选结构化行程、来源和检索状态。联网材料由服务端筛选和编号，来源链接以服务器实际结果为准。密钥从服务端配置读取。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "结构化接待回复与来源",
+      "expected": "分别测试缺配置、正常回复、检索失败及模型输出格式错误。显示真实状态，来源可追溯，未经校验的行程不得进入地图。"
+    }
+  ],
+  "source_files": [
+    "src/services/ai.ts",
+    "src/receptionContract.ts",
+    "server/reception.ts",
+    "server/search.ts",
+    "src/referenceReplies.ts"
+  ]
+}

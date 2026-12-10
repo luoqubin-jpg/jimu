@@ -1,0 +1,17 @@
+{
+  "id": "game-result-replay",
+  "version": 1,
+  "title": "结算与重玩",
+  "kind": "游戏组件",
+  "tags": [
+    "小游戏",
+    "结束页",
+    "再玩一局",
+    "通关庆祝"
+  ],
+  "summary": "结算信息和庆祝样式独立。重玩重新初始化本局状态。",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创规格及对应示例代码",
+  "stack": "静态 HTML、CSS、JavaScript"
+}

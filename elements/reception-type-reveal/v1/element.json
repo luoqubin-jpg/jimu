@@ -1,0 +1,28 @@
+{
+  "id": "reception-type-reveal",
+  "version": 1,
+  "title": "封面竖排逐字显现",
+  "kind": "动效",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "字一个个浮出来",
+    "标题错峰显现",
+    "封面进场"
+  ],
+  "summary": "只为封面的问候和城市名设置逐字短位移。源项目字符位移 8px、动画 620ms。问候和城市名各自设置开始时刻与字间隔，介绍及进入按钮随后出现。动画在允许动态效果时启用。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "封面竖排逐字显现",
+      "expected": "快速进入也能操作。逐字出现时朗读名称完整；减少动态效果时标题、介绍和入口直接可见。"
+    }
+  ],
+  "source_files": [
+    "src/components/HomeView.vue",
+    "src/style.css"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "events": [
+    {
+      "event_id": "E1",
+      "action": "submit",
+      "request_id": "R101",
+      "category": "poster",
+      "quantity": 5
+    },
+    {
+      "event_id": "E1",
+      "action": "submit",
+      "request_id": "R101",
+      "category": "poster",
+      "quantity": 5
+    },
+    {
+      "event_id": "E2",
+      "action": "submit",
+      "request_id": "R102",
+      "category": "stand",
+      "quantity": 2
+    },
+    {
+      "event_id": "E3",
+      "action": "approve",
+      "request_id": "R102",
+      "role": "requester"
+    },
+    {
+      "event_id": "E4",
+      "action": "approve",
+      "request_id": "R102",
+      "role": "review"
+    },
+    {
+      "event_id": "E5",
+      "action": "submit",
+      "request_id": "R103",
+      "category": "poster",
+      "quantity": 0
+    },
+    {
+      "event_id": "E6",
+      "action": "submit",
+      "request_id": "R104",
+      "category": "poster",
+      "quantity": 6
+    },
+    {
+      "event_id": "E7",
+      "action": "reject",
+      "request_id": "R104",
+      "role": "review",
+      "reason": "本周物料不足"
+    }
+  ]
+}

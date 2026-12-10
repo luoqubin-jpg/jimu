@@ -1,0 +1,31 @@
+{
+  "id": "reception-host-identity",
+  "version": 1,
+  "title": "接待角色与书信对话",
+  "kind": "视觉风格",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "小江头像",
+    "形象吉祥物",
+    "信件式对话"
+  ],
+  "summary": "同一个角色出现在封面、快速回到接待的按钮和助手回信头像。辅助形象与动作由文字描述，问候、来信、回信和资料来源用统一语气与组件。头像裁切采用独立容器，允许替换角色素材。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "接待角色与书信对话",
+      "expected": "换成甲方授权角色后检查三个入口的裁切和角色名，问答、来源、等待及返回入口都能独立使用。"
+    }
+  ],
+  "source_files": [
+    "src/components/BrandMark.vue",
+    "src/components/HomeView.vue",
+    "src/components/WorkspaceView.vue",
+    "src/style.css",
+    "public/art/xiaojiang-front.webp"
+  ]
+}

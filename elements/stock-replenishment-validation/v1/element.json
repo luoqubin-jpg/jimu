@@ -1,0 +1,16 @@
+{
+  "id": "stock-replenishment-validation",
+  "version": 1,
+  "title": "数据校验",
+  "kind": "表格处理",
+  "tags": [
+    "补货",
+    "盘点",
+    "数据校验"
+  ],
+  "summary": "空值、负数、非整数、目标低于预警线均进入异常清单。重复 SKU 的所有行均待人工确认",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

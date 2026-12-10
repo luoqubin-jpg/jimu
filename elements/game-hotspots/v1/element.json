@@ -1,0 +1,17 @@
+{
+  "id": "game-hotspots",
+  "version": 1,
+  "title": "图片百分比热点",
+  "kind": "游戏组件",
+  "tags": [
+    "小游戏",
+    "看图寻宝",
+    "点图片找目标",
+    "图片点击区域"
+  ],
+  "summary": "使用图片相对中心坐标和宽高百分比，配套文字选项。",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创规格及对应示例代码",
+  "stack": "静态 HTML、CSS、JavaScript"
+}

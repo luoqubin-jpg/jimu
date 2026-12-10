@@ -1,0 +1,69 @@
+{
+  "id": "shop-promo",
+  "version": 1,
+  "title": "小店 15 秒短片与海报",
+  "kind": "内容创作",
+  "tags": [
+    "短视频",
+    "宣传",
+    "海报",
+    "AIGC"
+  ],
+  "summary": "原创赛前练习 · 分镜、字幕和配套海报文案",
+  "sources": [
+    {
+      "name": "SAIG 赛事场景背景",
+      "url": "https://www.dlife.love/saig/",
+      "checked_on": "2026-11-28",
+      "note": "赛事背景。练习数据由本案例库编写。"
+    },
+    {
+      "name": "Google Ads 视频创意 ABCD 原则",
+      "url": "https://support.google.com/google-ads/answer/14783551?hl=en",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "按分镜顺序检查时间段",
+      "expected": "镜头无断点重叠，最后一镜结束在 15 秒"
+    },
+    {
+      "scenario": "把视频字幕和海报对照事实表",
+      "expected": "店名、商品名、价格、日期、时间段相同"
+    },
+    {
+      "scenario": "静音用手机检查",
+      "expected": "能看到商品、优惠、适用时段和行动指令"
+    }
+  ],
+  "deliverable": "分镜、字幕和配套海报文案",
+  "use": [
+    {
+      "ref": "shop-promo-brand@1",
+      "required": true,
+      "digest": "b9ff8cbcedd504f281ced850614c340808604986cd69de23d6f0864bc5876227"
+    },
+    {
+      "ref": "shop-promo-shots@1",
+      "required": true,
+      "digest": "cb334b2173f72369c90cecff7cbda0201d2a506d5442afe969cef14f32327d44"
+    },
+    {
+      "ref": "shop-promo-subtitles@1",
+      "required": true,
+      "digest": "45ce1d6c6fec655e9f17201ad7ac33245acd99f68996dd4cee02c6ab9ae4704d"
+    },
+    {
+      "ref": "shop-promo-poster@1",
+      "required": true,
+      "digest": "c5dcb2a89dc304d2fa7eea208cdfa756fdbdadb63417e7013413b058630aa0cd"
+    },
+    {
+      "ref": "shop-promo-asset-fallback@1",
+      "required": true,
+      "digest": "4a32f7bc6161a060a78bdf5fe48d0911fdd1d09f589e5b634281353059fb46b2"
+    }
+  ]
+}

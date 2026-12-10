@@ -1,0 +1,31 @@
+{
+  "id": "reception-map-engine",
+  "version": 1,
+  "title": "城市地图共用视图与标记联动",
+  "kind": "业务功能",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "交互地图",
+    "点击定位",
+    "两边联动"
+  ],
+  "summary": "独立城市地图和接待页内嵌地图共用组件。用稳定地点 ID 连接地标、章节卡、到访提示和地图选择。用同一投影定位底图、标记和路线，缩放与拖动受插画范围约束。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "城市地图共用视图与标记联动",
+      "expected": "键盘选地点，核对标记和详情联动。缩放后拖到四边，视窗仍在图幅内。独立模式和内嵌模式切换正常。"
+    }
+  ],
+  "source_files": [
+    "src/components/ExploreView.vue",
+    "src/components/MapMarker.vue",
+    "src/components/CityTimeline.vue",
+    "src/mock/mapGeometry.ts",
+    "src/mock/mapLayout.ts"
+  ]
+}

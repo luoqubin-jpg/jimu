@@ -1,0 +1,47 @@
+{
+  "stock_rows": [
+    {
+      "sku": "B01",
+      "name": "鲜肉包",
+      "on_hand": 8,
+      "threshold": 10,
+      "target": 30
+    },
+    {
+      "sku": "B02",
+      "name": "豆沙包",
+      "on_hand": 10,
+      "threshold": 10,
+      "target": 25
+    },
+    {
+      "sku": "B03",
+      "name": "菜包",
+      "on_hand": null,
+      "threshold": 8,
+      "target": 18
+    },
+    {
+      "sku": "B04",
+      "name": "花卷",
+      "on_hand": 2,
+      "threshold": 6,
+      "target": 12
+    },
+    {
+      "sku": "B04",
+      "name": "花卷",
+      "on_hand": 3,
+      "threshold": 6,
+      "target": 12
+    },
+    {
+      "sku": "B05",
+      "name": "烧麦",
+      "on_hand": 0,
+      "threshold": 4,
+      "target": 10
+    }
+  ],
+  "unit": "个"
+}

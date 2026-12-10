@@ -1,0 +1,17 @@
+{
+  "id": "game-score-feedback",
+  "version": 1,
+  "title": "记分与点击反馈",
+  "kind": "游戏组件",
+  "tags": [
+    "小游戏",
+    "分数",
+    "点中反馈",
+    "防重复得分"
+  ],
+  "summary": "每项有效动作只计一次，并显示及时反馈。",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创规格及对应示例代码",
+  "stack": "静态 HTML、CSS、JavaScript"
+}

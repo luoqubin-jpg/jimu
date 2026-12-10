@@ -1,0 +1,15 @@
+{
+  "brand": "纸巷茶铺",
+  "product": "桂花乌龙",
+  "price_cny": 12,
+  "hours": "14:00–17:00",
+  "date_text": "12 月 19 日",
+  "location": "模拟街区东门 6 号",
+  "direction": "到店点桂花乌龙",
+  "available_assets": [
+    "商品正面照",
+    "倒茶手部近景",
+    "门头照"
+  ],
+  "duration_seconds": 15
+}

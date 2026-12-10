@@ -1,0 +1,16 @@
+{
+  "id": "stock-replenishment-reorder-rule",
+  "version": 1,
+  "title": "预警与补货",
+  "kind": "表格处理",
+  "tags": [
+    "补货",
+    "盘点",
+    "数据校验"
+  ],
+  "summary": "现存量严格小于预警线时才触发。补货量取目标库存减现存量",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

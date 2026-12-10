@@ -1,0 +1,23 @@
+{
+  "id": "approval-workflow-state-table",
+  "version": 1,
+  "title": "状态与权限",
+  "kind": "业务流程",
+  "tags": [
+    "审批",
+    "工单",
+    "自动化"
+  ],
+  "summary": "合法流转为 submitted→approved 或 submitted→pending_review→approved/rejected。无效请求记 invalid。只有 review 角色能作人工决定",
+  "sources": [
+    {
+      "name": "Microsoft Learn 审批工作流",
+      "url": "https://learn.microsoft.com/en-us/power-automate/modern-approvals",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

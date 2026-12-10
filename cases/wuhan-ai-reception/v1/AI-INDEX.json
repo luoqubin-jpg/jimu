@@ -1,0 +1,243 @@
+{
+  "case": "wuhan-ai-reception@1",
+  "title": "武汉城市 AI 接待员",
+  "summary": "武汉城市导览、赛事资料、接待工作台与路线规划合为一体。视觉采用武汉旅行画报的纸纹、竖题、地图与克制动效。",
+  "elements": [
+    {
+      "id": "reception-workspace@1",
+      "title": "接待工作台与会话重置",
+      "kind": "业务功能",
+      "aliases": [
+        "对话加地图",
+        "重新规划",
+        "换栏目保留状态"
+      ],
+      "load": "elements/reception-workspace/LOAD.md",
+      "checks": "elements/reception-workspace/CHECKS.md",
+      "source_files": [
+        "src/App.vue",
+        "src/components/WorkspaceView.vue",
+        "src/components/MessageInput.vue"
+      ]
+    },
+    {
+      "id": "reception-answer-contract@1",
+      "title": "结构化接待回复与来源",
+      "kind": "业务功能",
+      "aliases": [
+        "接模型",
+        "本地演示",
+        "回答附来源",
+        "断网问答"
+      ],
+      "load": "elements/reception-answer-contract/LOAD.md",
+      "checks": "elements/reception-answer-contract/CHECKS.md",
+      "source_files": [
+        "src/services/ai.ts",
+        "src/receptionContract.ts",
+        "server/reception.ts",
+        "server/search.ts",
+        "src/referenceReplies.ts"
+      ]
+    },
+    {
+      "id": "reception-multiday@1",
+      "title": "多日行程与地图同步",
+      "kind": "业务功能",
+      "aliases": [
+        "安排两日游",
+        "按天看路线",
+        "预算和停留时间"
+      ],
+      "load": "elements/reception-multiday/LOAD.md",
+      "checks": "elements/reception-multiday/CHECKS.md",
+      "source_files": [
+        "src/itineraryRequest.ts",
+        "src/services/ai.ts",
+        "src/receptionContract.ts",
+        "src/components/WorkspaceView.vue",
+        "src/components/TripJournal.vue"
+      ]
+    },
+    {
+      "id": "reception-map-engine@1",
+      "title": "城市地图共用视图与标记联动",
+      "kind": "业务功能",
+      "aliases": [
+        "交互地图",
+        "点击定位",
+        "两边联动"
+      ],
+      "load": "elements/reception-map-engine/LOAD.md",
+      "checks": "elements/reception-map-engine/CHECKS.md",
+      "source_files": [
+        "src/components/ExploreView.vue",
+        "src/components/MapMarker.vue",
+        "src/components/CityTimeline.vue",
+        "src/mock/mapGeometry.ts",
+        "src/mock/mapLayout.ts"
+      ]
+    },
+    {
+      "id": "reception-walking-evidence@1",
+      "title": "步行导航与离线示意分层",
+      "kind": "业务功能",
+      "aliases": [
+        "高德路线",
+        "离线步行示意",
+        "入口待确认"
+      ],
+      "load": "elements/reception-walking-evidence/LOAD.md",
+      "checks": "elements/reception-walking-evidence/CHECKS.md",
+      "source_files": [
+        "src/components/ItineraryRoutes.vue",
+        "src/components/WalkingDirections.vue",
+        "src/services/amap.ts",
+        "src/mock/routeGeometry.ts",
+        "server/amap.ts",
+        "public/art/osm-source.txt"
+      ]
+    },
+    {
+      "id": "reception-content-views@1",
+      "title": "赛事社区资料与场馆入口",
+      "kind": "业务功能",
+      "aliases": [
+        "活动介绍",
+        "社区介绍",
+        "场馆问答同步"
+      ],
+      "load": "elements/reception-content-views/LOAD.md",
+      "checks": "elements/reception-content-views/CHECKS.md",
+      "source_files": [
+        "src/saig.ts",
+        "src/spu.ts",
+        "src/referenceReplies.ts",
+        "src/components/EventView.vue",
+        "src/components/CommunityView.vue"
+      ]
+    },
+    {
+      "id": "reception-paper-theme@1",
+      "title": "武汉画报色板与纸张质感",
+      "kind": "视觉风格",
+      "aliases": [
+        "纸感",
+        "复古旅行画报",
+        "武汉那套配色"
+      ],
+      "load": "elements/reception-paper-theme/LOAD.md",
+      "checks": "elements/reception-paper-theme/CHECKS.md",
+      "source_files": [
+        "src/style.css",
+        "public/art/print-stock.png"
+      ]
+    },
+    {
+      "id": "reception-vertical-cover@1",
+      "title": "竖排城市画报封面",
+      "kind": "视觉布局",
+      "aliases": [
+        "竖着写标题",
+        "城市海报首页",
+        "图左字右"
+      ],
+      "load": "elements/reception-vertical-cover/LOAD.md",
+      "checks": "elements/reception-vertical-cover/CHECKS.md",
+      "source_files": [
+        "src/components/HomeView.vue",
+        "public/art/wuhan-bridge-print.webp",
+        "public/art/print-stock.png"
+      ]
+    },
+    {
+      "id": "reception-host-identity@1",
+      "title": "接待角色与书信对话",
+      "kind": "视觉风格",
+      "aliases": [
+        "小江头像",
+        "形象吉祥物",
+        "信件式对话"
+      ],
+      "load": "elements/reception-host-identity/LOAD.md",
+      "checks": "elements/reception-host-identity/CHECKS.md",
+      "source_files": [
+        "src/components/BrandMark.vue",
+        "src/components/HomeView.vue",
+        "src/components/WorkspaceView.vue",
+        "src/style.css",
+        "public/art/xiaojiang-front.webp"
+      ]
+    },
+    {
+      "id": "reception-atlas-art@1",
+      "title": "手绘地图与地标层次",
+      "kind": "视觉风格",
+      "aliases": [
+        "画报地图",
+        "手绘底图",
+        "武汉地标风格"
+      ],
+      "load": "elements/reception-atlas-art/LOAD.md",
+      "checks": "elements/reception-atlas-art/CHECKS.md",
+      "source_files": [
+        "src/components/MapBackdrop.vue",
+        "src/components/MapArtwork.vue",
+        "src/components/MapMarker.vue",
+        "src/mock/mapBackdrop.ts",
+        "src/mock/mapIllustrations.ts",
+        "public/art/osm-source.txt"
+      ]
+    },
+    {
+      "id": "reception-type-reveal@1",
+      "title": "封面竖排逐字显现",
+      "kind": "动效",
+      "aliases": [
+        "字一个个浮出来",
+        "标题错峰显现",
+        "封面进场"
+      ],
+      "load": "elements/reception-type-reveal/LOAD.md",
+      "checks": "elements/reception-type-reveal/CHECKS.md",
+      "source_files": [
+        "src/components/HomeView.vue",
+        "src/style.css"
+      ]
+    },
+    {
+      "id": "reception-nav-micro-motion@1",
+      "title": "导航滑线与回信微动效",
+      "kind": "动效",
+      "aliases": [
+        "下面那条线滑过去",
+        "回信展开",
+        "等回复的三点"
+      ],
+      "load": "elements/reception-nav-micro-motion/LOAD.md",
+      "checks": "elements/reception-nav-micro-motion/CHECKS.md",
+      "source_files": [
+        "src/App.vue",
+        "src/style.css",
+        "src/components/WorkspaceView.vue"
+      ]
+    },
+    {
+      "id": "reception-map-motion@1",
+      "title": "地图镜头与路线绘制",
+      "kind": "动效",
+      "aliases": [
+        "地图平滑飞过去",
+        "路线逐段画出来",
+        "地标展开"
+      ],
+      "load": "elements/reception-map-motion/LOAD.md",
+      "checks": "elements/reception-map-motion/CHECKS.md",
+      "source_files": [
+        "src/components/ExploreView.vue",
+        "src/components/MapMarker.vue",
+        "src/components/CityTimeline.vue"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "reception-paper-theme",
+  "version": 1,
+  "title": "武汉画报色板与纸张质感",
+  "kind": "视觉风格",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "纸感",
+    "复古旅行画报",
+    "武汉那套配色"
+  ],
+  "summary": "使用暖纸底、深墨字，江河蓝用于地图，砖红用于动作与选中状态，暖金用于视觉重点。标题用中文衬线字，正文用无衬线字。纸张肌理用作背景，控制强度以保持对比。优先读取同目录 TOKENS.css 与 TOKENS.json。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "武汉画报色板与纸张质感",
+      "expected": "换品牌色后检查主按钮、聚焦轮廓、标签选中态和路线图例。缺纸纹时，纯色底仍应清晰。"
+    }
+  ],
+  "source_files": [
+    "src/style.css",
+    "public/art/print-stock.png"
+  ]
+}

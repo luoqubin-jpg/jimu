@@ -1,0 +1,24 @@
+{
+  "id": "shop-promo-subtitles",
+  "version": 1,
+  "title": "字幕",
+  "kind": "内容创作",
+  "tags": [
+    "短视频",
+    "宣传",
+    "海报",
+    "AIGC"
+  ],
+  "summary": "逐镜提供可编辑的字幕与时间。关键文字后期叠加并在手机上检查",
+  "sources": [
+    {
+      "name": "Google Ads 视频创意 ABCD 原则",
+      "url": "https://support.google.com/google-ads/answer/14783551?hl=en",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

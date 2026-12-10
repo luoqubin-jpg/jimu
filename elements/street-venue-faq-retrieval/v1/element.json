@@ -1,0 +1,24 @@
+{
+  "id": "street-venue-faq-retrieval",
+  "version": 1,
+  "title": "检索与版本",
+  "kind": "问答导览",
+  "tags": [
+    "展厅",
+    "导览",
+    "问答",
+    "FAQ"
+  ],
+  "summary": "仅选择适用且已生效的卡片。遇到同一主题的冲突资料时按已确认版本规则处理，仍有冲突交人工",
+  "sources": [
+    {
+      "name": "Microsoft Learn 检索增强生成",
+      "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

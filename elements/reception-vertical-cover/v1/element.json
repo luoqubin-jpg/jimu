@@ -1,0 +1,29 @@
+{
+  "id": "reception-vertical-cover",
+  "version": 1,
+  "title": "竖排城市画报封面",
+  "kind": "视觉布局",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "竖着写标题",
+    "城市海报首页",
+    "图左字右"
+  ],
+  "summary": "桌面以大图、竖排标题和角色介绍构成画报，宽度约 1.54 比 1。主标题分成短问候与更大的城市名，留一处进入按钮。手机上主图占第一行，下方短介绍与竖题并排。竖排标题保留可读的完整朗读标签。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "竖排城市画报封面",
+      "expected": "宽屏与 375 像素下检查标题、主图和唯一主要入口。更换城市名后检查字数变化，标点与正文没有挤压操作入口。"
+    }
+  ],
+  "source_files": [
+    "src/components/HomeView.vue",
+    "public/art/wuhan-bridge-print.webp",
+    "public/art/print-stock.png"
+  ]
+}

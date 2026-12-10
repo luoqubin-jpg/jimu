@@ -1,0 +1,1347 @@
+{
+  "schema": 1,
+  "instructions": "AGENTS.md",
+  "cases": [
+    {
+      "ref": "approval-workflow@1",
+      "title": "活动物料审批",
+      "kind": "业务流程",
+      "tags": [
+        "审批",
+        "工单",
+        "自动化"
+      ],
+      "summary": "原创赛前练习 · 审批状态表、通知记录和可试流程",
+      "load": "cases/approval-workflow/v1/LOAD.md",
+      "checks": "cases/approval-workflow/v1/CHECKS.md",
+      "deliverable": "审批状态表、通知记录和可试流程",
+      "use": [
+        {
+          "ref": "approval-workflow-request@1",
+          "required": true
+        },
+        {
+          "ref": "approval-workflow-routing@1",
+          "required": true
+        },
+        {
+          "ref": "approval-workflow-state-table@1",
+          "required": true
+        },
+        {
+          "ref": "approval-workflow-event-log@1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "ref": "event-registration@1",
+      "title": "活动意向登记",
+      "kind": "页面交互",
+      "tags": [
+        "预约",
+        "活动",
+        "手机",
+        "表单"
+      ],
+      "summary": "原创赛前练习 · 三状态手机登记页和使用说明",
+      "load": "cases/event-registration/v1/LOAD.md",
+      "checks": "cases/event-registration/v1/CHECKS.md",
+      "deliverable": "三状态手机登记页和使用说明",
+      "use": [
+        {
+          "ref": "event-registration-design-tokens@1",
+          "required": true
+        },
+        {
+          "ref": "event-registration-form@1",
+          "required": true
+        },
+        {
+          "ref": "event-registration-review@1",
+          "required": true
+        },
+        {
+          "ref": "event-registration-states@1",
+          "required": true
+        },
+        {
+          "ref": "event-registration-interaction@1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "ref": "govuk-chat@1",
+      "title": "GOV.UK Chat 政务问答案例",
+      "kind": "问答导览",
+      "tags": [
+        "导览",
+        "客服",
+        "知识库",
+        "带出处",
+        "RAG"
+      ],
+      "summary": "GDS 真实项目。面向赛场的中文展厅样例使用模拟资料。",
+      "load": "cases/govuk-chat/v1/LOAD.md",
+      "checks": "cases/govuk-chat/v1/CHECKS.md",
+      "deliverable": "可加载的问答提示词、经确认的知识卡和验收题",
+      "use": [
+        {
+          "ref": "knowledge-cards@1",
+          "required": true
+        },
+        {
+          "ref": "question-routing@1",
+          "required": true
+        },
+        {
+          "ref": "answer-with-source@1",
+          "required": true
+        },
+        {
+          "ref": "faq-acceptance@1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "ref": "lantern-tap-game@1",
+      "title": "限时点灯",
+      "kind": "小游戏",
+      "tags": [
+        "小游戏",
+        "点亮出现的目标",
+        "20秒小游戏",
+        "越快越好"
+      ],
+      "summary": "20 秒内点击移动目标，结束时显示点亮数量。",
+      "load": "cases/lantern-tap-game/v1/LOAD.md",
+      "checks": "cases/lantern-tap-game/v1/CHECKS.md",
+      "deliverable": "可运行浏览器游戏、参数和验收步骤",
+      "use": [
+        {
+          "ref": "game-deadline@1",
+          "required": true
+        },
+        {
+          "ref": "game-score-feedback@1",
+          "required": true
+        },
+        {
+          "ref": "game-result-replay@1",
+          "required": true
+        },
+        {
+          "ref": "game-theme@1",
+          "required": true
+        }
+      ],
+      "demo": "cases/old-street-hunt/v1/play/index.html"
+    },
+    {
+      "ref": "museum-card-sort@1",
+      "title": "文物归档",
+      "kind": "小游戏",
+      "tags": [
+        "小游戏",
+        "把卡片按类别分组",
+        "分类小游戏",
+        "给物品归档"
+      ],
+      "summary": "根据材质点选类别，六题逐题给出正误反馈。",
+      "load": "cases/museum-card-sort/v1/LOAD.md",
+      "checks": "cases/museum-card-sort/v1/CHECKS.md",
+      "deliverable": "可运行浏览器游戏、参数和验收步骤",
+      "use": [
+        {
+          "ref": "game-rounds@1",
+          "required": true
+        },
+        {
+          "ref": "game-card-categories@1",
+          "required": true
+        },
+        {
+          "ref": "game-score-feedback@1",
+          "required": true
+        },
+        {
+          "ref": "game-result-replay@1",
+          "required": true
+        },
+        {
+          "ref": "game-theme@1",
+          "required": true
+        }
+      ],
+      "demo": "cases/old-street-hunt/v1/play/index.html"
+    },
+    {
+      "ref": "old-street-hunt@1",
+      "title": "老街寻物",
+      "kind": "小游戏",
+      "tags": [
+        "小游戏",
+        "在图里找东西",
+        "照片找细节",
+        "看线索点目标"
+      ],
+      "summary": "原创街景上的线索寻物，点击热点或文字选项完成三关。",
+      "load": "cases/old-street-hunt/v1/LOAD.md",
+      "checks": "cases/old-street-hunt/v1/CHECKS.md",
+      "deliverable": "可运行浏览器游戏、参数和验收步骤",
+      "use": [
+        {
+          "ref": "game-rounds@1",
+          "required": true
+        },
+        {
+          "ref": "game-hotspots@1",
+          "required": true
+        },
+        {
+          "ref": "game-score-feedback@1",
+          "required": true
+        },
+        {
+          "ref": "game-result-replay@1",
+          "required": true
+        },
+        {
+          "ref": "game-theme@1",
+          "required": true
+        }
+      ],
+      "demo": "cases/old-street-hunt/v1/play/index.html"
+    },
+    {
+      "ref": "shop-promo@1",
+      "title": "小店 15 秒短片与海报",
+      "kind": "内容创作",
+      "tags": [
+        "短视频",
+        "宣传",
+        "海报",
+        "AIGC"
+      ],
+      "summary": "原创赛前练习 · 分镜、字幕和配套海报文案",
+      "load": "cases/shop-promo/v1/LOAD.md",
+      "checks": "cases/shop-promo/v1/CHECKS.md",
+      "deliverable": "分镜、字幕和配套海报文案",
+      "use": [
+        {
+          "ref": "shop-promo-brand@1",
+          "required": true
+        },
+        {
+          "ref": "shop-promo-shots@1",
+          "required": true
+        },
+        {
+          "ref": "shop-promo-subtitles@1",
+          "required": true
+        },
+        {
+          "ref": "shop-promo-poster@1",
+          "required": true
+        },
+        {
+          "ref": "shop-promo-asset-fallback@1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "ref": "stock-replenishment@1",
+      "title": "包子铺补货清单",
+      "kind": "表格处理",
+      "tags": [
+        "补货",
+        "盘点",
+        "数据校验"
+      ],
+      "summary": "原创赛前练习 · 补货清单、异常清单和导入说明",
+      "load": "cases/stock-replenishment/v1/LOAD.md",
+      "checks": "cases/stock-replenishment/v1/CHECKS.md",
+      "deliverable": "补货清单、异常清单和导入说明",
+      "use": [
+        {
+          "ref": "stock-replenishment-field-map@1",
+          "required": true
+        },
+        {
+          "ref": "stock-replenishment-validation@1",
+          "required": true
+        },
+        {
+          "ref": "stock-replenishment-reorder-rule@1",
+          "required": true
+        },
+        {
+          "ref": "stock-replenishment-report@1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "ref": "street-exhibition-page@1",
+      "title": "老街展览预约页",
+      "kind": "页面交互",
+      "tags": [
+        "展厅",
+        "活动",
+        "预约",
+        "图文",
+        "日程",
+        "手机"
+      ],
+      "summary": "从展览图文进入场次选择与提交复核。独立的图册和详情弹窗可按订单加用。",
+      "load": "cases/street-exhibition-page/v1/LOAD.md",
+      "checks": "cases/street-exhibition-page/v1/CHECKS.md",
+      "deliverable": "移动端展览介绍、场次选择与提交复核流程",
+      "use": [
+        {
+          "ref": "editorial-photo-layout@1",
+          "required": true
+        },
+        {
+          "ref": "active-tab-indicator@1",
+          "required": true
+        },
+        {
+          "ref": "check-before-submit@1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "ref": "street-venue-faq@1",
+      "title": "街区展览问答",
+      "kind": "问答导览",
+      "tags": [
+        "展厅",
+        "导览",
+        "问答",
+        "FAQ"
+      ],
+      "summary": "原创赛前练习 · 知识卡、助手提示词与验收题",
+      "load": "cases/street-venue-faq/v1/LOAD.md",
+      "checks": "cases/street-venue-faq/v1/CHECKS.md",
+      "deliverable": "知识卡、助手提示词与验收题",
+      "use": [
+        {
+          "ref": "street-venue-faq-knowledge-card@1",
+          "required": true
+        },
+        {
+          "ref": "street-venue-faq-retrieval@1",
+          "required": true
+        },
+        {
+          "ref": "street-venue-faq-answer-shape@1",
+          "required": true
+        },
+        {
+          "ref": "street-venue-faq-unknown@1",
+          "required": true
+        }
+      ]
+    },
+    {
+      "ref": "wuhan-ai-reception@1",
+      "title": "武汉城市 AI 接待员",
+      "kind": "城市 AI 接待",
+      "tags": [
+        "AI接待员",
+        "SAIG",
+        "城市导览",
+        "武汉",
+        "画报",
+        "路线",
+        "美学"
+      ],
+      "summary": "武汉城市导览、赛事资料、接待工作台与路线规划合为一体。视觉采用武汉旅行画报的纸纹、竖题、地图与克制动效。",
+      "load": "cases/wuhan-ai-reception/v1/LOAD.md",
+      "checks": "cases/wuhan-ai-reception/v1/CHECKS.md",
+      "deliverable": "接待问答、城市地图、按天行程、赛事与社区介绍。可单独调用功能和美学规格。",
+      "use": [
+        {
+          "ref": "reception-workspace@1",
+          "required": true
+        },
+        {
+          "ref": "reception-answer-contract@1",
+          "required": true
+        },
+        {
+          "ref": "reception-multiday@1",
+          "required": true
+        },
+        {
+          "ref": "reception-map-engine@1",
+          "required": true
+        },
+        {
+          "ref": "reception-walking-evidence@1",
+          "required": true
+        },
+        {
+          "ref": "reception-content-views@1",
+          "required": true
+        },
+        {
+          "ref": "reception-paper-theme@1",
+          "required": true
+        },
+        {
+          "ref": "reception-vertical-cover@1",
+          "required": true
+        },
+        {
+          "ref": "reception-host-identity@1",
+          "required": true
+        },
+        {
+          "ref": "reception-atlas-art@1",
+          "required": true
+        },
+        {
+          "ref": "reception-type-reveal@1",
+          "required": true
+        },
+        {
+          "ref": "reception-nav-micro-motion@1",
+          "required": true
+        },
+        {
+          "ref": "reception-map-motion@1",
+          "required": true
+        }
+      ],
+      "detail_index": "cases/wuhan-ai-reception/v1/AI-INDEX.json"
+    }
+  ],
+  "elements": [
+    {
+      "ref": "active-tab-indicator@1",
+      "title": "栏目选中线平滑切换",
+      "kind": "动效",
+      "tags": [
+        "栏目",
+        "切换",
+        "分类",
+        "日程",
+        "手机"
+      ],
+      "summary": "选中指示线随栏目状态移动，说明当前所处栏目。",
+      "load": "elements/active-tab-indicator/v1/LOAD.md",
+      "checks": "elements/active-tab-indicator/v1/CHECKS.md",
+      "stack": "CSS 或 Motion React",
+      "preview": "elements/active-tab-indicator/v1/PREVIEW.md"
+    },
+    {
+      "ref": "answer-with-source@1",
+      "title": "回答附出处",
+      "kind": "问答规则",
+      "tags": [
+        "导览",
+        "问答",
+        "客服",
+        "知识库"
+      ],
+      "summary": "回答附出处",
+      "load": "elements/answer-with-source/v1/LOAD.md",
+      "checks": "elements/answer-with-source/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "approval-workflow-event-log@1",
+      "title": "事件和重复处理",
+      "kind": "业务流程",
+      "tags": [
+        "审批",
+        "工单",
+        "自动化"
+      ],
+      "summary": "使用 event_id 去重。记录接受事件的前后状态并保留被拒原因。同一申请终态后只发一次结果通知",
+      "load": "elements/approval-workflow-event-log/v1/LOAD.md",
+      "checks": "elements/approval-workflow-event-log/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "approval-workflow-request@1",
+      "title": "申请字段",
+      "kind": "业务流程",
+      "tags": [
+        "审批",
+        "工单",
+        "自动化"
+      ],
+      "summary": "申请编号唯一。合法类别为 poster 或 stand。数量为正整数",
+      "load": "elements/approval-workflow-request/v1/LOAD.md",
+      "checks": "elements/approval-workflow-request/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "approval-workflow-routing@1",
+      "title": "分流条件",
+      "kind": "业务流程",
+      "tags": [
+        "审批",
+        "工单",
+        "自动化"
+      ],
+      "summary": "海报数量小于等于 5 自动通过。其它有效请求进入审核",
+      "load": "elements/approval-workflow-routing/v1/LOAD.md",
+      "checks": "elements/approval-workflow-routing/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "approval-workflow-state-table@1",
+      "title": "状态与权限",
+      "kind": "业务流程",
+      "tags": [
+        "审批",
+        "工单",
+        "自动化"
+      ],
+      "summary": "合法流转为 submitted→approved 或 submitted→pending_review→approved/rejected。无效请求记 invalid。只有 review 角色能作人工决定",
+      "load": "elements/approval-workflow-state-table/v1/LOAD.md",
+      "checks": "elements/approval-workflow-state-table/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "bento-service-grid@1",
+      "title": "主卡与辅助卡网格",
+      "kind": "视觉布局",
+      "tags": [
+        "首页",
+        "服务导航",
+        "活动",
+        "手机",
+        "卡片"
+      ],
+      "summary": "不等宽卡片组织入口，主卡表达用户当前最重要的行动。",
+      "load": "elements/bento-service-grid/v1/LOAD.md",
+      "checks": "elements/bento-service-grid/v1/CHECKS.md",
+      "stack": "CSS Grid 或 React 与 Tailwind",
+      "preview": "elements/bento-service-grid/v1/PREVIEW.md"
+    },
+    {
+      "ref": "chapter-title-reveal@1",
+      "title": "滚动章节标题揭示",
+      "kind": "动效",
+      "tags": [
+        "滚动",
+        "章节",
+        "标题",
+        "展厅",
+        "文旅"
+      ],
+      "summary": "进入视口时轻量揭示章节标题。",
+      "load": "elements/chapter-title-reveal/v1/LOAD.md",
+      "checks": "elements/chapter-title-reveal/v1/CHECKS.md",
+      "stack": "CSS 与少量 JS，复杂变体参考 GSAP",
+      "preview": "elements/chapter-title-reveal/v1/PREVIEW.md"
+    },
+    {
+      "ref": "check-before-submit@1",
+      "title": "提交前复核与修改",
+      "kind": "业务流程",
+      "tags": [
+        "表单",
+        "预约",
+        "报名",
+        "复核",
+        "手机"
+      ],
+      "summary": "填写后集中复核，可返回改单项，保存成功后显示回执。",
+      "load": "elements/check-before-submit/v1/LOAD.md",
+      "checks": "elements/check-before-submit/v1/CHECKS.md",
+      "stack": "不限",
+      "preview": "elements/check-before-submit/v1/PREVIEW.md"
+    },
+    {
+      "ref": "editorial-photo-layout@1",
+      "title": "编辑式图文版面",
+      "kind": "视觉布局",
+      "tags": [
+        "展厅",
+        "文旅",
+        "作品集",
+        "手机",
+        "摄影"
+      ],
+      "summary": "窄幅摄影、分层标题、图注和有节奏的留白。",
+      "load": "elements/editorial-photo-layout/v1/LOAD.md",
+      "checks": "elements/editorial-photo-layout/v1/CHECKS.md",
+      "stack": "CSS Grid 可实现",
+      "preview": "elements/editorial-photo-layout/v1/PREVIEW.md"
+    },
+    {
+      "ref": "event-registration-design-tokens@1",
+      "title": "视觉变量",
+      "kind": "页面交互",
+      "tags": [
+        "预约",
+        "活动",
+        "手机",
+        "表单"
+      ],
+      "summary": "使用单列移动布局。背景 #F6F4EE、主文本 #1C2824、主按钮 #15483B、按钮文字 #FFFFFF。间距用 8/16/24 像素，正文 16 像素、标题 28 像素",
+      "load": "elements/event-registration-design-tokens/v1/LOAD.md",
+      "checks": "elements/event-registration-design-tokens/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "event-registration-form@1",
+      "title": "填写表单",
+      "kind": "页面交互",
+      "tags": [
+        "预约",
+        "活动",
+        "手机",
+        "表单"
+      ],
+      "summary": "活动标题、日期、场次、人数、继续按钮按此顺序。场次必选，人数 1 至 4",
+      "load": "elements/event-registration-form/v1/LOAD.md",
+      "checks": "elements/event-registration-form/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "event-registration-interaction@1",
+      "title": "可用性",
+      "kind": "页面交互",
+      "tags": [
+        "预约",
+        "活动",
+        "手机",
+        "表单"
+      ],
+      "summary": "文字标签与输入控件关联。可以用键盘完成。窄屏排版不横向溢出。错误同时用文字提示",
+      "load": "elements/event-registration-interaction/v1/LOAD.md",
+      "checks": "elements/event-registration-interaction/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "event-registration-review@1",
+      "title": "复核组件",
+      "kind": "页面交互",
+      "tags": [
+        "预约",
+        "活动",
+        "手机",
+        "表单"
+      ],
+      "summary": "显示人能看懂的时段和人数。更改后保留其它值。提交按钮只执行一次请求",
+      "load": "elements/event-registration-review/v1/LOAD.md",
+      "checks": "elements/event-registration-review/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "event-registration-states@1",
+      "title": "错误与回执状态",
+      "kind": "页面交互",
+      "tags": [
+        "预约",
+        "活动",
+        "手机",
+        "表单"
+      ],
+      "summary": "字段错误贴近控件并保留输入。发送中禁用重复提交。失败时保留选择。成功后显示服务返回的回执编号",
+      "load": "elements/event-registration-states/v1/LOAD.md",
+      "checks": "elements/event-registration-states/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "faq-acceptance@1",
+      "title": "问答验收方法",
+      "kind": "问答规则",
+      "tags": [
+        "导览",
+        "问答",
+        "客服",
+        "知识库"
+      ],
+      "summary": "问答验收方法",
+      "load": "elements/faq-acceptance/v1/LOAD.md",
+      "checks": "elements/faq-acceptance/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "game-card-categories@1",
+      "title": "卡片与类别判定",
+      "kind": "游戏组件",
+      "tags": [
+        "小游戏",
+        "卡片分类",
+        "选标签",
+        "用类别分组"
+      ],
+      "summary": "将题库卡片关联到类别 ID，显示正误和正确类别。",
+      "load": "elements/game-card-categories/v1/LOAD.md",
+      "checks": "elements/game-card-categories/v1/CHECKS.md",
+      "stack": "静态 HTML、CSS、JavaScript"
+    },
+    {
+      "ref": "game-deadline@1",
+      "title": "基于截止时间的倒计时",
+      "kind": "游戏组件",
+      "tags": [
+        "小游戏",
+        "20秒挑战",
+        "计时",
+        "超时结算"
+      ],
+      "summary": "按单调时间计算剩余时间，输入时同时检查截止时间。",
+      "load": "elements/game-deadline/v1/LOAD.md",
+      "checks": "elements/game-deadline/v1/CHECKS.md",
+      "stack": "静态 HTML、CSS、JavaScript"
+    },
+    {
+      "ref": "game-hotspots@1",
+      "title": "图片百分比热点",
+      "kind": "游戏组件",
+      "tags": [
+        "小游戏",
+        "看图寻宝",
+        "点图片找目标",
+        "图片点击区域"
+      ],
+      "summary": "使用图片相对中心坐标和宽高百分比，配套文字选项。",
+      "load": "elements/game-hotspots/v1/LOAD.md",
+      "checks": "elements/game-hotspots/v1/CHECKS.md",
+      "stack": "静态 HTML、CSS、JavaScript"
+    },
+    {
+      "ref": "game-result-replay@1",
+      "title": "结算与重玩",
+      "kind": "游戏组件",
+      "tags": [
+        "小游戏",
+        "结束页",
+        "再玩一局",
+        "通关庆祝"
+      ],
+      "summary": "结算信息和庆祝样式独立。重玩重新初始化本局状态。",
+      "load": "elements/game-result-replay/v1/LOAD.md",
+      "checks": "elements/game-result-replay/v1/CHECKS.md",
+      "stack": "静态 HTML、CSS、JavaScript"
+    },
+    {
+      "ref": "game-rounds@1",
+      "title": "关卡与重试规则",
+      "kind": "游戏组件",
+      "tags": [
+        "小游戏",
+        "下一关",
+        "答错再试",
+        "闯关进度"
+      ],
+      "summary": "数据驱动的逐关状态。配置答错重试或给反馈后推进。",
+      "load": "elements/game-rounds/v1/LOAD.md",
+      "checks": "elements/game-rounds/v1/CHECKS.md",
+      "stack": "静态 HTML、CSS、JavaScript"
+    },
+    {
+      "ref": "game-score-feedback@1",
+      "title": "记分与点击反馈",
+      "kind": "游戏组件",
+      "tags": [
+        "小游戏",
+        "分数",
+        "点中反馈",
+        "防重复得分"
+      ],
+      "summary": "每项有效动作只计一次，并显示及时反馈。",
+      "load": "elements/game-score-feedback/v1/LOAD.md",
+      "checks": "elements/game-score-feedback/v1/CHECKS.md",
+      "stack": "静态 HTML、CSS、JavaScript"
+    },
+    {
+      "ref": "game-theme@1",
+      "title": "统一视觉主题",
+      "kind": "游戏组件",
+      "tags": [
+        "小游戏",
+        "老街风",
+        "换颜色",
+        "市集主题"
+      ],
+      "summary": "统一主题颜色、圆角、排版与移动端规则。",
+      "load": "elements/game-theme/v1/LOAD.md",
+      "checks": "elements/game-theme/v1/CHECKS.md",
+      "stack": "静态 HTML、CSS、JavaScript"
+    },
+    {
+      "ref": "knowledge-cards@1",
+      "title": "资料准备与知识卡",
+      "kind": "问答规则",
+      "tags": [
+        "导览",
+        "问答",
+        "客服",
+        "知识库"
+      ],
+      "summary": "资料准备与知识卡",
+      "load": "elements/knowledge-cards/v1/LOAD.md",
+      "checks": "elements/knowledge-cards/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "modal-detail@1",
+      "title": "有焦点管理的详情弹窗",
+      "kind": "组件交互",
+      "tags": [
+        "弹窗",
+        "详情",
+        "展品",
+        "键盘",
+        "手机"
+      ],
+      "summary": "在当前页面展示简短详情并可靠返回。",
+      "load": "elements/modal-detail/v1/LOAD.md",
+      "checks": "elements/modal-detail/v1/CHECKS.md",
+      "stack": "HTML dialog 或 Radix Dialog",
+      "preview": "elements/modal-detail/v1/PREVIEW.md"
+    },
+    {
+      "ref": "question-routing@1",
+      "title": "问题分流",
+      "kind": "问答规则",
+      "tags": [
+        "导览",
+        "问答",
+        "客服",
+        "知识库"
+      ],
+      "summary": "问题分流",
+      "load": "elements/question-routing/v1/LOAD.md",
+      "checks": "elements/question-routing/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "reception-answer-contract@1",
+      "title": "结构化接待回复与来源",
+      "kind": "业务功能",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "接模型",
+        "本地演示",
+        "回答附来源",
+        "断网问答"
+      ],
+      "summary": "将固定资料回复、本地演示和联网服务作为明确模式。接口输入为问题、条件和历史，输出为文本、可选结构化行程、来源和检索状态。联网材料由服务端筛选和编号，来源链接以服务器实际结果为准。密钥从服务端配置读取。",
+      "load": "elements/reception-answer-contract/v1/LOAD.md",
+      "checks": "elements/reception-answer-contract/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/services/ai.ts",
+        "src/receptionContract.ts",
+        "server/reception.ts",
+        "server/search.ts",
+        "src/referenceReplies.ts"
+      ],
+      "source_notes": "elements/reception-answer-contract/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-atlas-art@1",
+      "title": "手绘地图与地标层次",
+      "kind": "视觉风格",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "画报地图",
+        "手绘底图",
+        "武汉地标风格"
+      ],
+      "summary": "把水域、道路等底图放在 Canvas 层，把地标插画、路线、标注与交互件放在上层。沿江河建立视觉主轴。用选中、经过、路线重叠和视口状态决定地标层次与标签避让。",
+      "load": "elements/reception-atlas-art/v1/LOAD.md",
+      "checks": "elements/reception-atlas-art/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/components/MapBackdrop.vue",
+        "src/components/MapArtwork.vue",
+        "src/components/MapMarker.vue",
+        "src/mock/mapBackdrop.ts",
+        "src/mock/mapIllustrations.ts",
+        "public/art/osm-source.txt"
+      ],
+      "source_notes": "elements/reception-atlas-art/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-content-views@1",
+      "title": "赛事社区资料与场馆入口",
+      "kind": "业务功能",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "活动介绍",
+        "社区介绍",
+        "场馆问答同步"
+      ],
+      "summary": "把赛事、社区、场馆角色和可核查出处集中成内容模块。介绍页、接待回复和地图共用场馆 ID。日期、票务、入口等字段在移植时由甲方重新确认。",
+      "load": "elements/reception-content-views/v1/LOAD.md",
+      "checks": "elements/reception-content-views/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/saig.ts",
+        "src/spu.ts",
+        "src/referenceReplies.ts",
+        "src/components/EventView.vue",
+        "src/components/CommunityView.vue"
+      ],
+      "source_notes": "elements/reception-content-views/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-host-identity@1",
+      "title": "接待角色与书信对话",
+      "kind": "视觉风格",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "小江头像",
+        "形象吉祥物",
+        "信件式对话"
+      ],
+      "summary": "同一个角色出现在封面、快速回到接待的按钮和助手回信头像。辅助形象与动作由文字描述，问候、来信、回信和资料来源用统一语气与组件。头像裁切采用独立容器，允许替换角色素材。",
+      "load": "elements/reception-host-identity/v1/LOAD.md",
+      "checks": "elements/reception-host-identity/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/components/BrandMark.vue",
+        "src/components/HomeView.vue",
+        "src/components/WorkspaceView.vue",
+        "src/style.css",
+        "public/art/xiaojiang-front.webp"
+      ],
+      "source_notes": "elements/reception-host-identity/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-map-engine@1",
+      "title": "城市地图共用视图与标记联动",
+      "kind": "业务功能",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "交互地图",
+        "点击定位",
+        "两边联动"
+      ],
+      "summary": "独立城市地图和接待页内嵌地图共用组件。用稳定地点 ID 连接地标、章节卡、到访提示和地图选择。用同一投影定位底图、标记和路线，缩放与拖动受插画范围约束。",
+      "load": "elements/reception-map-engine/v1/LOAD.md",
+      "checks": "elements/reception-map-engine/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/components/ExploreView.vue",
+        "src/components/MapMarker.vue",
+        "src/components/CityTimeline.vue",
+        "src/mock/mapGeometry.ts",
+        "src/mock/mapLayout.ts"
+      ],
+      "source_notes": "elements/reception-map-engine/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-map-motion@1",
+      "title": "地图镜头与路线绘制",
+      "kind": "动效",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "地图平滑飞过去",
+        "路线逐段画出来",
+        "地标展开"
+      ],
+      "summary": "用受限视窗切到选中地标或站点范围。路线绘制由数据变化触发，保留真实轨迹和离线示意的线型区别。快速切换时取消上次镜头过渡，减少动态效果时直接切到目标视窗。",
+      "load": "elements/reception-map-motion/v1/LOAD.md",
+      "checks": "elements/reception-map-motion/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/components/ExploreView.vue",
+        "src/components/MapMarker.vue",
+        "src/components/CityTimeline.vue"
+      ],
+      "source_notes": "elements/reception-map-motion/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-multiday@1",
+      "title": "多日行程与地图同步",
+      "kind": "业务功能",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "安排两日游",
+        "按天看路线",
+        "预算和停留时间"
+      ],
+      "summary": "抽取用户指定地点、天数和顺序。每个行程站点含日期组、地点、时段和估算费用。选中日期统一控制停靠点列表、路线与细节。时间和预算口径要写明，换城市时替换地点词表、推荐行程和数字规则。",
+      "load": "elements/reception-multiday/v1/LOAD.md",
+      "checks": "elements/reception-multiday/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/itineraryRequest.ts",
+        "src/services/ai.ts",
+        "src/receptionContract.ts",
+        "src/components/WorkspaceView.vue",
+        "src/components/TripJournal.vue"
+      ],
+      "source_notes": "elements/reception-multiday/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-nav-micro-motion@1",
+      "title": "导航滑线与回信微动效",
+      "kind": "动效",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "下面那条线滑过去",
+        "回信展开",
+        "等回复的三点"
+      ],
+      "summary": "导航用当前栏目索引移动指示线，源过渡为 260ms。内容切换位移约 7px，回信进场约 5px，等待点使用有限次数动画。状态文字随真实请求变化，尊重减少动态效果设置。",
+      "load": "elements/reception-nav-micro-motion/v1/LOAD.md",
+      "checks": "elements/reception-nav-micro-motion/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/App.vue",
+        "src/style.css",
+        "src/components/WorkspaceView.vue"
+      ],
+      "source_notes": "elements/reception-nav-micro-motion/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-paper-theme@1",
+      "title": "武汉画报色板与纸张质感",
+      "kind": "视觉风格",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "纸感",
+        "复古旅行画报",
+        "武汉那套配色"
+      ],
+      "summary": "使用暖纸底、深墨字，江河蓝用于地图，砖红用于动作与选中状态，暖金用于视觉重点。标题用中文衬线字，正文用无衬线字。纸张肌理用作背景，控制强度以保持对比。优先读取同目录 TOKENS.css 与 TOKENS.json。",
+      "load": "elements/reception-paper-theme/v1/LOAD.md",
+      "checks": "elements/reception-paper-theme/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/style.css",
+        "public/art/print-stock.png"
+      ],
+      "source_notes": "elements/reception-paper-theme/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-type-reveal@1",
+      "title": "封面竖排逐字显现",
+      "kind": "动效",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "字一个个浮出来",
+        "标题错峰显现",
+        "封面进场"
+      ],
+      "summary": "只为封面的问候和城市名设置逐字短位移。源项目字符位移 8px、动画 620ms。问候和城市名各自设置开始时刻与字间隔，介绍及进入按钮随后出现。动画在允许动态效果时启用。",
+      "load": "elements/reception-type-reveal/v1/LOAD.md",
+      "checks": "elements/reception-type-reveal/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/components/HomeView.vue",
+        "src/style.css"
+      ],
+      "source_notes": "elements/reception-type-reveal/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-vertical-cover@1",
+      "title": "竖排城市画报封面",
+      "kind": "视觉布局",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "竖着写标题",
+        "城市海报首页",
+        "图左字右"
+      ],
+      "summary": "桌面以大图、竖排标题和角色介绍构成画报，宽度约 1.54 比 1。主标题分成短问候与更大的城市名，留一处进入按钮。手机上主图占第一行，下方短介绍与竖题并排。竖排标题保留可读的完整朗读标签。",
+      "load": "elements/reception-vertical-cover/v1/LOAD.md",
+      "checks": "elements/reception-vertical-cover/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/components/HomeView.vue",
+        "public/art/wuhan-bridge-print.webp",
+        "public/art/print-stock.png"
+      ],
+      "source_notes": "elements/reception-vertical-cover/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-walking-evidence@1",
+      "title": "步行导航与离线示意分层",
+      "kind": "业务功能",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "高德路线",
+        "离线步行示意",
+        "入口待确认"
+      ],
+      "summary": "同一天的相邻站点逐段计算。匹配到唯一入口且真实步行查询成功时展示经核实的距离和时间。离线示意沿相连道路绘制并与真实路段区分。入口有歧义、跨天或缺少连通路网时留下断点。",
+      "load": "elements/reception-walking-evidence/v1/LOAD.md",
+      "checks": "elements/reception-walking-evidence/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/components/ItineraryRoutes.vue",
+        "src/components/WalkingDirections.vue",
+        "src/services/amap.ts",
+        "src/mock/routeGeometry.ts",
+        "server/amap.ts",
+        "public/art/osm-source.txt"
+      ],
+      "source_notes": "elements/reception-walking-evidence/v1/SOURCE.md"
+    },
+    {
+      "ref": "reception-workspace@1",
+      "title": "接待工作台与会话重置",
+      "kind": "业务功能",
+      "tags": [
+        "AI接待员",
+        "武汉",
+        "场馆导览",
+        "对话加地图",
+        "重新规划",
+        "换栏目保留状态"
+      ],
+      "summary": "使用进入页和四个栏目。接待工作台由对话和地图行程两区组成。使用 Vue 状态持有消息、条件、方案和请求，切换栏目保留工作台。重新规划时中止旧请求，清空当前记录和路线，把焦点交还输入框。",
+      "load": "elements/reception-workspace/v1/LOAD.md",
+      "checks": "elements/reception-workspace/v1/CHECKS.md",
+      "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+      "source_files": [
+        "src/App.vue",
+        "src/components/WorkspaceView.vue",
+        "src/components/MessageInput.vue"
+      ],
+      "source_notes": "elements/reception-workspace/v1/SOURCE.md"
+    },
+    {
+      "ref": "shop-promo-asset-fallback@1",
+      "title": "素材替换",
+      "kind": "内容创作",
+      "tags": [
+        "短视频",
+        "宣传",
+        "海报",
+        "AIGC"
+      ],
+      "summary": "缺实拍素材时可出明确标注的概念稿并由负责人确认。价格和店名的拼写依照甲方资料",
+      "load": "elements/shop-promo-asset-fallback/v1/LOAD.md",
+      "checks": "elements/shop-promo-asset-fallback/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "shop-promo-brand@1",
+      "title": "品牌与事实",
+      "kind": "内容创作",
+      "tags": [
+        "短视频",
+        "宣传",
+        "海报",
+        "AIGC"
+      ],
+      "summary": "统一店名、商品名、价格、活动时段。只写素材清单中已确认的信息",
+      "load": "elements/shop-promo-brand/v1/LOAD.md",
+      "checks": "elements/shop-promo-brand/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "shop-promo-poster@1",
+      "title": "海报",
+      "kind": "内容创作",
+      "tags": [
+        "短视频",
+        "宣传",
+        "海报",
+        "AIGC"
+      ],
+      "summary": "标题、商品主体、活动价、时段与到店行动五层。成品复核同一事实表",
+      "load": "elements/shop-promo-poster/v1/LOAD.md",
+      "checks": "elements/shop-promo-poster/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "shop-promo-shots@1",
+      "title": "分镜",
+      "kind": "内容创作",
+      "tags": [
+        "短视频",
+        "宣传",
+        "海报",
+        "AIGC"
+      ],
+      "summary": "竖屏 9:16。前 3 秒交代商品，接着展示实物，后段呈现优惠，结尾清楚表达下一步",
+      "load": "elements/shop-promo-shots/v1/LOAD.md",
+      "checks": "elements/shop-promo-shots/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "shop-promo-subtitles@1",
+      "title": "字幕",
+      "kind": "内容创作",
+      "tags": [
+        "短视频",
+        "宣传",
+        "海报",
+        "AIGC"
+      ],
+      "summary": "逐镜提供可编辑的字幕与时间。关键文字后期叠加并在手机上检查",
+      "load": "elements/shop-promo-subtitles/v1/LOAD.md",
+      "checks": "elements/shop-promo-subtitles/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "stock-replenishment-field-map@1",
+      "title": "字段映射",
+      "kind": "表格处理",
+      "tags": [
+        "补货",
+        "盘点",
+        "数据校验"
+      ],
+      "summary": "保留商品唯一键、现存量、预警线、目标库存四类字段。只映射已确认的列",
+      "load": "elements/stock-replenishment-field-map/v1/LOAD.md",
+      "checks": "elements/stock-replenishment-field-map/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "stock-replenishment-reorder-rule@1",
+      "title": "预警与补货",
+      "kind": "表格处理",
+      "tags": [
+        "补货",
+        "盘点",
+        "数据校验"
+      ],
+      "summary": "现存量严格小于预警线时才触发。补货量取目标库存减现存量",
+      "load": "elements/stock-replenishment-reorder-rule/v1/LOAD.md",
+      "checks": "elements/stock-replenishment-reorder-rule/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "stock-replenishment-report@1",
+      "title": "双表交付",
+      "kind": "表格处理",
+      "tags": [
+        "补货",
+        "盘点",
+        "数据校验"
+      ],
+      "summary": "补货表显示 SKU、品名、现存、建议量。异常表保留源行号、SKU、问题。各行有去向",
+      "load": "elements/stock-replenishment-report/v1/LOAD.md",
+      "checks": "elements/stock-replenishment-report/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "stock-replenishment-validation@1",
+      "title": "数据校验",
+      "kind": "表格处理",
+      "tags": [
+        "补货",
+        "盘点",
+        "数据校验"
+      ],
+      "summary": "空值、负数、非整数、目标低于预警线均进入异常清单。重复 SKU 的所有行均待人工确认",
+      "load": "elements/stock-replenishment-validation/v1/LOAD.md",
+      "checks": "elements/stock-replenishment-validation/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "street-venue-faq-answer-shape@1",
+      "title": "答案格式",
+      "kind": "问答导览",
+      "tags": [
+        "展厅",
+        "导览",
+        "问答",
+        "FAQ"
+      ],
+      "summary": "先答具体问题，再给来源编号。复合问题逐项答。空缺项明确待确认",
+      "load": "elements/street-venue-faq-answer-shape/v1/LOAD.md",
+      "checks": "elements/street-venue-faq-answer-shape/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "street-venue-faq-knowledge-card@1",
+      "title": "知识卡",
+      "kind": "问答导览",
+      "tags": [
+        "展厅",
+        "导览",
+        "问答",
+        "FAQ"
+      ],
+      "summary": "每张卡只描述一个业务主题，包含来源、编号、生效日期与状态",
+      "load": "elements/street-venue-faq-knowledge-card/v1/LOAD.md",
+      "checks": "elements/street-venue-faq-knowledge-card/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "street-venue-faq-retrieval@1",
+      "title": "检索与版本",
+      "kind": "问答导览",
+      "tags": [
+        "展厅",
+        "导览",
+        "问答",
+        "FAQ"
+      ],
+      "summary": "仅选择适用且已生效的卡片。遇到同一主题的冲突资料时按已确认版本规则处理，仍有冲突交人工",
+      "load": "elements/street-venue-faq-retrieval/v1/LOAD.md",
+      "checks": "elements/street-venue-faq-retrieval/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "street-venue-faq-unknown@1",
+      "title": "未知答复",
+      "kind": "问答导览",
+      "tags": [
+        "展厅",
+        "导览",
+        "问答",
+        "FAQ"
+      ],
+      "summary": "知识缺失时给出已确认的问询方式。提问中的价格和日期只有能被来源证实时才可引用",
+      "load": "elements/street-venue-faq-unknown/v1/LOAD.md",
+      "checks": "elements/street-venue-faq-unknown/v1/CHECKS.md",
+      "stack": "不限"
+    },
+    {
+      "ref": "thumbnail-gallery@1",
+      "title": "手动缩略图相册",
+      "kind": "组件交互",
+      "tags": [
+        "图册",
+        "展厅",
+        "展品",
+        "手机",
+        "商品"
+      ],
+      "summary": "主图浏览与缩略图定位并用。",
+      "load": "elements/thumbnail-gallery/v1/LOAD.md",
+      "checks": "elements/thumbnail-gallery/v1/CHECKS.md",
+      "stack": "CSS 滚动或 Embla",
+      "preview": "elements/thumbnail-gallery/v1/PREVIEW.md"
+    }
+  ]
+}

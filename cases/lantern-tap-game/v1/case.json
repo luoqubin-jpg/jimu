@@ -1,0 +1,62 @@
+{
+  "id": "lantern-tap-game",
+  "version": 1,
+  "title": "限时点灯",
+  "kind": "小游戏",
+  "tags": [
+    "小游戏",
+    "点亮出现的目标",
+    "20秒小游戏",
+    "越快越好"
+  ],
+  "summary": "20 秒内点击移动目标，结束时显示点亮数量。",
+  "sources": [
+    {
+      "name": "Human Benchmark Aim Trainer",
+      "url": "https://humanbenchmark.com/tests/aim",
+      "note": "用于拆解一般交互机制",
+      "checked_on": "2026-12-03"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "基于截止时间的倒计时",
+      "expected": "剩余时间归零后停止计分，重开获得全新截止时间。"
+    },
+    {
+      "scenario": "记分与点击反馈",
+      "expected": "连续点同一目标只命中一次，错选无分。"
+    },
+    {
+      "scenario": "结算与重玩",
+      "expected": "再次开局从首题和零分开始，减少动态效果时仍可查看成绩。"
+    },
+    {
+      "scenario": "统一视觉主题",
+      "expected": "替换主题后，触屏操作、焦点和文字可读。"
+    }
+  ],
+  "deliverable": "可运行浏览器游戏、参数和验收步骤",
+  "use": [
+    {
+      "ref": "game-deadline@1",
+      "required": true,
+      "digest": "fb357aa510e1157187121a3c2564aeb7ef902dffac103d3a812f13e3cb022224"
+    },
+    {
+      "ref": "game-score-feedback@1",
+      "required": true,
+      "digest": "5648d117236643cea2352211d67a07fc97470cb95e5c915838622c40b3f2cf8d"
+    },
+    {
+      "ref": "game-result-replay@1",
+      "required": true,
+      "digest": "df997a547323897d681f9624887bc64f2ca6374b4c37416a5ff1ccc1b1efca81"
+    },
+    {
+      "ref": "game-theme@1",
+      "required": true,
+      "digest": "9b57af473d4feed960b916d383af5c6b85d111220c413ff21393488a7f80384f"
+    }
+  ]
+}

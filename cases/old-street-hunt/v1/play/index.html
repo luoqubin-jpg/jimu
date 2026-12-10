@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>里份游艺厅 · 老街小游戏</title>
+<meta name="description" content="可离线玩的三款原创老街主题小游戏。">
+<link rel="stylesheet" href="theme.css">
+<script src="config.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <div class="wordmark"><span class="seal" aria-hidden="true">里</span><span>里份游艺厅</span></div>
+  <nav aria-label="选择游戏">
+    <button type="button" data-game="hunt" aria-pressed="true">老街寻物</button>
+    <button type="button" data-game="sort" aria-pressed="false">文物归档</button>
+    <button type="button" data-game="lights" aria-pressed="false">限时点灯</button>
+  </nav>
+</div></header>
+<main class="desk">
+  <section class="stage" aria-label="游戏画面" id="stage"></section>
+  <aside class="panel">
+    <h1 id="title"></h1>
+    <p id="instructions"></p>
+    <dl class="stats" id="stats">
+      <div><dt id="progress-label">进度</dt><dd id="progress"></dd></div>
+      <div><dt>得分</dt><dd id="score">0</dd></div>
+    </dl>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    <button class="primary" type="button" id="action">开始游戏</button>
+  </aside>
+</main>
+</body>
+</html>

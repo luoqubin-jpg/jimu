@@ -1,0 +1,16 @@
+{
+  "id": "stock-replenishment-report",
+  "version": 1,
+  "title": "双表交付",
+  "kind": "表格处理",
+  "tags": [
+    "补货",
+    "盘点",
+    "数据校验"
+  ],
+  "summary": "补货表显示 SKU、品名、现存、建议量。异常表保留源行号、SKU、问题。各行有去向",
+  "sources": [],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

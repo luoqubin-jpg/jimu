@@ -1,0 +1,31 @@
+{
+  "id": "active-tab-indicator",
+  "version": 1,
+  "title": "栏目选中线平滑切换",
+  "kind": "动效",
+  "tags": [
+    "栏目",
+    "切换",
+    "分类",
+    "日程",
+    "手机"
+  ],
+  "summary": "选中指示线随栏目状态移动，说明当前所处栏目。",
+  "sources": [
+    {
+      "name": "Motion 共享布局动画",
+      "url": "https://motion.dev/docs/react-layout-animations#shared-layout-animations",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "Motion 减少动态效果",
+      "url": "https://motion.dev/docs/react-use-reduced-motion",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "依据 Motion 方略编写本地规格，代码复用核对上游许可",
+  "stack": "CSS 或 Motion React"
+}

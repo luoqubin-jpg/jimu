@@ -1,0 +1,29 @@
+{
+  "id": "reception-map-motion",
+  "version": 1,
+  "title": "地图镜头与路线绘制",
+  "kind": "动效",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "地图平滑飞过去",
+    "路线逐段画出来",
+    "地标展开"
+  ],
+  "summary": "用受限视窗切到选中地标或站点范围。路线绘制由数据变化触发，保留真实轨迹和离线示意的线型区别。快速切换时取消上次镜头过渡，减少动态效果时直接切到目标视窗。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "地图镜头与路线绘制",
+      "expected": "快速切换两处与更换日期，最终视窗及线路属于最后一次选择。关闭动效时路线和详情不丢失。"
+    }
+  ],
+  "source_files": [
+    "src/components/ExploreView.vue",
+    "src/components/MapMarker.vue",
+    "src/components/CityTimeline.vue"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "answers": [
+    {
+      "question_index": 1,
+      "answer": "周六 17:30 停止入场，请从东门进入。",
+      "sources": [
+        "H01",
+        "H02"
+      ]
+    },
+    {
+      "question_index": 2,
+      "answer": "目前的正式资料未列出票价或学生优惠，请向东门服务台确认。",
+      "sources": [
+        "H02"
+      ]
+    },
+    {
+      "question_index": 3,
+      "answer": "周一闭馆。",
+      "sources": [
+        "H01"
+      ]
+    }
+  ]
+}

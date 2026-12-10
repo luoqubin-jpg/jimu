@@ -1,0 +1,29 @@
+{
+  "event_name": "老街建筑导览",
+  "date": "2026-12-19",
+  "slots": [
+    {
+      "id": "S1",
+      "label": "10:30–11:00"
+    },
+    {
+      "id": "S2",
+      "label": "15:00–15:30"
+    }
+  ],
+  "party_size_limits": [
+    1,
+    4
+  ],
+  "selection": {
+    "slot_id": "S2",
+    "party_size": 2
+  },
+  "save_ok": {
+    "saved": true,
+    "receipt_id": "DEMO-042"
+  },
+  "save_error": {
+    "saved": false
+  }
+}

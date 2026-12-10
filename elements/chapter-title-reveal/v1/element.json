@@ -1,0 +1,31 @@
+{
+  "id": "chapter-title-reveal",
+  "version": 1,
+  "title": "滚动章节标题揭示",
+  "kind": "动效",
+  "tags": [
+    "滚动",
+    "章节",
+    "标题",
+    "展厅",
+    "文旅"
+  ],
+  "summary": "进入视口时轻量揭示章节标题。",
+  "sources": [
+    {
+      "name": "Codrops 在线演示",
+      "url": "https://tympanus.net/Development/OnScrollTypographyAnimations/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    },
+    {
+      "name": "原始仓库",
+      "url": "https://github.com/codrops/OnScrollTypographyAnimations/",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "以原演示理解时序。收录本地规格，仓库许可与素材授权分别记录",
+  "stack": "CSS 与少量 JS，复杂变体参考 GSAP"
+}

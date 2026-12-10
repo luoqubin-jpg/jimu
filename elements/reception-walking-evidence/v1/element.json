@@ -1,0 +1,32 @@
+{
+  "id": "reception-walking-evidence",
+  "version": 1,
+  "title": "步行导航与离线示意分层",
+  "kind": "业务功能",
+  "tags": [
+    "AI接待员",
+    "武汉",
+    "场馆导览",
+    "高德路线",
+    "离线步行示意",
+    "入口待确认"
+  ],
+  "summary": "同一天的相邻站点逐段计算。匹配到唯一入口且真实步行查询成功时展示经核实的距离和时间。离线示意沿相连道路绘制并与真实路段区分。入口有歧义、跨天或缺少连通路网时留下断点。",
+  "reuse": "来自用户项目的可复用规格。本地参考素材与许可情况见案例说明。",
+  "stack": "可跨框架迁移。原实现为 Vue 3、TypeScript 与 CSS。",
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "步行导航与离线示意分层",
+      "expected": "用一组真实候选入口和一组同名地点测试。失败路段独立显示状态，离线示意不产生真实步行时长。迁移街道数据时保留 OSM 归属和适用许可。"
+    }
+  ],
+  "source_files": [
+    "src/components/ItineraryRoutes.vue",
+    "src/components/WalkingDirections.vue",
+    "src/services/amap.ts",
+    "src/mock/routeGeometry.ts",
+    "server/amap.ts",
+    "public/art/osm-source.txt"
+  ]
+}

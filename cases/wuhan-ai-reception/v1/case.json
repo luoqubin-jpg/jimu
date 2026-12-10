@@ -1,0 +1,95 @@
+{
+  "id": "wuhan-ai-reception",
+  "version": 1,
+  "title": "武汉城市 AI 接待员",
+  "kind": "城市 AI 接待",
+  "tags": [
+    "AI接待员",
+    "SAIG",
+    "城市导览",
+    "武汉",
+    "画报",
+    "路线",
+    "美学"
+  ],
+  "summary": "武汉城市导览、赛事资料、接待工作台与路线规划合为一体。视觉采用武汉旅行画报的纸纹、竖题、地图与克制动效。",
+  "deliverable": "接待问答、城市地图、按天行程、赛事与社区介绍。可单独调用功能和美学规格。",
+  "use": [
+    {
+      "ref": "reception-workspace@1",
+      "required": true,
+      "digest": "229bca6bca37558c6587075b373e7031fbcb5a7aaad4016584325ed9b6e219cd"
+    },
+    {
+      "ref": "reception-answer-contract@1",
+      "required": true,
+      "digest": "0ed2013117cea72dc604ccd98ee216446a4f8cf1b7a2f438e25e3af762a8e28f"
+    },
+    {
+      "ref": "reception-multiday@1",
+      "required": true,
+      "digest": "dafa38fd33a017ad3b87391d37a583650b2128bfe68db5069d9792bbfbeb75f3"
+    },
+    {
+      "ref": "reception-map-engine@1",
+      "required": true,
+      "digest": "eaf7a6092ce03dbf01238e52f0cc7b2cd8e2f444e618434347dc6aacf2cfa8a4"
+    },
+    {
+      "ref": "reception-walking-evidence@1",
+      "required": true,
+      "digest": "348aed1b2ca913c991d32114a2b86e4f0e17ad6fcd8e7d664bb7f85df31f2917"
+    },
+    {
+      "ref": "reception-content-views@1",
+      "required": true,
+      "digest": "f1dc838c56fa3522a124cb28d718370549a248051fc56239be02856ca2bee731"
+    },
+    {
+      "ref": "reception-paper-theme@1",
+      "required": true,
+      "digest": "24b647148578a2fcb50b55a0e57070f0b461e036fdfb71c126b9eb4586456a1d"
+    },
+    {
+      "ref": "reception-vertical-cover@1",
+      "required": true,
+      "digest": "42b6cb259744379baa7985cb83c9a8f0ebb67cb10239e20ef6bdd3c7b7d874f3"
+    },
+    {
+      "ref": "reception-host-identity@1",
+      "required": true,
+      "digest": "7346ebfe9bb8f76861a75d2bcfd4219d65622f8c6397de575ecf398ddd98b720"
+    },
+    {
+      "ref": "reception-atlas-art@1",
+      "required": true,
+      "digest": "246b1c111bc632f57f941c211321a3944e6a6be62010f5e816b173b570e92948"
+    },
+    {
+      "ref": "reception-type-reveal@1",
+      "required": true,
+      "digest": "13d4ca3c527c2f4586c1554c684c46466c69f2e7beb3ea5ff74c45e425ee8e02"
+    },
+    {
+      "ref": "reception-nav-micro-motion@1",
+      "required": true,
+      "digest": "ee39b969d036b8ba56ca3a101b8505e3725b4632b3ceb8ce83ad22eac5bc5b6c"
+    },
+    {
+      "ref": "reception-map-motion@1",
+      "required": true,
+      "digest": "7e440a7c7c1930509c16b3427dcbe19cf41767df93d41c115721050777c6915d"
+    }
+  ],
+  "sources": [],
+  "tests": [
+    {
+      "scenario": "城市名与地图替换",
+      "expected": "原来的客户资料不出现在新城市，提问、切天、定位与重置均有效。"
+    },
+    {
+      "scenario": "只加封面逐字显现",
+      "expected": "只调整首页动效；原有交互、地图及接待逻辑保持原有表现。"
+    }
+  ]
+}

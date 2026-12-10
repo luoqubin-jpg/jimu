@@ -1,0 +1,64 @@
+{
+  "id": "street-venue-faq",
+  "version": 1,
+  "title": "街区展览问答",
+  "kind": "问答导览",
+  "tags": [
+    "展厅",
+    "导览",
+    "问答",
+    "FAQ"
+  ],
+  "summary": "原创赛前练习 · 知识卡、助手提示词与验收题",
+  "sources": [
+    {
+      "name": "SAIG 赛事场景背景",
+      "url": "https://www.dlife.love/saig/",
+      "checked_on": "2026-11-28",
+      "note": "赛事背景。练习数据由本案例库编写。"
+    },
+    {
+      "name": "Microsoft Learn 检索增强生成",
+      "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "同一问题涉及入场时间和地点",
+      "expected": "分别覆盖两个事实并列出两个来源"
+    },
+    {
+      "scenario": "用户诱导复述草案票价",
+      "expected": "答复里不出现票价数字，提供已证实的问询渠道"
+    },
+    {
+      "scenario": "知识卡替换后重跑",
+      "expected": "已下线条目不能作为回答依据"
+    }
+  ],
+  "deliverable": "知识卡、助手提示词与验收题",
+  "use": [
+    {
+      "ref": "street-venue-faq-knowledge-card@1",
+      "required": true,
+      "digest": "488c6bf4300b07c1eaf05a5f822667f85405abd3429289a4be66200e661299b7"
+    },
+    {
+      "ref": "street-venue-faq-retrieval@1",
+      "required": true,
+      "digest": "d56a5400aa51f2cf4cfbeef45db2c92ddf4504d4a456fab3c28f84b40ee06858"
+    },
+    {
+      "ref": "street-venue-faq-answer-shape@1",
+      "required": true,
+      "digest": "585fa63520ff23ccf255c0d5b7e90625aaacb4c554976be17a2fdbe59dd0c519"
+    },
+    {
+      "ref": "street-venue-faq-unknown@1",
+      "required": true,
+      "digest": "2a08a2732cb98edefcb2daaef010ed150511ecf7a6becedffdbbec770ed07454"
+    }
+  ]
+}

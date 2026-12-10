@@ -1,0 +1,24 @@
+{
+  "id": "shop-promo-shots",
+  "version": 1,
+  "title": "分镜",
+  "kind": "内容创作",
+  "tags": [
+    "短视频",
+    "宣传",
+    "海报",
+    "AIGC"
+  ],
+  "summary": "竖屏 9:16。前 3 秒交代商品，接着展示实物，后段呈现优惠，结尾清楚表达下一步",
+  "sources": [
+    {
+      "name": "Google Ads 视频创意 ABCD 原则",
+      "url": "https://support.google.com/google-ads/answer/14783551?hl=en",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

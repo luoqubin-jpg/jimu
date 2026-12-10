@@ -1,0 +1,63 @@
+{
+  "id": "approval-workflow",
+  "version": 1,
+  "title": "活动物料审批",
+  "kind": "业务流程",
+  "tags": [
+    "审批",
+    "工单",
+    "自动化"
+  ],
+  "summary": "原创赛前练习 · 审批状态表、通知记录和可试流程",
+  "sources": [
+    {
+      "name": "SAIG 赛事场景背景",
+      "url": "https://www.dlife.love/saig/",
+      "checked_on": "2026-11-28",
+      "note": "赛事背景。练习数据由本案例库编写。"
+    },
+    {
+      "name": "Microsoft Learn 审批工作流",
+      "url": "https://learn.microsoft.com/en-us/power-automate/modern-approvals",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "同一事件连续提交两次",
+      "expected": "R101 仅处理和通知一次"
+    },
+    {
+      "scenario": "申请人尝试通过自己的申请",
+      "expected": "E3 拒绝，R102 保持待审核直到 E4"
+    },
+    {
+      "scenario": "人工拒绝",
+      "expected": "R104 记录原因并通知一次"
+    }
+  ],
+  "deliverable": "审批状态表、通知记录和可试流程",
+  "use": [
+    {
+      "ref": "approval-workflow-request@1",
+      "required": true,
+      "digest": "84574d034032389e09c644d1e81d0739ffec2f8737891a793f1ba045140a97e2"
+    },
+    {
+      "ref": "approval-workflow-routing@1",
+      "required": true,
+      "digest": "5cf615dbd061776b4144b16a394ee3af111138e6e51ea2d0d2a8f9233f34e19f"
+    },
+    {
+      "ref": "approval-workflow-state-table@1",
+      "required": true,
+      "digest": "0e4c64c5bad18e065dd54a8f72baeef8d38d90a961ef08aad04b5c6c930e8f05"
+    },
+    {
+      "ref": "approval-workflow-event-log@1",
+      "required": true,
+      "digest": "7f50f35d22e756c04ccec1fa8ce855e60cd075a9b84da2f92e121cc58647fa52"
+    }
+  ]
+}

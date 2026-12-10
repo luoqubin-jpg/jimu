@@ -1,0 +1,47 @@
+{
+  "id": "street-exhibition-page",
+  "version": 1,
+  "title": "老街展览预约页",
+  "kind": "页面交互",
+  "tags": [
+    "展厅",
+    "活动",
+    "预约",
+    "图文",
+    "日程",
+    "手机"
+  ],
+  "summary": "从展览图文进入场次选择与提交复核。独立的图册和详情弹窗可按订单加用。",
+  "sources": [
+    {
+      "name": "比赛应用背景",
+      "url": "https://www.dlife.love/saig/",
+      "checked_on": "2026-11-28",
+      "note": "本组合为训练示例。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "手机选场次、改人数、核对并提交",
+      "expected": "退出再回来仍能看到已选资料。成功前无回执，成功后只确认一次。"
+    }
+  ],
+  "deliverable": "移动端展览介绍、场次选择与提交复核流程",
+  "use": [
+    {
+      "ref": "editorial-photo-layout@1",
+      "required": true,
+      "digest": "6861fa573222f10dcb03805d06611a0628fff54759231eb0193790dd688703b6"
+    },
+    {
+      "ref": "active-tab-indicator@1",
+      "required": true,
+      "digest": "b18dacc20fb2cd875a8d31752879793e5fb6c69b4b367b2031de80c39aadb2a2"
+    },
+    {
+      "ref": "check-before-submit@1",
+      "required": true,
+      "digest": "8e71ade3aaef57e9cc690768ebb730d0a731cba968c05362f46e1b4ae82afa2f"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "approval-workflow-request",
+  "version": 1,
+  "title": "申请字段",
+  "kind": "业务流程",
+  "tags": [
+    "审批",
+    "工单",
+    "自动化"
+  ],
+  "summary": "申请编号唯一。合法类别为 poster 或 stand。数量为正整数",
+  "sources": [
+    {
+      "name": "Microsoft Learn 审批工作流",
+      "url": "https://learn.microsoft.com/en-us/power-automate/modern-approvals",
+      "checked_on": "2026-11-28",
+      "note": "公开参考"
+    }
+  ],
+  "tests": [],
+  "reuse": "原创比赛演练规格，可按真实订单替换",
+  "stack": "不限"
+}

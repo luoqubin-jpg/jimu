@@ -1,0 +1,57 @@
+{
+  "id": "stock-replenishment",
+  "version": 1,
+  "title": "包子铺补货清单",
+  "kind": "表格处理",
+  "tags": [
+    "补货",
+    "盘点",
+    "数据校验"
+  ],
+  "summary": "原创赛前练习 · 补货清单、异常清单和导入说明",
+  "sources": [
+    {
+      "name": "SAIG 赛事场景背景",
+      "url": "https://www.dlife.love/saig/",
+      "checked_on": "2026-11-28",
+      "note": "赛事背景。练习数据由本案例库编写。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "现存量等于预警线",
+      "expected": "B02 无须补货"
+    },
+    {
+      "scenario": "无库存与未知库存并存",
+      "expected": "B05 补 10，B03 标为缺值"
+    },
+    {
+      "scenario": "同一 SKU 两条记录",
+      "expected": "两条都进入异常，仍须能追溯源行"
+    }
+  ],
+  "deliverable": "补货清单、异常清单和导入说明",
+  "use": [
+    {
+      "ref": "stock-replenishment-field-map@1",
+      "required": true,
+      "digest": "a0cb41cd06697146e6e468c5ed27b41ce5438b57f214a46cb280a4826828e2b9"
+    },
+    {
+      "ref": "stock-replenishment-validation@1",
+      "required": true,
+      "digest": "8a92c217888008a6bcd6c8d7efca9bb2559694809f29487248be6e18de3b5bd2"
+    },
+    {
+      "ref": "stock-replenishment-reorder-rule@1",
+      "required": true,
+      "digest": "196809b9a1f8606612cb6d751d754122fb2da43b0ce45ee5cb0ec23a957bd98e"
+    },
+    {
+      "ref": "stock-replenishment-report@1",
+      "required": true,
+      "digest": "49598f4c730d08d5f4959e092b4a92c7f28051233915c75658ffd5505831a4e1"
+    }
+  ]
+}
