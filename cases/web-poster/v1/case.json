@@ -1,0 +1,75 @@
+{
+  "id": "web-poster",
+  "title": "活动主视觉与日程",
+  "version": 1,
+  "kind": "前端案例",
+  "tags": [
+    "音乐",
+    "演出",
+    "节庆",
+    "无照片活动",
+    "前端",
+    "排版"
+  ],
+  "summary": "一套可变尺寸的主视觉、活动事实和可选日程。",
+  "sources": [
+    {
+      "name": "Pentagram · The Public Theater",
+      "url": "https://www.pentagram.com/work/the-public-theater/story",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "M+ · 石汉瑞《香港之进展》",
+      "url": "https://www.mplus.org.hk/sc/collection/objects/poster-progress-hong-kong-20175/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "Poster House · The Swiss Grid",
+      "url": "https://swissgrid.posterhouse.org/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "PORTO ROCHA · Vevo 动态识别",
+      "url": "https://www.portorocha.com/vevo/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主流程",
+      "expected": "把标题和日期换成长值，检查手机与指定成品尺寸。逐场对照原订单，不能产生假链接。"
+    }
+  ],
+  "deliverable": "一套可变尺寸的主视觉、活动事实和可选日程。",
+  "use": [
+    {
+      "ref": "ui-type@1",
+      "required": true,
+      "digest": "ae95fc269821438c0d51cdcf84766ca769fe53900a94404e082033268b6e1975"
+    },
+    {
+      "ref": "ui-poster@1",
+      "required": false,
+      "digest": "2f90a458483eb70dacb2db614b48250c63e9eaef46ed9e5c8c4ed8a552202f22"
+    },
+    {
+      "ref": "ui-artwork@1",
+      "required": false,
+      "digest": "b833eb55baf16ea27f299464907c77f21f604fba9456b3edebe94827ff83dfc2"
+    },
+    {
+      "ref": "active-tab-indicator@1",
+      "required": false,
+      "digest": "b18dacc20fb2cd875a8d31752879793e5fb6c69b4b367b2031de80c39aadb2a2"
+    },
+    {
+      "ref": "check-before-submit@1",
+      "required": false,
+      "digest": "8e71ade3aaef57e9cc690768ebb730d0a731cba968c05362f46e1b4ae82afa2f"
+    }
+  ]
+}

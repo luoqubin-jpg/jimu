@@ -1,0 +1,90 @@
+{
+  "id": "ui-atlas",
+  "version": 1,
+  "title": "城市画报",
+  "kind": "视觉方案",
+  "tags": [
+    "城市",
+    "街区",
+    "场馆",
+    "路线",
+    "前端",
+    "排版"
+  ],
+  "summary": "地图或地标插画承担主视觉，站名、距离依据和实际入口保留横向可读。",
+  "design": {
+    "key": "atlas",
+    "name": "城市画报",
+    "forWhat": "城市、街区、场馆、路线",
+    "title": "慢游江岸，沿江漫步",
+    "tryIt": "选择站点，核对地图和行程",
+    "focus": "地图或地标插画承担主视觉，站名、距离依据和实际入口保留横向可读。",
+    "grid": "地图约占 7 栏，另一侧按时间排 5 栏站点。标题、江线与行程共享一条方向，选中地点在两边用同号标出。",
+    "type": "城市题签用宋体，站点与导航用黑体。竖排只给短题签，日期和路程用横排数字。",
+    "mobile": "先站点摘要和切换控件，再地图与可展开列表。短屏允许整页自然滚动，地图不拦截页面滚动。",
+    "motion": "点图或列表都更新一个地点 ID，旧镜头可中断。示意路线与实测路线用线型和文字双重区分。",
+    "art": "沿真实街区提炼一处屋顶、一段水系和路牌编号。缺地理数据时给顺序示意并清楚标注。",
+    "avoid": "不假造地理精度、导航时间、营业时间或推荐依据。纸纹不覆盖正文。",
+    "check": "键盘和触摸都能换站，快速往返后文本、选中点与路线一致。没地图也能从列表进入站点。",
+    "example": "做武汉江岸的城市导览网页，手绘地图和散步路线能互相定位。",
+    "colors": [
+      "#f4ebd5",
+      "#173638",
+      "#9d341d",
+      "#fff9ee",
+      "#e4dac0",
+      "#3b5652"
+    ],
+    "sources": [
+      "points",
+      "mplus",
+      "museum",
+      "cjk"
+    ],
+    "font": "serif",
+    "demo": "demo.html",
+    "code": "TOKENS.css"
+  },
+  "sources": [
+    {
+      "name": "Codrops · Interactive Points",
+      "url": "https://tympanus.net/Development/InteractivePoints/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "M+ · 石汉瑞《香港之进展》",
+      "url": "https://www.mplus.org.hk/sc/collection/objects/poster-progress-hong-kong-20175/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "DEPT® · Louisiana 现代艺术馆",
+      "url": "https://www.dept.global/case/bringing-art-to-life-in-a-digital-manner/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · 中文排版需求",
+      "url": "https://www.w3.org/TR/clreq/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主任务",
+      "expected": "键盘和触摸都能换站，快速往返后文本、选中点与路线一致。没地图也能从列表进入站点。"
+    },
+    {
+      "scenario": "320px 与长内容",
+      "expected": "先站点摘要和切换控件，再地图与可展开列表。短屏允许整页自然滚动，地图不拦截页面滚动。"
+    },
+    {
+      "scenario": "减少动态效果",
+      "expected": "立即显示终态，控制、焦点和业务结果完整。"
+    }
+  ],
+  "reuse": "原创前端示例与设计方法。替换品牌、演示数据和素材，外站图片、字体与商标未打包。",
+  "stack": "HTML、CSS 与原生 JavaScript，无外部请求"
+}

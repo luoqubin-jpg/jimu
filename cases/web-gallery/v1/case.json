@@ -1,0 +1,70 @@
+{
+  "id": "web-gallery",
+  "title": "作品浏览与展览信息",
+  "version": 1,
+  "kind": "前端案例",
+  "tags": [
+    "摄影",
+    "建筑",
+    "展览",
+    "作品集",
+    "前端",
+    "排版"
+  ],
+  "summary": "浏览作品、图注和展期，保留当前位置。",
+  "sources": [
+    {
+      "name": "DEPT® · Louisiana 现代艺术馆",
+      "url": "https://www.dept.global/case/bringing-art-to-life-in-a-digital-manner/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "FLOT NOIR · MERSI 建筑作品集",
+      "url": "https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "Poster House · The Swiss Grid",
+      "url": "https://swissgrid.posterhouse.org/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · 中文排版需求",
+      "url": "https://www.w3.org/TR/clreq/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主流程",
+      "expected": "切到第二件，打开参观信息，再返回确认仍是第二件。仅一件时隐藏冗余翻页。"
+    }
+  ],
+  "deliverable": "浏览作品、图注和展期，保留当前位置。",
+  "use": [
+    {
+      "ref": "ui-artwork@1",
+      "required": true,
+      "digest": "b833eb55baf16ea27f299464907c77f21f604fba9456b3edebe94827ff83dfc2"
+    },
+    {
+      "ref": "ui-gallery@1",
+      "required": false,
+      "digest": "42a14a27828455b2a9c2d85f3c2c0d11ececa72c88fd005f44df61e8630cfccf"
+    },
+    {
+      "ref": "thumbnail-gallery@1",
+      "required": false,
+      "digest": "7c7c38a260c518cbefd1a923ed1f2939e1f5c0a46ec0b96e71195667f5298af2"
+    },
+    {
+      "ref": "modal-detail@1",
+      "required": false,
+      "digest": "cf7fd7e40d39df9c24ecc7816f32b06f7c59e853a7ff63d0615d7ca472c5efa9"
+    }
+  ]
+}

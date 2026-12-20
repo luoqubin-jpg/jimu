@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>阅览室，有出处的接待问答 · 原创演示</title>
+<style>
+:root{--bg:#f2f0e6;--ink:#202f33;--accent:#265644;--on:#ffffff;--soft:#e4e9da;--muted:#4d5f5a;--serif:"Bodoni MT",Baskerville,Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--pad:clamp(18px,4.15vw,88px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;line-break:strict}
+button,input,select{color:inherit;font:inherit}button,a{touch-action:manipulation}button{border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 12px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit;text-underline-offset:.26em}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}svg{display:block;width:100%;height:auto}small,.mono{font:12px/1.4 var(--mono);letter-spacing:.06em}.label{font-size:13px;letter-spacing:.07em}main,section,aside,div,button,figure{min-width:0}[hidden]{display:none!important}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);padding:11px 20px;min-height:46px;font-weight:700;text-decoration:none;gap:1.5em}.action:hover{filter:brightness(1.1)}.num{font-variant-numeric:tabular-nums}.demo{color:var(--muted);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.fine{border-top:1px solid currentColor;opacity:.35}button,summary,a{transition:color .16s,background-color .16s,outline-color .16s}button svg{pointer-events:none}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:1.2rem}details>summary:before{content:"+";font:22px var(--mono)}details[open]>summary:before{content:"−"}summary::-webkit-details-marker{display:none}
+@media(max-width:480px){.mono,small{font-size:11px}.label{font-size:12px}}
+
+:root{--edge:#b6beab}body{background:#f5f3ea;color:#21302f}header,main,footer{margin-inline:auto;width:min(92%,1270px)}
+header{padding:18px 0 16px;border-bottom:1px solid #72806f}.brand{display:flex;align-items:center;gap:12px;font:700 20px var(--serif)}.brand svg{width:34px;stroke:#285744;fill:none;stroke-width:2}
+main{display:grid;grid-template-columns:4fr 7fr;gap:6vw;align-items:start;padding:clamp(24px,4vw,74px) 0}
+h1{font:500 clamp(40px,4.8vw,74px)/1.18 var(--serif);margin:19px 0}.intro{color:#465952;line-height:1.85}
+aside svg{max-width:338px;margin-top:26px}
+.kicker{font:13px var(--mono);color:#335746;letter-spacing:.08em}
+.paper{position:relative;background:#fffefa;border-top:3px solid var(--accent);padding:clamp(17px,3vw,42px);box-shadow:0 5px 0 -1px #ececdf,0 6px 0 #c5cab9,0 13px 24px #5857450c}
+#question{font-size:clamp(19px,2vw,29px);line-height:1.45;margin:21px 0 14px;display:flex;align-items:baseline;gap:14px}
+#question:before{content:"问";font:600 16px var(--serif);color:var(--accent);border:1px solid;padding:3px;flex:none}
+#q{overflow-wrap:anywhere}#answer{font-size:17px;line-height:1.82}.citation{display:inline-block;font-size:14px;min-height:40px;padding-inline:0;text-decoration:underline;text-underline-offset:4px;color:#235746}
+#source{padding:12px 14px;background:#eef0e4;border-left:3px solid var(--accent);margin:5px 0 18px;font-size:14px}
+form{border-top:1px solid var(--edge);padding-top:20px;margin-top:16px}label{font-size:14px;font-weight:650;display:block;margin-bottom:9px}.field{display:flex;border:1px solid #87958b;background:white}input{width:100%;min-width:0;padding:11px 12px;border:0;background:none}input:focus-visible{position:relative}.field button{font-size:15px;padding:9px 18px;flex:none}
+.prompts{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}.prompts button,#clear{font-size:14px;color:var(--accent);padding:0;min-height:42px}.prompts button:hover,#clear:hover{text-decoration:underline;text-underline-offset:4px}
+footer{padding:15px 0;border-top:1px solid #b2bdac}#error{font-size:14px;color:#92361e;margin-top:8px}
+@media(max-width:690px){header{padding:12px 0}main{grid-template-columns:1fr;gap:17px;padding-block:20px 30px}aside{position:relative}aside svg{width:30%;position:absolute;top:0;right:0;margin:0;max-height:90px}aside h1{margin:10px 0;font-size:34px}aside h1 br{display:none}.intro{font-size:14px}.paper{padding:16px}#question{margin:12px 0 10px;gap:8px}#answer{font-size:16px}.prompts{gap:0 12px}.prompts button{font-size:13px}.kicker{font-size:11px}footer small{display:none}form{margin-top:10px;padding-top:13px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="row"><div class="brand"><svg viewBox="0 0 36 30" aria-hidden="true"><path d="M18 7Q11 1 2 3V24Q12 23 18 28Q24 23 34 24V3Q25 1 18 7V28M7 10L13 12M7 15L13 17M29 10L23 12M29 15L23 17"/></svg>青苔阅览室</div><span class="mono">本地资料　03 则</span></header>
+<main><aside><div class="kicker">读者服务　/　咨询台</div><h1>来之前，<br>问一问。</h1><p class="intro">这里可以查开放时间、借阅和交通。</p>
+<svg viewBox="0 0 360 213" aria-hidden="true"><defs>
+<pattern id="ridges" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.4" height="5" fill="#567461"/></pattern></defs>
+<circle cx="245" cy="58" r="52" fill="#eeaa6c"/>
+<g stroke="#264f40" stroke-width="2" stroke-linejoin="round">
+<path d="M45 192V99L180 28L318 99V192" fill="#faf7e6"/><path d="M26 101L180 18L332 101Z" fill="url(#ridges)"/><path d="M30 103H330V114H30Z" fill="#eff0d9"/>
+<path d="M52 117h18v64h-18Z" fill="url(#ridges)"/><path d="M91 117h18v64h-18Z" fill="url(#ridges)"/><path d="M130 117h18v64h-18Z" fill="url(#ridges)"/><path d="M169 117h18v64h-18Z" fill="url(#ridges)"/><path d="M208 117h18v64h-18Z" fill="url(#ridges)"/><path d="M247 117h18v64h-18Z" fill="url(#ridges)"/><path d="M286 117h18v64h-18Z" fill="url(#ridges)"/>
+<path d="M34 184H326V194H34ZM20 194H340V205H20Z" fill="#f7f2d7"/><path d="M0 206H360" fill="none"/><path d="M172 65A12 12 0 1 1 194 65A12 12 0 0 1 172 65Z" fill="#265644"/></g></svg>
+</aside>
+<section class="paper" aria-label="问答卡">
+<div class="row"><span class="kicker" id="label">正在查阅　/　01</span><button id="clear">清空</button></div>
+<div role="status" aria-atomic="true"><h2 id="question"><span id="q"></span></h2><p id="answer"></p></div>
+<button id="cite" aria-expanded="false" aria-controls="source" class="citation"></button>
+<p id="source" hidden></p>
+<form novalidate><label for="input">再问一个问题</label><div class="field"><input id="input" maxlength="160" required placeholder="输入要查询的内容" autocomplete="off"/><button class="action">查询 ↗</button></div><p id="error" role="alert" hidden>请先写一个问题，也可以点下方例问。</p></form>
+<div class="prompts" aria-label="常见问题"><button>几点开门？</button><button>能借几本？</button><button>怎么去？</button></div>
+</section></main><footer class="row"><span class="demo">虚构图书馆 · 本地关键词匹配，不联网</span><small>READING ROOM　/　03</small></footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const docs=[
+ [/开放|几点开|几点关|开门|关门|闭馆|开馆|周末开/,'开放公告','周二至周日 09:00–18:00 开放，周一闭馆。','开放日为每周二至周日，开放时段 09:00–18:00，周一不开放。节假日另行公告。'],
+ [/借几本|借阅规则|借阅上限|能借多少|可以借多少|借期|能借多久|最多借|借书数量|借阅期限/,'借阅规则','每张读者证最多借 3 本，借期为 14 天。','每证借阅上限 3 本。借期从当天算起，共 14 天。'],
+ [/怎么去|怎么到|交通指引|哪.*入口|哪.*出站|几号口|哪个出口|怎样去/,'交通指引','请从青苔街站的 2 号口出站，沿东街步行至阅读广场。','入口在阅读广场东侧。青苔街站 2 号口沿东街可达。']
+];
+function clearError(){ $('input').removeAttribute('aria-invalid');$('input').removeAttribute('aria-describedby');$('error').hidden=true; }
+function query(text){
+ clearError();
+ $('source').hidden=true;$('source').textContent='';$('cite').setAttribute('aria-expanded','false');
+ const found=docs.map((d,i)=>d[0].test(text)?i:-1).filter(i=>i>=0);
+ const i=found.length===1&&!/节假日|春节|国庆|寒假|暑假|中秋|五一|特殊安排|停车|费用|免费|续借|办证|电影|活动|电话|人数|历史|餐厅|晚餐|食堂|今天|明天|几点到/.test(text)?found[0]:-1;
+ $('q').textContent=text||'想了解什么？';
+ $('input').value='';
+ $('label').textContent=i>=0?'查到依据　/　0'+(i+1):text?'待核实':'读者咨询';
+ $('cite').hidden=i<0;
+ $('answer').textContent=!text?'从下方选择一个题目，或输入问题。':i<0?(found.length>1?'请分开问开放、借阅或交通中的一个问题。':'这三则资料里没有可靠答案。请向现场服务台核实。'):docs[i][2];
+ if(i>=0){
+   $('cite').textContent='查看出处 0'+(i+1)+' · '+docs[i][1];
+   $('source').textContent=docs[i][3];
+ }
+}
+$('cite').onclick=()=>{$('source').hidden=!$('source').hidden;$('cite').setAttribute('aria-expanded',String(!$('source').hidden))};
+$('clear').onclick=()=>{query('');$('input').focus()};
+document.querySelectorAll('.prompts button').forEach(b=>b.onclick=()=>query(b.textContent));
+$('input').oninput=clearError;
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ const text=$('input').value.trim();
+ if(text)query(text);
+ else{$('error').hidden=false;$('input').setAttribute('aria-invalid','true');$('input').setAttribute('aria-describedby','error');$('input').focus()}
+};
+query('阅览室几点开门？');
+</script>
+</body></html>

@@ -1,0 +1,90 @@
+{
+  "id": "ui-gallery",
+  "version": 1,
+  "title": "图录展陈",
+  "kind": "视觉方案",
+  "tags": [
+    "摄影",
+    "建筑",
+    "展览",
+    "作品集",
+    "前端",
+    "排版"
+  ],
+  "summary": "展名与一张能独立成立的主作先形成对视，访问信息落在同一条基线上。",
+  "design": {
+    "key": "gallery",
+    "name": "图录展陈",
+    "forWhat": "摄影、建筑、展览、作品集",
+    "title": "潮间，岛屿摄影展",
+    "tryIt": "换一件作品，观察图像、序号与图注",
+    "focus": "展名与一张能独立成立的主作先形成对视，访问信息落在同一条基线上。",
+    "grid": "大屏分 12 栏。标题与展期占 4 栏，空出 1 栏，作品占 7 栏。图注贴主图下缘，下一组换成竖图与侧注，让图片长宽决定节奏。",
+    "type": "中文宋体或有力度的黑体二选一，标题 clamp(2.6rem,6vw,6rem)，正文 1rem/1.75，图号用等宽数字。",
+    "mobile": "先标题、展期和主操作，再完整主图与翻页。竖作保留原比例，横作另定焦点，不强制全屏。",
+    "motion": "作品切换让新图沿横轴出现，图名和序号同时更新。列表返回后定位到原作。",
+    "art": "主图按 5∶4 规划展示位，画面深处留空气，细节有一处高彩度锚点。无图时改做有编号与大字的目录。",
+    "avoid": "不能用三列等大缩略卡替代首屏，也不能让预约只出现在最后一屏。",
+    "check": "双击换图后序号、标题、替代文本一致，缺图仍可看展期与操作。",
+    "example": "左岸书店要做一个摄影展作品集，图像要有杂志感，可以切换作品。",
+    "colors": [
+      "#f3f0e8",
+      "#202620",
+      "#a6381e",
+      "#ffffff",
+      "#e4e1d8",
+      "#50574c"
+    ],
+    "sources": [
+      "museum",
+      "mersi",
+      "swiss",
+      "cjk"
+    ],
+    "font": "serif",
+    "demo": "demo.html",
+    "code": "TOKENS.css"
+  },
+  "sources": [
+    {
+      "name": "DEPT® · Louisiana 现代艺术馆",
+      "url": "https://www.dept.global/case/bringing-art-to-life-in-a-digital-manner/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "FLOT NOIR · MERSI 建筑作品集",
+      "url": "https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "Poster House · The Swiss Grid",
+      "url": "https://swissgrid.posterhouse.org/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · 中文排版需求",
+      "url": "https://www.w3.org/TR/clreq/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主任务",
+      "expected": "双击换图后序号、标题、替代文本一致，缺图仍可看展期与操作。"
+    },
+    {
+      "scenario": "320px 与长内容",
+      "expected": "先标题、展期和主操作，再完整主图与翻页。竖作保留原比例，横作另定焦点，不强制全屏。"
+    },
+    {
+      "scenario": "减少动态效果",
+      "expected": "立即显示终态，控制、焦点和业务结果完整。"
+    }
+  ],
+  "reuse": "原创前端示例与设计方法。替换品牌、演示数据和素材，外站图片、字体与商标未打包。",
+  "stack": "HTML、CSS 与原生 JavaScript，无外部请求"
+}

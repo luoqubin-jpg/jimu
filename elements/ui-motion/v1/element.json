@@ -1,0 +1,54 @@
+{
+  "id": "ui-motion",
+  "version": 1,
+  "title": "状态驱动的单次动效",
+  "kind": "动效",
+  "tags": [
+    "取消",
+    "减少动态",
+    "动画",
+    "动效",
+    "转场",
+    "滑入"
+  ],
+  "summary": "先提交状态和可见终态，后叠加过渡。",
+  "design": {
+    "key": "motion",
+    "code": "motion.mjs",
+    "rule": "先提交状态和可见终态，后叠加过渡。点击反馈从 120ms 起，局部切换 200ms，章节约 360ms。项目已有节奏优先。一个视区限一处显著动作，频繁操作无等待。禁用动效时去掉移动、缩放和延迟，保留选中与结果。",
+    "usage": "将 bindMotion(node) 挂到变化内容，状态渲染完调用 play('change')、play('press') 或 play('chapter')，卸载时 destroy()。同一节点新动作取消旧动作。避免整页反复飞入和每个字排队。不要用动画结束事件控制业务成功。",
+    "test": "连续切换十次、切到后台回来、中途打开减少动态偏好。状态只跟最后的操作，控件始终可用。"
+  },
+  "sources": [
+    {
+      "name": "IBM Carbon · 动效",
+      "url": "https://v10.carbondesignsystem.com/guidelines/motion/overview/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "PORTO ROCHA · Vevo 动态识别",
+      "url": "https://www.portorocha.com/vevo/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · C39 减少动画",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "单独修改",
+      "expected": "连续切换十次、切到后台回来、中途打开减少动态偏好。状态只跟最后的操作，控件始终可用。"
+    },
+    {
+      "scenario": "回归原功能",
+      "expected": "与修改前对照相同数据，原来的接口、键盘顺序与任务结果一致。"
+    }
+  ],
+  "reuse": "原创前端示例与设计方法。替换品牌、演示数据和素材，外站图片、字体与商标未打包。",
+  "stack": "HTML、CSS 与原生 JavaScript，无外部请求"
+}

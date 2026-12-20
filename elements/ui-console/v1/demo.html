@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>北仓，展馆运营 · 原创演示</title>
+<style>
+:root{--bg:#f5f7f8;--ink:#15242b;--accent:#075f52;--on:#ffffff;--soft:#e5eceb;--muted:#435961;--serif:"Bodoni MT",Baskerville,Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--pad:clamp(18px,4.15vw,88px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;line-break:strict}
+button,input,select{color:inherit;font:inherit}button,a{touch-action:manipulation}button{border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 12px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit;text-underline-offset:.26em}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}svg{display:block;width:100%;height:auto}small,.mono{font:12px/1.4 var(--mono);letter-spacing:.06em}.label{font-size:13px;letter-spacing:.07em}main,section,aside,div,button,figure{min-width:0}[hidden]{display:none!important}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);padding:11px 20px;min-height:46px;font-weight:700;text-decoration:none;gap:1.5em}.action:hover{filter:brightness(1.1)}.num{font-variant-numeric:tabular-nums}.demo{color:var(--muted);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.fine{border-top:1px solid currentColor;opacity:.35}button,summary,a{transition:color .16s,background-color .16s,outline-color .16s}button svg{pointer-events:none}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:1.2rem}details>summary:before{content:"+";font:22px var(--mono)}details[open]>summary:before{content:"−"}summary::-webkit-details-marker{display:none}
+@media(max-width:480px){.mono,small{font-size:11px}.label{font-size:12px}}
+
+:root{--line:#d6dfdf;--bg:#fcfdfd}
+body{font-family:"Segoe UI",var(--sans);color:#162a33}header{border-bottom:1px solid var(--line);padding:14px var(--pad)}header .row{gap:13px;font-size:16px;font-weight:700}header svg{width:29px}.scope{border-left:1px solid #bccdca;padding-left:14px;font-size:14px;color:var(--muted);font-weight:500}.demo{letter-spacing:.02em;display:flex;align-items:center;gap:8px}.demo:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#247b65}
+main{max-width:1340px;margin:0 auto;padding:clamp(20px,3.6vw,54px) var(--pad) 22px}
+h1{font-size:clamp(24px,2.8vw,34px);font-weight:650;letter-spacing:-.04em}.day{font:13px var(--mono);color:var(--muted);display:block;margin-top:8px;letter-spacing:.035em}
+.filters{display:flex;background:#edf2f1;padding:4px;border-radius:8px}.filters button{padding:5px clamp(12px,1.6vw,25px);font-size:14px;border-radius:5px;min-height:37px}.filters button:hover{background:#dde6e3}.filters [aria-pressed=true]{background:white;border:1px solid #c1ceca;font-weight:bold;box-shadow:0 1px 2px #0001}
+.readings{display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid var(--line);margin:25px 0;padding:20px 0}.readings div+div{border-left:1px solid var(--line);padding-left:3vw}
+dt{font-size:13px;color:var(--muted)}dd{font-size:clamp(28px,3.9vw,52px);line-height:1.2;font-weight:580;letter-spacing:-.035em;margin-top:6px}
+h2{font-size:16px;font-weight:650}#caption{font-size:14px;font-weight:650;color:var(--accent)}
+.graph{position:relative;background:repeating-linear-gradient(to top,#d7e0e0 0 1px,transparent 1px 25%);margin:30px 0 45px;display:grid;grid-template-columns:repeat(8,1fr);height:clamp(122px,22vh,276px);gap:clamp(2px,1.4vw,22px);border-top:1px solid var(--line)}
+.bar{display:flex;align-items:flex-end;height:100%;padding:0 clamp(2px,.9vw,14px);position:relative}
+.bar i{display:block;width:100%;height:var(--h);background:#628d86;border-radius:3px 3px 0 0;transition:height .22s ease-out,background .16s}
+.bar:hover i{background:#386159}.bar[aria-pressed=true] i{background:var(--accent)}
+.bar span,.bar b{position:absolute;white-space:nowrap;left:50%;transform:translateX(-50%);font-size:12px}.bar span{top:calc(100% + 7px);color:#44595c}.bar b{bottom:calc(var(--h) + 3px);color:#1c4840;font-size:13px}
+.bar[aria-pressed=true] span{text-decoration:underline 2px;text-underline-offset:3px;color:#003d38;font-weight:700}
+.divide{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 0;border-top:1px solid var(--line)}.divide strong{font-size:15px}
+.detail{background:#eef5f3;padding:14px 15px;margin:18px 0;border-left:3px solid var(--accent);font-size:14px}
+summary{font-weight:640;font-size:14px}details{border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:10px 4px}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--muted)}tr[data-here=true]{background:#e4efec}
+@media(max-width:620px){.top{flex-wrap:wrap;gap:17px}.filters{width:100%}.filters button{flex:1;min-height:44px}.readings{margin:17px 0;padding:18px 0}dt{font-size:12px}dd{font-size:24px}.graph{gap:0;margin:31px 0 37px}.bar{padding:0 4px}.bar span,.bar b{font-size:11px}.scope{display:none}header .row{font-size:15px;gap:9px}.detail{font-size:13px}.plothead{flex-wrap:wrap}th,td{font-size:13px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="row"><div class="row"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#075f52"/><path stroke="#fff" stroke-width="3.6" d="M8 23V13m8 10V6m8 17V10"/></svg>北仓美术馆 <span class="scope">场馆运营</span></div><span class="demo">模拟数据</span></header>
+<main class="num"><div class="row top"><div><h1>客流概览</h1><p class="day">08.24　/　09:00 — 17:00</p></div><div class="filters" role="group" aria-label="选择场馆"><button aria-pressed="true">全部</button><button aria-pressed="false">东馆</button><button aria-pressed="false">西馆</button></div></div>
+<dl class="readings"><div><dt>入馆人次</dt><dd id="total">—</dd></div><div><dt>峰值时段</dt><dd id="peak">—</dd></div><div><dt>峰值人次</dt><dd id="value">—</dd></div></dl>
+<div class="row plothead"><h2 id="charttitle">每小时入馆人次</h2><span id="caption"></span></div>
+<div class="graph" role="group" aria-labelledby="charttitle" id="graph"></div>
+<p class="detail" id="detail" role="status" aria-atomic="true">点选柱形查看时段</p>
+<details><summary>分时明细</summary><table><thead><tr><th>起始时间</th><th>东馆</th><th>西馆</th><th id="column">所选合计</th></tr></thead><tbody id="rows"></tbody></table></details>
+<noscript>交互图表需要启用 JavaScript，此处没有真实场馆数据。</noscript></main>
+
+<script>
+"use strict";
+
+const groups=['全部','东馆','西馆'],east=[91,140,182,122,161,192,144,65],west=[45,98,125,90,167,121,77,59];
+const $=id=>document.getElementById(id),filters=[...document.querySelectorAll('.filters button')],hour=i=>String(9+i).padStart(2,'0')+':00';
+let scope=0,slot=4;
+const bars=east.map((_,i)=>{let b=document.createElement('button');b.className='bar';b.innerHTML='<i></i><b></b><span>'+hour(i)+'</span>';b.onclick=()=>{slot=i;render()};$('graph').appendChild(b);return b});
+function render(){
+ let data=east.map((n,i)=>scope===0?n+west[i]:scope===1?n:west[i]);
+ let sum=data.reduce((a,b)=>a+b,0),peak=Math.max(...data);
+ $('total').textContent=sum.toLocaleString('en-US');$('value').textContent=peak;$('peak').textContent=hour(data.indexOf(peak));
+ $('caption').textContent=groups[scope]+' · '+sum.toLocaleString('en-US')+' 人次';
+ $('column').textContent=groups[scope]+'合计';
+ filters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===scope)));
+ bars.forEach((b,i)=>{
+  b.style.setProperty('--h',data[i]/4+'%');
+  b.querySelector('b').textContent=data[i];
+  b.setAttribute('aria-label',hour(i)+' '+data[i]+' 人次');
+  b.setAttribute('aria-pressed',String(i===slot));
+ });
+ $('detail').textContent=groups[scope]+'　'+hour(slot)+'–'+hour(slot+1)+'　入馆 '+data[slot]+' 人次，占所选全天的 '+(100*data[slot]/sum).toFixed(1)+'%。';
+ $('rows').innerHTML=data.map((v,i)=>'<tr data-here="'+(i===slot)+'"><td>'+hour(i)+'</td><td>'+east[i]+'</td><td>'+west[i]+'</td><td>'+v+'</td></tr>').join('');
+}
+filters.forEach((b,i)=>b.onclick=()=>{scope=i;render()});render();
+</script>
+</body></html>

@@ -1,0 +1,82 @@
+{
+  "id": "ui-play",
+  "version": 1,
+  "title": "插画游乐场",
+  "kind": "视觉方案",
+  "tags": [
+    "寻物",
+    "闯关",
+    "游戏化互动",
+    "前端",
+    "排版"
+  ],
+  "summary": "一眼看清当前任务和能操作的场景。插画内的物件就是玩家会用到的线索。",
+  "design": {
+    "key": "play",
+    "name": "插画游乐场",
+    "forWhat": "寻物、闯关、游戏化互动",
+    "title": "月光邮局，林间寻物",
+    "tryIt": "按线索寻找物件，完成后重玩",
+    "focus": "一眼看清当前任务和能操作的场景。插画内的物件就是玩家会用到的线索。",
+    "grid": "画面保留完整坐标系，场外是短提示、得分与重来。前、中、远三层用明度分开，点击区不被前景挡住。",
+    "type": "标题用粗黑体或本地圆体，玩法提示完整可换行，分数定宽避免跳动。",
+    "mobile": "按场景比例留位。图上目标难点时用下方大号文字按钮，共用判定函数，支持单手和键盘。",
+    "motion": "命中在目标处反馈，再更新分数。错选说明可重试，结算后停止计分。关掉动效时用形状与文字保留结果。",
+    "art": "围绕任务画 3 个轮廓明显的原创物件。纹理退到非点击区。没插画时做清楚可玩的文字版。",
+    "avoid": "不要遮住目标，不用只有鼠标悬停才发现的线索，不用装饰动效延迟判定。",
+    "check": "同一目标连续点只加一次，错选无分，重玩清零。横竖屏切换后热点与图像对齐。",
+    "example": "做一款月光森林的亲子寻物小游戏，玩家看提示找东西，能计分和重玩。",
+    "colors": [
+      "#15284a",
+      "#fff5dc",
+      "#fed45b",
+      "#1b2840",
+      "#243b60",
+      "#c2d6f3"
+    ],
+    "sources": [
+      "puzzle",
+      "points",
+      "carbon"
+    ],
+    "font": "sans",
+    "demo": "demo.html",
+    "code": "TOKENS.css"
+  },
+  "sources": [
+    {
+      "name": "Google Arts & Culture · Puzzle Party",
+      "url": "https://experiments.withgoogle.com/puzzle-party",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "Codrops · Interactive Points",
+      "url": "https://tympanus.net/Development/InteractivePoints/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "IBM Carbon · 动效",
+      "url": "https://v10.carbondesignsystem.com/guidelines/motion/overview/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主任务",
+      "expected": "同一目标连续点只加一次，错选无分，重玩清零。横竖屏切换后热点与图像对齐。"
+    },
+    {
+      "scenario": "320px 与长内容",
+      "expected": "按场景比例留位。图上目标难点时用下方大号文字按钮，共用判定函数，支持单手和键盘。"
+    },
+    {
+      "scenario": "减少动态效果",
+      "expected": "立即显示终态，控制、焦点和业务结果完整。"
+    }
+  ],
+  "reuse": "原创前端示例与设计方法。替换品牌、演示数据和素材，外站图片、字体与商标未打包。",
+  "stack": "HTML、CSS 与原生 JavaScript，无外部请求"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "web-story",
+  "title": "分章节的图文叙事",
+  "version": 1,
+  "kind": "前端案例",
+  "tags": [
+    "科普",
+    "数据故事",
+    "专题",
+    "长文",
+    "前端",
+    "排版"
+  ],
+  "summary": "按段落探索图表，可回退、跳转并阅读静态内容。",
+  "sources": [
+    {
+      "name": "The Pudding · 图文滚动叙事",
+      "url": "https://pudding.cool/process/scrollytelling-sticky/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "PORTO ROCHA · Vevo 动态识别",
+      "url": "https://www.portorocha.com/vevo/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · 中文排版需求",
+      "url": "https://www.w3.org/TR/clreq/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · C39 减少动画",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主流程",
+      "expected": "前进、回看、连续跳转时结论与图一致。关闭脚本仍能读出每个数字含义。"
+    }
+  ],
+  "deliverable": "按段落探索图表，可回退、跳转并阅读静态内容。",
+  "use": [
+    {
+      "ref": "ui-type@1",
+      "required": true,
+      "digest": "ae95fc269821438c0d51cdcf84766ca769fe53900a94404e082033268b6e1975"
+    },
+    {
+      "ref": "ui-story@1",
+      "required": false,
+      "digest": "f0c572a52b26d456b2f6f8b099171f1cf2849b5fc7d6336d96ddf97e6d2cb0a4"
+    },
+    {
+      "ref": "chapter-title-reveal@1",
+      "required": false,
+      "digest": "dfd191684644ec6cc6abc0a6d25a0acd7650659d84963de70b84cbc91a755359"
+    },
+    {
+      "ref": "ui-motion@1",
+      "required": false,
+      "digest": "8059bdff87087fdb4e0cb6754e5266586a6a1738bf7152e367ffb7904e121f0d"
+    }
+  ]
+}

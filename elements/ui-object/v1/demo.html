@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>素屿，折光台灯 · 原创演示</title>
+<style>
+:root{--bg:#eeebe3;--ink:#25281e;--accent:#39513e;--on:#ffffff;--soft:#dce0d2;--muted:#50584d;--serif:"Bodoni MT",Baskerville,Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--pad:clamp(18px,4.15vw,88px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;line-break:strict}
+button,input,select{color:inherit;font:inherit}button,a{touch-action:manipulation}button{border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 12px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit;text-underline-offset:.26em}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}svg{display:block;width:100%;height:auto}small,.mono{font:12px/1.4 var(--mono);letter-spacing:.06em}.label{font-size:13px;letter-spacing:.07em}main,section,aside,div,button,figure{min-width:0}[hidden]{display:none!important}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);padding:11px 20px;min-height:46px;font-weight:700;text-decoration:none;gap:1.5em}.action:hover{filter:brightness(1.1)}.num{font-variant-numeric:tabular-nums}.demo{color:var(--muted);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.fine{border-top:1px solid currentColor;opacity:.35}button,summary,a{transition:color .16s,background-color .16s,outline-color .16s}button svg{pointer-events:none}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:1.2rem}details>summary:before{content:"+";font:22px var(--mono)}details[open]>summary:before{content:"−"}summary::-webkit-details-marker{display:none}
+@media(max-width:480px){.mono,small{font-size:11px}.label{font-size:12px}}
+
+body{background:#f7f6f0}header{margin-inline:var(--pad);padding-block:19px;border-bottom:1px solid #cccac1}.brand{font:700 23px/1 var(--serif);letter-spacing:.12em}.brand i{font-weight:400;letter-spacing:.03em}header small{color:var(--muted)}
+main{padding:3.2vw var(--pad);display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:center}
+figure{position:relative;isolation:isolate;--hi:#bdc99b;--core:#748059;--lo:#404936;--rim:#262e1d;background:#e0dbd1}
+svg{aspect-ratio:1.02}figcaption{position:absolute;bottom:5%;left:6%;color:#484638}stop{transition:stop-color .34s ease}
+h1{font:500 clamp(38px,4.7vw,89px)/1.12 var(--serif);letter-spacing:-.045em;margin:14px 0 21px}
+.eyebrow{color:var(--muted);font-size:13px;letter-spacing:.12em}.desc{font-size:clamp(14px,1.24vw,19px);line-height:1.86;color:var(--muted);max-width:25em}
+.materials{padding:clamp(17px,2.2vw,32px) 0 18px;margin-top:clamp(18px,3vw,42px);border-top:1px solid #c9c8bd}
+#mat{font-weight:600}.swatches{display:flex;gap:12px;margin-top:15px}.swatches button{display:grid;place-content:center;width:46px;padding:0;border-radius:50%;height:46px;border:1px solid transparent}.swatches i{display:block;width:34px;height:34px;background:var(--tone);border-radius:50%;box-shadow:inset 1px 1px 2px #0003}
+button[aria-pressed=true]{border-color:currentColor}button[aria-pressed=true] i:after{content:'✓';display:grid;place-content:center;width:100%;height:100%;color:white;text-shadow:0 1px 2px #191919;font-weight:700}
+.swatches button:hover{border-color:#858777}details{border-block:1px solid #cccac1;font-size:14px}summary{justify-content:space-between;padding-block:5px}summary:before{order:2}dl{padding-bottom:14px}footer{padding:0 var(--pad) 19px}
+@media(max-width:690px){main{grid-template-columns:1fr;gap:23px;padding-top:18px}figure{max-width:450px;width:100%;margin-inline:auto}figcaption{font-size:11px}header small{font-size:10px}header{padding:15px 0}h1{margin:8px 0 13px;font-size:35px}.materials{margin-top:14px;padding-top:12px}.swatches{margin-top:8px}footer{margin-top:18px}.brand{font-size:21px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="row"><div class="brand">素屿　<i>Sùyu</i></div><small>器物目录　/　照明　03</small></header>
+<main><figure id="lamp"><svg viewBox="0 0 640 620" role="img" aria-labelledby="lamptitle">
+<title id="lamptitle">苔绿色金属穹顶台灯，黄铜立杆和圆形底座</title>
+<defs>
+<linearGradient id="wall" x1="0" y1="1" x2=".9" y2="0"><stop stop-color="#ada999"/><stop offset=".45" stop-color="#d5d1c4"/><stop offset="1" stop-color="#f5eee0"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#c3bcae"/><stop offset="1" stop-color="#ede6d9"/></linearGradient>
+<radialGradient id="dome" cx=".29" cy=".07" r=".83"><stop style="stop-color:var(--hi)"/><stop offset=".39" style="stop-color:var(--core)"/><stop offset=".95" style="stop-color:var(--lo)"/><stop offset="1" style="stop-color:var(--rim)"/></radialGradient>
+<linearGradient id="brass"><stop stop-color="#73552f"/><stop offset=".18" stop-color="#ddb573"/><stop offset=".33" stop-color="#ffecb2"/><stop offset=".45" stop-color="#b88645"/><stop offset=".75" stop-color="#51311d"/><stop offset="1" stop-color="#ba8754"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fffbea"/><stop offset=".63" stop-color="#ffdf97"/><stop offset="1" stop-color="#c1955b"/></radialGradient>
+<linearGradient id="base"><stop style="stop-color:var(--core)"/><stop offset=".45" style="stop-color:var(--lo)"/><stop offset=".86" style="stop-color:var(--rim)"/><stop offset="1" style="stop-color:var(--lo)"/></linearGradient>
+<filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="13"/></filter><filter id="dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<path fill="url(#wall)" d="M0 0H640V440H0Z"/><path fill="#fff7e6" opacity=".34" d="M0 0H378L0 394Z"/>
+<path fill="#6a5d48" opacity=".13" d="M640 27L270 424H355L640 115Z"/>
+<path fill="url(#wood)" d="M0 423H640V620H0Z"/>
+<ellipse cx="399" cy="514" rx="216" ry="25" filter="url(#blur)" fill="#423523" opacity=".48"/><ellipse cx="315" cy="507" rx="122" ry="16" fill="#28251a" opacity=".74"/>
+<path d="M390 498C500 466 582 531 651 496" fill="none" stroke="#433f37" stroke-width="4"/>
+<path d="M197 486v16c0 31 236 31 236 0v-16" fill="url(#base)"/>
+<ellipse cx="315" cy="486" rx="118" ry="21" fill="url(#dome)"/><ellipse cx="315" cy="484" rx="114" ry="20" fill="#fff" opacity=".09"/>
+<ellipse cx="315" cy="480" rx="31" ry="8" fill="#2a230e" opacity=".45"/><rect x="298" y="442" width="34" height="39" rx="8" fill="url(#brass)"/>
+<ellipse cx="315" cy="261" rx="208" ry="30" fill="url(#glow)"/><rect x="303" y="227" width="24" height="238" rx="6" fill="url(#brass)"/>
+<path d="M397 280V378" stroke="#83653e" stroke-width="2.5"/><rect x="393" y="377" width="8" height="21" rx="4" fill="url(#brass)"/>
+<ellipse cx="315" cy="101" rx="18" ry="12" fill="url(#brass)"/>
+<path d="M106 267Q121 104 315 98Q506 103 524 267C442 306 181 306 106 267Z" fill="url(#dome)"/>
+<path d="M106 267C181 296 441 305 524 267" stroke="#bc8b4c" stroke-width="3" fill="none"/>
+<path d="M144 193Q198 113 305 109Q212 125 166 190Z" fill="#fff" opacity=".16" filter="url(#blur)"/>
+<path d="M0 0H640V620H0Z" filter="url(#dust)" style="mix-blend-mode:multiply" opacity=".18"/>
+</svg><figcaption class="mono" id="fig">L–03　/　MOSS</figcaption></figure>
+<section><div class="eyebrow">灯具系列　/　03</div><h1>折光台灯</h1><p class="desc">半弧灯罩把光留在桌面。拉一下黄铜细链，给夜读留一圈暖光。</p>
+<div class="materials"><div class="row" role="status" aria-atomic="true"><span class="label">表面处理</span><span id="mat">苔绿 · 哑光漆</span></div>
+<div class="swatches" role="group" aria-label="选择表面处理">
+<button aria-label="苔绿" aria-pressed="true" style="--tone:#68734b"><i></i></button><button aria-label="赤陶" aria-pressed="false" style="--tone:#a94b2f"><i></i></button><button aria-label="石墨" aria-pressed="false" style="--tone:#444647"><i></i></button></div></div>
+<details><summary>尺寸与型号</summary><dl><div class="row"><dt>型号</dt><dd id="sku">L–03–M</dd></div><div class="row"><dt>直径 × 高度</dt><dd>360 × 385 mm</dd></div><div class="row"><dt>材质</dt><dd>钢 / 黄铜</dd></div></dl></details>
+</section></main><footer class="demo">概念器物 · 尺寸与材质为演示数据</footer>
+
+<script>
+"use strict";
+
+const options=[['苔绿','MOSS','M','#bdc99b','#748059','#404936','#262e1d'],['赤陶','CLAY','C','#eea475','#bf593a','#79321c','#511f0b'],['石墨','INK','I','#b0b6b8','#565b60','#333539','#131416']];
+const $=id=>document.getElementById(id),swatches=[...document.querySelectorAll('.swatches button')];
+swatches.forEach((b,n)=>b.onclick=()=>{
+ const [name,code,sku,...shades]=options[n];
+ swatches.forEach((item,j)=>item.setAttribute('aria-pressed',String(n===j)));
+ ['hi','core','lo','rim'].forEach((k,i)=>$('lamp').style.setProperty('--'+k,shades[i]));
+ $('mat').textContent=name+' · 哑光漆'; $('fig').textContent='L–03　/　'+code;
+ $('sku').textContent='L–03–'+sku;
+ $('lamptitle').textContent=name+'色金属穹顶台灯，黄铜立杆和圆形底座';
+});
+</script>
+</body></html>

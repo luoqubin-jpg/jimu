@@ -1,0 +1,75 @@
+{
+  "id": "web-atlas",
+  "title": "地点目录与路线联动",
+  "version": 1,
+  "kind": "前端案例",
+  "tags": [
+    "城市",
+    "街区",
+    "场馆",
+    "路线",
+    "前端",
+    "排版"
+  ],
+  "summary": "可点选地图、文字地点列表和路线详情。",
+  "sources": [
+    {
+      "name": "Codrops · Interactive Points",
+      "url": "https://tympanus.net/Development/InteractivePoints/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "M+ · 石汉瑞《香港之进展》",
+      "url": "https://www.mplus.org.hk/sc/collection/objects/poster-progress-hong-kong-20175/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "DEPT® · Louisiana 现代艺术馆",
+      "url": "https://www.dept.global/case/bringing-art-to-life-in-a-digital-manner/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · 中文排版需求",
+      "url": "https://www.w3.org/TR/clreq/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主流程",
+      "expected": "快速点站点 A、B，再回 A。检查选中、文字和路线均为 A，移走底图仍可用。"
+    }
+  ],
+  "deliverable": "可点选地图、文字地点列表和路线详情。",
+  "use": [
+    {
+      "ref": "reception-map-engine@1",
+      "required": true,
+      "digest": "eaf7a6092ce03dbf01238e52f0cc7b2cd8e2f444e618434347dc6aacf2cfa8a4"
+    },
+    {
+      "ref": "ui-atlas@1",
+      "required": false,
+      "digest": "d19736983a359cf102c894d63abb7fd15fde27ab346a87747e0fb267a0680e94"
+    },
+    {
+      "ref": "reception-atlas-art@1",
+      "required": false,
+      "digest": "246b1c111bc632f57f941c211321a3944e6a6be62010f5e816b173b570e92948"
+    },
+    {
+      "ref": "reception-map-motion@1",
+      "required": false,
+      "digest": "7e440a7c7c1930509c16b3427dcbe19cf41767df93d41c115721050777c6915d"
+    },
+    {
+      "ref": "ui-feedback@1",
+      "required": false,
+      "digest": "2676e1ada068d2da61a9d8bf059a892ea508a74aacff14d0cd0f5b80250d7cf5"
+    }
+  ]
+}

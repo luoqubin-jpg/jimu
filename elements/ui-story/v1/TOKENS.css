@@ -1,0 +1,17 @@
+/* 使用示例 <main data-jimu="story">，保持作用域。先沿用项目已有变量。 */
+[data-jimu="story"] {
+  --ji-paper: #0d263a;
+  --ji-ink: #f5f2df;
+  --ji-accent: #87e5d0;
+  --ji-on-accent: #0d263a;
+  --ji-soft: #173749;
+  --ji-muted: #bacfd6;
+  --ji-display: "Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;
+  --ji-body: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ji-gap: clamp(1rem, 2vw, 2rem);
+  --ji-inset: clamp(1rem, 4vw, 5rem);
+  color: var(--ji-ink);
+  background: var(--ji-paper);
+  font-family: var(--ji-body);
+}
+[data-jimu="story"] :focus-visible { outline: 3px solid var(--ji-accent); outline-offset: 4px; }

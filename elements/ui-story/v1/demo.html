@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>潮落之前，读潮汐 · 原创演示</title>
+<style>
+:root{--bg:#0d263a;--ink:#f5f2df;--accent:#87e5d0;--on:#0d263a;--soft:#173749;--muted:#bacfd6;--serif:"Bodoni MT",Baskerville,Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--pad:clamp(18px,4.15vw,88px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;line-break:strict}
+button,input,select{color:inherit;font:inherit}button,a{touch-action:manipulation}button{border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 12px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit;text-underline-offset:.26em}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}svg{display:block;width:100%;height:auto}small,.mono{font:12px/1.4 var(--mono);letter-spacing:.06em}.label{font-size:13px;letter-spacing:.07em}main,section,aside,div,button,figure{min-width:0}[hidden]{display:none!important}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);padding:11px 20px;min-height:46px;font-weight:700;text-decoration:none;gap:1.5em}.action:hover{filter:brightness(1.1)}.num{font-variant-numeric:tabular-nums}.demo{color:var(--muted);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.fine{border-top:1px solid currentColor;opacity:.35}button,summary,a{transition:color .16s,background-color .16s,outline-color .16s}button svg{pointer-events:none}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:1.2rem}details>summary:before{content:"+";font:22px var(--mono)}details[open]>summary:before{content:"−"}summary::-webkit-details-marker{display:none}
+@media(max-width:480px){.mono,small{font-size:11px}.label{font-size:12px}}
+
+body{color:var(--ink);background:var(--bg);--hair:rgba(193,231,235,.36)}header{border-bottom:1px solid var(--hair);margin-inline:var(--pad);padding-block:16px}.brand{display:flex;align-items:center;gap:12px;font:600 20px var(--serif)}.brand svg{width:36px;color:var(--accent)}header small{color:var(--muted)}
+main{display:grid;grid-template-columns:7fr 5fr;gap:4vw;margin:0 var(--pad);align-items:start}
+figure{position:sticky;top:5vh;margin-top:5vh}
+.art{background:#0b2134;border:1px solid var(--hair);position:relative}
+.art svg{max-height:59vh}#tide{transform:translateY(305px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}#moon{transition:transform .6s cubic-bezier(.2,.65,.2,1)}
+figcaption{margin-top:13px}figcaption strong{font:400 clamp(23px,2.3vw,44px) var(--serif);color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav a{color:var(--muted);min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:50%;text-decoration:none;font:14px var(--mono);border:1px solid var(--hair)}
+nav a[aria-current="step"]{background:var(--accent);color:var(--bg);font-weight:700}nav a:hover{border-color:var(--accent)}
+article{margin:5vh 0}h1{font:500 clamp(36px,4.6vw,74px)/1.14 var(--serif);margin:13px 0}.eyebrow{color:var(--accent);font:13px var(--mono);letter-spacing:.16em}
+section{min-height:60vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:17px;border-bottom:1px solid var(--hair);scroll-margin-top:12vh}section:last-of-type{min-height:85vh}section b{font:14px var(--mono);color:var(--accent)}
+h2{font:600 clamp(24px,2.7vw,42px)/1.28 var(--serif)}section p{color:var(--muted);font-size:clamp(16px,1.32vw,20px);line-height:1.85;max-width:32em}
+footer{padding:18px var(--pad);border-top:1px solid var(--hair);color:var(--muted)}.current h2{text-decoration:underline 2px var(--accent);text-underline-offset:.28em}
+@media(max-width:670px),(max-height:480px),(prefers-reduced-motion:reduce){main{display:block}figure{position:static;max-width:650px;margin:20px auto 0}.art svg{max-height:54vh}article{margin:24px auto;max-width:650px}section,section:last-of-type{min-height:0;gap:10px;padding:22px 0;scroll-margin-top:12px}section p{font-size:16px}nav{gap:4px}nav a{min-width:40px;min-height:44px}figcaption strong{font-size:20px}header small{font-size:10px}.brand{font-size:17px;gap:7px}header{padding:12px 0}h1{font-size:36px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="row"><div class="brand"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 17q9-8 19 0t19 0M1 24q9-8 19 0t19 0M9 9a11 11 0 0 1 21 2"/></svg>海洋手记</div><small>FIELD NOTES　/　07</small></header>
+<main>
+<figure><div class="art">
+<svg viewBox="0 0 560 500" aria-labelledby="tidetitle" role="img"><title id="tidetitle">第一节，潮位示意 1.2 米</title>
+<defs><radialGradient id="night"><stop stop-color="#245979"/><stop offset="1" stop-color="#0b2134"/></radialGradient>
+<linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#37adad"/><stop offset="1" stop-color="#102c41"/></linearGradient>
+<filter id="dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch" seed="11"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+<path fill="url(#night)" d="M0 0H560V500H0Z"/>
+<g fill="#e9f5e4"><circle cx="143" cy="318" r="0.9" opacity="0.69"/><circle cx="22" cy="160" r="1.5" opacity="0.51"/><circle cx="538" cy="182" r="0.9" opacity="0.55"/><circle cx="229" cy="121" r="1.7" opacity="0.79"/><circle cx="376" cy="32" r="1.7" opacity="0.79"/><circle cx="258" cy="258" r="0.6" opacity="0.92"/><circle cx="65" cy="76" r="0.5" opacity="0.64"/><circle cx="316" cy="74" r="1.7" opacity="0.40"/><circle cx="259" cy="290" r="1.3" opacity="0.70"/><circle cx="84" cy="293" r="1.4" opacity="0.46"/><circle cx="176" cy="110" r="1.4" opacity="0.79"/><circle cx="272" cy="37" r="1.5" opacity="0.36"/><circle cx="438" cy="297" r="0.4" opacity="0.85"/><circle cx="293" cy="30" r="0.6" opacity="0.93"/><circle cx="340" cy="268" r="1.8" opacity="0.37"/><circle cx="451" cy="288" r="0.4" opacity="0.66"/><circle cx="195" cy="161" r="0.3" opacity="0.77"/><circle cx="249" cy="4" r="1.7" opacity="0.73"/><circle cx="358" cy="286" r="0.6" opacity="0.56"/><circle cx="80" cy="243" r="0.7" opacity="0.91"/><circle cx="281" cy="194" r="1.8" opacity="0.42"/><circle cx="167" cy="180" r="1.4" opacity="0.88"/><circle cx="402" cy="239" r="0.5" opacity="0.46"/><circle cx="90" cy="0" r="1.3" opacity="0.52"/><circle cx="154" cy="213" r="1.3" opacity="0.42"/><circle cx="27" cy="211" r="1.8" opacity="0.49"/><circle cx="484" cy="150" r="1.5" opacity="0.76"/><circle cx="357" cy="272" r="0.3" opacity="0.57"/><circle cx="251" cy="118" r="1.7" opacity="0.42"/><circle cx="168" cy="20" r="0.3" opacity="0.52"/><circle cx="496" cy="261" r="0.8" opacity="0.46"/><circle cx="291" cy="95" r="1.5" opacity="0.58"/><circle cx="346" cy="154" r="1.8" opacity="0.51"/><circle cx="201" cy="56" r="1.1" opacity="0.38"/><circle cx="241" cy="6" r="0.2" opacity="0.48"/><circle cx="556" cy="281" r="1.6" opacity="0.38"/><circle cx="144" cy="211" r="0.4" opacity="0.78"/><circle cx="170" cy="282" r="1.0" opacity="0.52"/><circle cx="33" cy="193" r="0.5" opacity="0.40"/><circle cx="302" cy="164" r="1.0" opacity="0.90"/><circle cx="433" cy="80" r="0.6" opacity="0.36"/><circle cx="21" cy="106" r="0.2" opacity="0.81"/><circle cx="168" cy="65" r="0.2" opacity="0.40"/><circle cx="1" cy="94" r="1.7" opacity="0.87"/><circle cx="323" cy="39" r="0.9" opacity="0.49"/><circle cx="198" cy="246" r="0.4" opacity="0.74"/><circle cx="397" cy="117" r="0.8" opacity="0.80"/><circle cx="360" cy="103" r="1.5" opacity="0.44"/><circle cx="82" cy="148" r="0.9" opacity="0.65"/><circle cx="3" cy="111" r="1.6" opacity="0.76"/><circle cx="528" cy="120" r="1.6" opacity="0.56"/><circle cx="120" cy="159" r="1.6" opacity="0.86"/><circle cx="43" cy="192" r="0.7" opacity="0.46"/><circle cx="425" cy="297" r="0.4" opacity="0.76"/><circle cx="456" cy="19" r="1.6" opacity="0.91"/><circle cx="9" cy="112" r="0.8" opacity="0.52"/><circle cx="90" cy="262" r="0.2" opacity="0.49"/><circle cx="257" cy="289" r="0.5" opacity="0.74"/><circle cx="199" cy="193" r="1.5" opacity="0.89"/><circle cx="534" cy="269" r="1.5" opacity="0.39"/><circle cx="245" cy="48" r="1.6" opacity="0.63"/><circle cx="52" cy="3" r="0.8" opacity="0.52"/><circle cx="491" cy="113" r="1.4" opacity="0.46"/><circle cx="343" cy="56" r="0.5" opacity="0.74"/><circle cx="145" cy="70" r="0.4" opacity="0.93"/><circle cx="478" cy="42" r="0.6" opacity="0.42"/></g><g stroke="#d5f8f4" opacity=".37" fill="none" stroke-dasharray="2 5"><circle cx="280" cy="249" r="179"/><circle cx="280" cy="249" r="220"/><path d="M20 249H540M280 23V473"/></g>
+<g id="moon"><circle cx="282" cy="155" r="68" fill="#f1e7c3"/><circle cx="265" cy="133" r="58" fill="#1e506d"/></g>
+<path fill="#091f32" d="M0 340L87 281L162 310L275 280L418 257L462 276L528 235L560 211V500H0Z"/>
+<g id="tide"><path d="M0-10q115 -92 238 0t242 0t240 0V400H0Z" fill="url(#sea)"/><g fill="none" stroke="#91e2d6" opacity=".88" stroke-width="1.55"><path d="M-10 -10q115 -92 238 0t242 0t245 0" /><path d="M-10 -3q115 -90.6 238 0t242 0t245 0" /><path d="M-10 4q115 -89.2 238 0t242 0t245 0" /><path d="M-10 11q115 -87.8 238 0t242 0t245 0" /><path d="M-10 18q115 -86.4 238 0t242 0t245 0" /><path d="M-10 25q115 -85 238 0t242 0t245 0" /><path d="M-10 32q115 -83.6 238 0t242 0t245 0" /><path d="M-10 39q115 -82.2 238 0t242 0t245 0" /><path d="M-10 46q115 -80.8 238 0t242 0t245 0" /><path d="M-10 53q115 -79.4 238 0t242 0t245 0" /><path d="M-10 60q115 -78 238 0t242 0t245 0" /><path d="M-10 67q115 -76.6 238 0t242 0t245 0" /><path d="M-10 74q115 -75.2 238 0t242 0t245 0" /><path d="M-10 81q115 -73.8 238 0t242 0t245 0" /><path d="M-10 88q115 -72.4 238 0t242 0t245 0" /><path d="M-10 95q115 -71 238 0t242 0t245 0" /><path d="M-10 102q115 -69.6 238 0t242 0t245 0" /><path d="M-10 109q115 -68.2 238 0t242 0t245 0" /><path d="M-10 116q115 -66.8 238 0t242 0t245 0" /><path d="M-10 123q115 -65.4 238 0t242 0t245 0" /><path d="M-10 130q115 -64 238 0t242 0t245 0" /><path d="M-10 137q115 -62.6 238 0t242 0t245 0" /><path d="M-10 144q115 -61.2 238 0t242 0t245 0" /><path d="M-10 151q115 -59.800000000000004 238 0t242 0t245 0" /><path d="M-10 158q115 -58.400000000000006 238 0t242 0t245 0" /><path d="M-10 165q115 -57 238 0t242 0t245 0" /><path d="M-10 172q115 -55.6 238 0t242 0t245 0" /><path d="M-10 179q115 -54.2 238 0t242 0t245 0" /><path d="M-10 186q115 -52.800000000000004 238 0t242 0t245 0" /><path d="M-10 193q115 -51.400000000000006 238 0t242 0t245 0" /><path d="M-10 200q115 -50 238 0t242 0t245 0" /><path d="M-10 207q115 -48.6 238 0t242 0t245 0" /><path d="M-10 214q115 -47.2 238 0t242 0t245 0" /><path d="M-10 221q115 -45.800000000000004 238 0t242 0t245 0" /><path d="M-10 228q115 -44.400000000000006 238 0t242 0t245 0" /><path d="M-10 235q115 -43 238 0t242 0t245 0" /><path d="M-10 242q115 -41.6 238 0t242 0t245 0" /><path d="M-10 249q115 -40.2 238 0t242 0t245 0" /><path d="M-10 256q115 -38.800000000000004 238 0t242 0t245 0" /><path d="M-10 263q115 -37.400000000000006 238 0t242 0t245 0" /></g></g>
+<path d="M0 0H560V500H0Z" filter="url(#dust)" opacity=".2" style="mix-blend-mode:multiply"/>
+<path d="M509 198V421m-11-209h11m-11 50h11m-11 50h11m-11 50h11m-11 50h11" stroke="#e6fff3" fill="none" stroke-width="2"/>
+<text fill="#e1f8ec" font-size="14" font-family="monospace" x="24" y="35">SIMULATION　/　潮位示意</text></svg></div>
+<figcaption class="row"><strong id="reading" class="num" role="status">01　1.2 m</strong><nav aria-label="查看章节示意"><a href="#one" aria-label="查看第一节示意" aria-current="step">01</a><a href="#two" aria-label="查看第二节示意">02</a><a href="#three" aria-label="查看第三节示意">03</a></nav></figcaption></figure>
+<article><span class="eyebrow">潮间带　／　观察 03</span><h1>潮落之前</h1>
+<section id="one"><b>01　/　06:00</b><h2>岸边有一道刻度</h2><p>早晨六点，示意水位为 1.2 米。先记住岸边的礁石，下一次观察时，看它还能露出多少。</p></section>
+<section id="two"><b>02　/　10:00</b><h2>水面漫过礁石</h2><p>十点，示意水位升到 2.8 米。保持相同的参考点，才能直接比较这两次观察。</p></section>
+<section id="three"><b>03　/　14:00</b><h2>石滩再次显露</h2><p>十四点，示意水位回到 0.8 米。三次记录里，第二次最高。选下方的入口可以回到首幅图。</p><a href="#one" id="home">回看第一幅图 ↑</a></section></article></main>
+<footer class="label">教学示意 · 潮位为虚构读数，图形未按比例绘制。</footer>
+
+<script>
+"use strict";
+
+const chapters=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')],$=id=>document.getElementById(id);
+const compact=matchMedia('(max-width:670px), (max-height:480px), (prefers-reduced-motion: reduce)');
+let current=-1;
+function show(i){
+ if(i===current)return;
+ current=i;
+ links.forEach((a,n)=>{n===i?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current');chapters[n].classList.toggle('current',n===i)});
+ const reading=[1.2,2.8,.8][i];
+ $('reading').textContent='0'+(i+1)+'　'+reading+' m';
+ $('tidetitle').textContent='第'+(i+1)+'节，潮位示意 '+reading+' 米';
+ $('tide').style.transform='translateY('+(400-65*reading)+'px)';
+ $('moon').style.transform='translateX('+[-70,0,72][i]+'px)';
+}
+links.forEach((a,i)=>a.onclick=e=>{
+ e.preventDefault();show(i);
+ if(!compact.matches)chapters[i].scrollIntoView({block:'center'});
+});
+$('home').onclick=e=>{e.preventDefault();show(0);links[0].focus({preventScroll:true});window.scrollTo(0,0)};
+function update(){
+ if(compact.matches)return;
+ let chosen=0;
+ chapters.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.52)chosen=i});
+ show(chosen);
+}
+show(0);update();addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+</script>
+</body></html>

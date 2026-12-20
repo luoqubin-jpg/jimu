@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>潮间，岛屿摄影展 · 原创演示</title>
+<style>
+:root{--bg:#f3f0e8;--ink:#202620;--accent:#a6381e;--on:#ffffff;--soft:#e4e1d8;--muted:#50574c;--serif:"Bodoni MT",Baskerville,Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--pad:clamp(18px,4.15vw,88px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;line-break:strict}
+button,input,select{color:inherit;font:inherit}button,a{touch-action:manipulation}button{border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 12px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit;text-underline-offset:.26em}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}svg{display:block;width:100%;height:auto}small,.mono{font:12px/1.4 var(--mono);letter-spacing:.06em}.label{font-size:13px;letter-spacing:.07em}main,section,aside,div,button,figure{min-width:0}[hidden]{display:none!important}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);padding:11px 20px;min-height:46px;font-weight:700;text-decoration:none;gap:1.5em}.action:hover{filter:brightness(1.1)}.num{font-variant-numeric:tabular-nums}.demo{color:var(--muted);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.fine{border-top:1px solid currentColor;opacity:.35}button,summary,a{transition:color .16s,background-color .16s,outline-color .16s}button svg{pointer-events:none}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:1.2rem}details>summary:before{content:"+";font:22px var(--mono)}details[open]>summary:before{content:"−"}summary::-webkit-details-marker{display:none}
+@media(max-width:480px){.mono,small{font-size:11px}.label{font-size:12px}}
+
+header,footer{margin-inline:var(--pad);padding-block:16px}
+header{border-bottom:1px solid var(--ink)}.mark{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.1em}.mark svg{width:32px}
+header small{color:var(--muted)}main{margin:clamp(25px,4.5vw,96px) var(--pad) 28px;display:grid;grid-template-columns:minmax(220px,4fr) 7fr;gap:5.5vw;align-items:stretch}
+aside{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:26px}
+.kicker{color:var(--accent);display:flex;gap:10px;align-items:center;font-size:13px}.kicker:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+h1{font:500 clamp(74px,10.8vw,175px)/1.13 var(--serif);margin-top:clamp(18px,3vw,44px);margin-left:-.04em;letter-spacing:-.055em}
+h1 i{display:block;font:italic .49em/.98 var(--serif);letter-spacing:-.04em;padding-left:.12em}
+.info{width:100%}.dates{font:clamp(23px,2.4vw,38px)/1.2 var(--serif);letter-spacing:-.03em}.place{margin:8px 0 17px;font-size:14px;color:var(--muted)}.info summary{border-top:1px solid #9b998f;justify-content:space-between;padding:6px 0;font-size:14px}.info summary:before{order:2}.info p:last-child{font-size:14px}
+.art{position:relative;isolation:isolate;overflow:hidden;background:#91b7bb}.art[data-dir] .page{animation:in .4s cubic-bezier(.2,.75,.25,1)}@keyframes in{from{opacity:.66;transform:translateX(var(--delta,1.4%))}to{opacity:1;transform:none}}
+figcaption{padding-top:11px;min-height:58px}.controls{display:flex;gap:5px}.controls button{font-size:23px;border:1px solid #99998f;border-radius:50%;width:44px;padding:0}.controls button:hover{background:var(--ink);color:var(--bg)}
+#caption{font-size:14px}#caption span{display:block;color:var(--muted);font-size:12px}footer{border-top:1px solid #bcbab1}
+@media(min-width:691px) and (min-aspect-ratio:7/5){header{padding-block:12px}main{margin-block:clamp(15px,3.6vh,42px) 16px}.art svg{max-height:max(248px,calc(100svh - 157px))}aside{gap:14px}h1{margin-top:2.7vh;font-size:clamp(65px,min(10vw,18vh),165px)}}
+@media(max-width:690px){main{grid-template-columns:1fr;gap:18px;margin-top:18px}aside{gap:12px;display:block}h1{font-size:clamp(55px,13vw,80px);margin:12px 0;display:flex;gap:.24em;align-items:baseline}h1 i{font-size:.4em}.dates,.place{display:inline-block}.dates{font-size:20px;margin-right:10px}.place{font-size:12px;margin:0 0 10px}.info summary{padding:4px 0;min-height:44px}.label{font-size:11px}header small{font-size:10px}header{padding:12px 0}.art svg{max-height:60vh}footer small{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="row"><div class="mark"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M0 23V0h6v23zm10 0V9h6v14zm10 0V4h6v19zm10 0V0h6v23z" fill="currentColor"/></svg>左岸书店</div><small>PRINT ROOM　／　06</small></header>
+<main>
+<aside><div><div class="kicker">岛屿版画展　·　夏季特辑</div><h1>潮间 <i lang="en">Intertidal</i></h1></div>
+<div class="info"><p class="dates">06.08 — 08.24</p><p class="place">二层展廊　·　免费入场</p>
+<details><summary>参观须知</summary><p>周二至周日 10:00–18:00 开放。请从一层书店东侧楼梯入场。此为虚构展讯。</p></details></div></aside>
+<figure aria-label="展览选作">
+<div class="art" id="art">
+<svg viewBox="0 0 760 630" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="sceneTitle">
+<title id="sceneTitle">橘红太阳下的层叠海浪与一艘小白帆</title>
+<defs><filter id="dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch" seed="11"/><feColorMatrix type="saturate" values="0"/></filter><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#95b6b9"/><stop offset="1" stop-color="#f3d9b5"/></linearGradient>
+<path id="boat" d="M-30 0h57l-8 8h-36Z M-1-2v-53L-26-2Z M3-43v41h17Z"/>
+</defs><g class="page" id="scene">
+<path fill="url(#sky)" d="M0 0H760V345H0Z"/><circle cx="488" cy="173" r="87" fill="#ed5428"/>
+<path d="M0 287L90 277L195 289L320 275L470 303L624 280L760 284V630H0Z" fill="#1a5980"/>
+</g><path fill="#fff" opacity=".27" filter="url(#dust)" style="mix-blend-mode:multiply" d="M0 0H760V630H0Z"/></svg>
+</div>
+<figcaption class="row"><p id="caption" aria-live="polite" aria-atomic="true">01 / 03　落日帆影<span>系列版画　·　海上</span></p><div class="controls"><button aria-label="上一件作品" id="prev">←</button><button aria-label="下一件作品" id="next">→</button></div></figcaption>
+</figure></main>
+<footer class="row"><span class="demo">原创版画示意 · 虚构展览</span><small>SUMMER COLLECTION</small></footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const works=[
+  ['落日帆影','橘红太阳下的层叠海浪与一艘小白帆',488,170,'#ef5629','#22536d','#133553','#f6ecd3',210],
+  ['夜渡','夜蓝山峰之间的一轮白月与小红船',240,136,'#fff2d1','#725e65','#262434','#e7915c',512],
+  ['远山潮声','雾青远山中央的金橘日轮与白帆',355,203,'#f59746','#266b69','#113f44','#f6e8c6',339]
+];
+let idx=0;
+function paint(dir=0){
+ idx=(idx+dir+works.length)%works.length;
+ let [name,alt,x,y,sun,mid,deep,white,bx]=works[idx],seed=314+idx,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const path=(d,c,extra='')=>'<path d="'+d+'" fill="'+c+'" '+extra+'/>';
+ const top=idx===1?'#35425a':(idx===2?'#c7d3bb':'url(#sky)');
+ let s=path('M0 0H760V630H0Z',top)+'<circle cx="'+x+'" cy="'+y+'" r="'+(idx===2?112:84)+'" fill="'+sun+'"/>';
+ for(let i=0;i<32;i++){
+   let a=rand()*750,b=100+rand()*185;
+   s+=path('M'+a+' '+b+'l'+(5+rand()*75)+' -1 -8 2Z',white,'opacity=".37"');
+ }
+ for(let j=0;j<3;j++){
+   let d='M-5 296';
+   for(let a=0;a<=780;a+=8){
+     let h=(Math.sin(a/117+j*5+idx)+1)*39+(Math.sin(a/27+j*22)+1)*9+rand()*8;
+     d+='L'+a+' '+Math.round(281+j*19-h*(j===2?.42:1.2)*(idx===2?1.3:.87));
+   }
+   s+=path(d+'V330H-5Z',mid,'opacity="'+(.34+j*.28)+'"');
+ }
+ s+=path('M0 300H760V650H0Z',mid);
+ for(let i=0;i<32;i++){
+   let b=300+i*11,d='M-20 '+b,phase=rand()*10;
+   for(let a=-20;a<790;a+=12) d+='L'+a+' '+Math.round(b+(i+1)*.58*Math.sin(a/50+phase)+rand()*(i*.33+3));
+   s+=path(d+'V670H-20Z',i%3===0||i>26?deep:mid);
+   for(let k=0;k<30;k++){
+    let a=rand()*780-20,l=rand()*(i+20)+3,t=b+(i+1)*.58*Math.sin(a/50+phase)+rand()*7;
+    s+=path('M'+a+' '+t+'l'+l+' '+(rand()*3-2)+' -'+l*.74+' '+(rand()*3+.6)+'Z',Math.abs(a-x)<rand()*100+30?sun:white,'opacity="'+(.22+rand()*.62)+'"');
+   }
+ }
+ s+='<use href="#boat" x="'+bx+'" y="349" fill="'+white+'"/>';
+ let birds='';
+ for(let i=0;i<5;i++)birds+='<path d="M0 0q9 -2 14 4q5 -9 14 -9" fill="none" stroke="'+deep+'" stroke-width="2" transform="translate('+(x>385?97+i*32:605-i*29)+' '+(65+rand()*66)+') scale('+(rand()*.6+.45)+')"/>';
+ $('scene').innerHTML=s+birds;
+ $('sceneTitle').textContent=alt;
+ $('caption').innerHTML='0'+(idx+1)+' / 03　'+name+'<span>系列版画　·　海上</span>';
+ if(dir){$('art').removeAttribute('data-dir');void $('art').offsetWidth;$('art').style.setProperty('--delta',(dir*1.4)+'%');$('art').dataset.dir=dir}
+}
+$('prev').onclick=()=>paint(-1);$('next').onclick=()=>paint(1);paint();
+</script>
+</body></html>

@@ -1,0 +1,8 @@
+.ji-spread { container-type: inline-size; display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(1rem,2vw,2.25rem); align-items: start; }
+.ji-spread > * { min-width: 0; grid-column: 1/-1; }
+.ji-spread :is(img,video) { max-width: 100%; height: auto; }
+@container (min-width: 44rem) {
+  .ji-spread > .ji-copy { grid-column: 1/span 4; }
+  .ji-spread > .ji-art { grid-column: 6/-1; }
+}
+.ji-spread [data-table] { max-width: 100%; overflow-x: auto; }

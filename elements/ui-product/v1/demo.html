@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>声格，录音整理工具 · 原创演示</title>
+<style>
+:root{--bg:#161720;--ink:#f6f5f0;--accent:#f3fd82;--on:#202125;--soft:#292938;--muted:#c9c9d5;--serif:"Bodoni MT",Baskerville,Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--pad:clamp(18px,4.15vw,88px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;line-break:strict}
+button,input,select{color:inherit;font:inherit}button,a{touch-action:manipulation}button{border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 12px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit;text-underline-offset:.26em}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}svg{display:block;width:100%;height:auto}small,.mono{font:12px/1.4 var(--mono);letter-spacing:.06em}.label{font-size:13px;letter-spacing:.07em}main,section,aside,div,button,figure{min-width:0}[hidden]{display:none!important}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);padding:11px 20px;min-height:46px;font-weight:700;text-decoration:none;gap:1.5em}.action:hover{filter:brightness(1.1)}.num{font-variant-numeric:tabular-nums}.demo{color:var(--muted);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.fine{border-top:1px solid currentColor;opacity:.35}button,summary,a{transition:color .16s,background-color .16s,outline-color .16s}button svg{pointer-events:none}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:1.2rem}details>summary:before{content:"+";font:22px var(--mono)}details[open]>summary:before{content:"−"}summary::-webkit-details-marker{display:none}
+@media(max-width:480px){.mono,small{font-size:11px}.label{font-size:12px}}
+
+:root{color-scheme:dark}body{background:#14151b;color:var(--ink)}header,main,footer{margin-inline:auto;width:min(94% - 10px,1460px)}
+header{padding-block:20px;border-bottom:1px solid #ffffff30}.brand{display:flex;align-items:center;gap:13px;font-weight:700;letter-spacing:.05em;font-size:21px}.brand svg{color:var(--accent);width:33px}.mono{color:var(--muted)}.live{color:var(--muted);font-size:13px;border:1px solid #FFFFFF44;border-radius:3px;padding:5px 10px}
+main{padding-block:clamp(24px,4vw,74px) 26px;display:grid;grid-template-columns:4fr 6fr;gap:4.1vw;align-items:center}
+h1{font-size:clamp(51px,6.8vw,129px);line-height:1.11;letter-spacing:-.065em;font-weight:750;margin:20px 0 24px}h1 span{display:block;color:var(--accent)}
+.desc{font-size:clamp(15px,1.31vw,21px);max-width:19em;line-height:1.85;color:var(--muted);margin-bottom:28px}.tabs{display:flex;flex-wrap:wrap;gap:11px}.tabs button{min-height:45px;display:flex;gap:12px;align-items:center;padding:10px 16px;justify-content:center;border:1px solid #767780;border-radius:5px;font-size:14px}.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:bold}.tabs button:hover{border-color:var(--accent)}.tabs button[aria-pressed=true]:after{content:'↗';font-weight:700}
+.panel{background:#1d1e27;border:1px solid #373943;border-radius:10px;overflow:hidden}
+.meta{padding:18px clamp(13px,2vw,28px) 0}.meta .mono{font-size:12px}.meta strong{font-size:14px;color:#cfcde8}
+.wave{margin:12px 0;background:repeating-linear-gradient(to right,transparent 0 calc(12.5% - 1px),#ffffff0e calc(12.5% - 1px) 12.5%);isolation:isolate;position:relative}
+.scope{display:grid;grid-template-columns:repeat(3,1fr);padding:0 4%;border-bottom:1px solid #383b4b}
+.scope button{border-bottom:3px solid transparent;text-align:left;font:13px var(--mono);color:var(--muted);padding:7px 6px}.scope button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}.scope button:hover{color:white}
+#marker{transition:transform .28s ease-out}.excerpt{padding:18px clamp(14px,2vw,34px) 22px}.excerpt p{font-size:clamp(16px,1.44vw,21px);line-height:1.68;min-height:3.36em;margin:.6em 0}
+#toggle{font-size:14px;color:var(--accent);border-bottom:1px solid #9ca359;min-height:35px;padding:0}
+footer{border-top:1px solid #ffffff30;padding-block:14px}.disclaimer{color:#c6c8d6;font-size:13px}
+@media(max-width:690px){header,main,footer{width:calc(100% - 36px)}main{grid-template-columns:1fr;gap:25px}h1{font-size:clamp(37px,9.1vw,58px);margin:8px 0 12px}h1 span{display:inline}.desc{margin-bottom:18px;max-width:30em}.brand{font-size:18px}header{padding-block:15px}.meta strong{font-size:13px}.meta .mono{font-size:11px}.tabs{gap:8px}.tabs button{flex:1;padding:9px 6px;gap:5px}.excerpt{padding-block:14px}.excerpt p{min-height:0}footer small{display:none}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="row"><div class="brand"><svg viewBox="0 0 38 32" aria-hidden="true"><path d="M3 11v11M11 4v25M19 9v16M27 2v25M35 9v11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>声格 <small>WAVELOG</small></div><span class="live">本地试用</span></header>
+<main><section><span class="mono">01　/　录音整理</span><h1>听长话<span>抓重点。</span></h1>
+<p class="desc">选一段示例录音的文字稿。点时间戳，查看每段重点，再对照原话。</p>
+<div class="tabs" role="group" aria-label="选择示例">
+<button aria-pressed="true">创作访谈</button><button aria-pressed="false">展览例会</button></div></section>
+<section class="panel" aria-label="示例内容">
+<div class="meta row"><strong id="track">创作访谈</strong><span class="mono" id="id">SAMPLE　01</span></div>
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 624 245">
+<defs><linearGradient id="ink"><stop stop-color="#8ba4fd"/><stop offset=".39" stop-color="#9887ee"/><stop offset=".85" stop-color="#ebc0fe"/><stop offset="1" stop-color="#9392ef"/></linearGradient></defs>
+<path d="M0 124H624" stroke="#aaa7df" opacity=".27"/>
+<g id="signal" stroke="url(#ink)" fill="none"></g>
+<g id="marker" fill="#effd83"><path d="M0 8V228" stroke="#f3fd82" stroke-width="2"/><path d="M-7 8H7L0 18Z"/><circle cy="124" r="6"/></g></svg></div>
+<div class="scope" role="group" aria-label="选择时间戳"><button aria-pressed="true">00:06</button><button aria-pressed="false">00:18</button><button aria-pressed="false">00:30</button></div>
+<div class="excerpt"><div role="status" aria-atomic="true"><span class="mono" id="kind">段落重点</span><p id="line"></p></div><button id="toggle">查看原话 ↗</button></div></section>
+</main><footer class="row"><span class="disclaimer">手工编写的摘要和示意波形，未接入语音模型。</span><small class="mono">STUDIO　/　02</small></footer>
+
+<script>
+"use strict";
+
+const samples=[
+ [['江边清晨的雾，决定了这组版画的底色。','那天六点多到江边，雾里看什么都是蓝灰色。我就决定这次用它打底。'],['先刻出船的白帆，再把海面的颜色压深。','我先把小船的帆留白，然后把整片海再往深处压了一层。'],['最终只保留三幅画，留出作品之间的距离。','最后从十来张里挑出三张挂在一起，让每张画的旁边都留些空。']],
+ [['展览新入口设在二楼东侧。','我们把展览入口从一楼改到二楼，在东边那一道门进去。'],['周四前校对作品图注与作者信息。','大家在周四之前把每幅画下方的说明和作者署名再对一遍。'],['开放首日安排两位同事负责现场接待。','开展第一天我和小程会提前到入口，负责接待来参观的人。']]
+];
+const $=s=>document.getElementById(s),tracks=[...document.querySelectorAll('.tabs button')],slots=[...document.querySelectorAll('.scope button')];
+let track=0,slot=0,source=false;
+function wave(){
+ let content='';
+ for(let j=0;j<45;j++){
+  let d='',a=j/45;
+  for(let x=0;x<=624;x+=4){
+   const env=Math.pow(Math.sin(x/624*Math.PI),.72);
+   const mix=Math.sin(.026*x+4.3*a+track)+.48*Math.sin(x*.042-2.4*a+1.4*track);
+   const y=124+env*(mix*56+Math.sin(x*.012+track)*26*(a-.5));
+   d+=(x?'L':'M')+x+' '+y.toFixed(1);
+  }
+  content+='<path d="'+d+'" stroke-width="1.4" opacity="'+(.4+.55*a).toFixed(2)+'"/>';
+ }
+ $('signal').innerHTML=content;
+}
+function show(){
+ tracks.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===track)));
+ slots.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===slot)));
+ $('marker').style.transform='translateX('+(104+208*slot)+'px)';
+ $('track').textContent=tracks[track].textContent;
+ $('id').textContent='SAMPLE　0'+(track+1);
+ $('kind').textContent=slots[slot].textContent+'　/　'+(source?'原话':'段落重点');
+ $('line').textContent=samples[track][slot][Number(source)];
+ $('toggle').textContent=source?'回到重点 ↙':'查看原话 ↗';
+}
+tracks.forEach((t,i)=>t.onclick=()=>{track=i;source=false;slot=0;wave();show()});
+slots.forEach((t,i)=>t.onclick=()=>{slot=i;source=false;show()});
+$('toggle').onclick=()=>{source=!source;show()};wave();show();
+</script>
+</body></html>

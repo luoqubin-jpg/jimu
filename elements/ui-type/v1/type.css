@@ -1,0 +1,9 @@
+.ji-type { line-break: strict; overflow-wrap: anywhere; }
+.ji-type [data-head] {
+  margin-block: 0 .32em; font-weight: 650; font-size: clamp(1.65rem, 1.26rem + 2vw, 3.35rem);
+  text-wrap: balance; letter-spacing: -.015em; line-height: 1.17;
+}
+.ji-type [data-copy] { max-inline-size: 36em; font-size: 1rem; line-height: 1.8; text-wrap: pretty; }
+.ji-type [data-unit] { white-space: nowrap; }
+.ji-type [data-number] { font-variant-numeric: tabular-nums; }
+.ji-type :lang(en)[data-meta] { font-size: .825rem; letter-spacing: .065em; }

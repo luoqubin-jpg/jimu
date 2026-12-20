@@ -1,0 +1,90 @@
+{
+  "id": "ui-poster",
+  "version": 1,
+  "title": "节奏海报",
+  "kind": "视觉方案",
+  "tags": [
+    "音乐",
+    "演出",
+    "节庆",
+    "无照片活动",
+    "前端",
+    "排版"
+  ],
+  "summary": "让标题和活动独有的一个形状共同占画面，上半屏即能辨认活动、时间与行动。",
+  "design": {
+    "key": "poster",
+    "name": "节奏海报",
+    "forWhat": "音乐、演出、节庆、无照片活动",
+    "title": "折频，独立音乐季",
+    "tryIt": "切换演出日期，查看阵容",
+    "focus": "让标题和活动独有的一个形状共同占画面，上半屏即能辨认活动、时间与行动。",
+    "grid": "12 栏中主标题占 7 栏，声形或字形跨入 2 栏，独立信息带对齐页脚。首屏之后切回简洁的时间表。只做静态海报时用信息与行动文案收尾。",
+    "type": "粗黑标题 clamp(3.4rem,10vw,9rem) 按词组换行，日期等宽，地点和说明回到正常字距。英文副题仅在有真实译名时使用。",
+    "mobile": "先保留标题和日期，再裁装饰形。把信息带排成两行。静态竖版重排，不能等比压扁横版。",
+    "motion": "用户切换日期后，框线沿节奏方向短移，节目和状态同步切换。静态版以疏密关系表达速度。",
+    "art": "用本次展物的轮廓或音频节拍建立单一印刷图形，限定底、墨、点色。没有素材也能靠字和形成立。",
+    "avoid": "不能每个字都漂浮、让日期斜着读，也不能用假二维码和未核实的售票数字。",
+    "check": "把画面缩成手机缩略图，仍能说出主题与时间。切换日期不改错阵容，黑白下可辨选中项。",
+    "example": "做一个独立音乐节官网，像一张丝网印刷海报，能按日期看演出阵容。",
+    "colors": [
+      "#ff582e",
+      "#1d1816",
+      "#201c19",
+      "#fff6dd",
+      "#ff805b",
+      "#402117"
+    ],
+    "sources": [
+      "public",
+      "mplus",
+      "swiss",
+      "vevo"
+    ],
+    "font": "sans",
+    "demo": "demo.html",
+    "code": "TOKENS.css"
+  },
+  "sources": [
+    {
+      "name": "Pentagram · The Public Theater",
+      "url": "https://www.pentagram.com/work/the-public-theater/story",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "M+ · 石汉瑞《香港之进展》",
+      "url": "https://www.mplus.org.hk/sc/collection/objects/poster-progress-hong-kong-20175/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "Poster House · The Swiss Grid",
+      "url": "https://swissgrid.posterhouse.org/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "PORTO ROCHA · Vevo 动态识别",
+      "url": "https://www.portorocha.com/vevo/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主任务",
+      "expected": "把画面缩成手机缩略图，仍能说出主题与时间。切换日期不改错阵容，黑白下可辨选中项。"
+    },
+    {
+      "scenario": "320px 与长内容",
+      "expected": "先保留标题和日期，再裁装饰形。把信息带排成两行。静态竖版重排，不能等比压扁横版。"
+    },
+    {
+      "scenario": "减少动态效果",
+      "expected": "立即显示终态，控制、焦点和业务结果完整。"
+    }
+  ],
+  "reuse": "原创前端示例与设计方法。替换品牌、演示数据和素材，外站图片、字体与商标未打包。",
+  "stack": "HTML、CSS 与原生 JavaScript，无外部请求"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "web-object",
+  "title": "商品规格与材质对照",
+  "version": 1,
+  "kind": "前端案例",
+  "tags": [
+    "品牌",
+    "电商",
+    "产品",
+    "材质",
+    "前端",
+    "排版"
+  ],
+  "summary": "选择型号、核对规格和可用状态。",
+  "sources": [
+    {
+      "name": "Duten · 产品网站制作复盘",
+      "url": "https://tympanus.net/codrops/2024/10/17/case-study-dutens-2024-website/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "FLOT NOIR · MERSI 建筑作品集",
+      "url": "https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "PORTO ROCHA · Vevo 动态识别",
+      "url": "https://www.portorocha.com/vevo/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主流程",
+      "expected": "选择 A 后快速切 B，A 的迟到结果不覆盖 B。无图、缺货时规格仍可见。"
+    }
+  ],
+  "deliverable": "选择型号、核对规格和可用状态。",
+  "use": [
+    {
+      "ref": "ui-feedback@1",
+      "required": true,
+      "digest": "2676e1ada068d2da61a9d8bf059a892ea508a74aacff14d0cd0f5b80250d7cf5"
+    },
+    {
+      "ref": "ui-object@1",
+      "required": false,
+      "digest": "3df653aea3ddad1dee4e10a43027eb8be9dca52f8599e6d553e6fd926056bf3a"
+    },
+    {
+      "ref": "ui-artwork@1",
+      "required": false,
+      "digest": "b833eb55baf16ea27f299464907c77f21f604fba9456b3edebe94827ff83dfc2"
+    },
+    {
+      "ref": "thumbnail-gallery@1",
+      "required": false,
+      "digest": "7c7c38a260c518cbefd1a923ed1f2939e1f5c0a46ec0b96e71195667f5298af2"
+    }
+  ]
+}

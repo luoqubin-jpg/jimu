@@ -1,0 +1,7 @@
+.ji-image { position: relative; margin: 0; aspect-ratio: var(--ratio,5/4); background: var(--ji-soft,#e9e7df); }
+.ji-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--jx,50%) var(--jy,50%); }
+.ji-image[data-whole] img { object-fit: contain; }
+@media(max-width: 38rem) {
+  .ji-image { aspect-ratio: var(--narrow,4/3); }
+  .ji-image img { object-position: var(--nx,var(--jx,50%)) var(--ny,var(--jy,50%)); }
+}

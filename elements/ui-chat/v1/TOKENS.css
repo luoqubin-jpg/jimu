@@ -1,0 +1,17 @@
+/* 使用示例 <main data-jimu="chat">，保持作用域。先沿用项目已有变量。 */
+[data-jimu="chat"] {
+  --ji-paper: #f2f0e6;
+  --ji-ink: #202f33;
+  --ji-accent: #265644;
+  --ji-on-accent: #ffffff;
+  --ji-soft: #e4e9da;
+  --ji-muted: #4d5f5a;
+  --ji-display: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ji-body: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ji-gap: clamp(1rem, 2vw, 2rem);
+  --ji-inset: clamp(1rem, 4vw, 5rem);
+  color: var(--ji-ink);
+  background: var(--ji-paper);
+  font-family: var(--ji-body);
+}
+[data-jimu="chat"] :focus-visible { outline: 3px solid var(--ji-accent); outline-offset: 4px; }

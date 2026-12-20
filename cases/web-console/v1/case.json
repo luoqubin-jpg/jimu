@@ -1,0 +1,70 @@
+{
+  "id": "web-console",
+  "title": "可筛选数据工作台",
+  "version": 1,
+  "kind": "前端案例",
+  "tags": [
+    "审批",
+    "后台",
+    "库存",
+    "数据工具",
+    "前端",
+    "排版"
+  ],
+  "summary": "统一过滤、汇总、明细与状态反馈。",
+  "sources": [
+    {
+      "name": "Linear · 产品界面改版",
+      "url": "https://linear.app/now/how-we-redesigned-the-linear-ui",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "Poster House · The Swiss Grid",
+      "url": "https://swissgrid.posterhouse.org/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "IBM Carbon · 动效",
+      "url": "https://v10.carbondesignsystem.com/guidelines/motion/overview/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "主流程",
+      "expected": "用已知小表手算一组汇总，换筛选、清空、点击明细后逐项核对。乱序响应不能覆盖新数据。"
+    }
+  ],
+  "deliverable": "统一过滤、汇总、明细与状态反馈。",
+  "use": [
+    {
+      "ref": "ui-feedback@1",
+      "required": true,
+      "digest": "2676e1ada068d2da61a9d8bf059a892ea508a74aacff14d0cd0f5b80250d7cf5"
+    },
+    {
+      "ref": "ui-console@1",
+      "required": false,
+      "digest": "b0788773f26f4957ab40f4dc86c1b8da4569c04b209a7975d98655c81856a840"
+    },
+    {
+      "ref": "ui-layout@1",
+      "required": false,
+      "digest": "e6022f62c1729bdb312e50986ac63cc83a7296338b1817c8505e6879bf70c8fe"
+    },
+    {
+      "ref": "ui-color@1",
+      "required": false,
+      "digest": "d5334a1bb69aba543c300fe760d013f930a792fa2cdcec56e9d1194bc1930ed5"
+    }
+  ]
+}

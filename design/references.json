@@ -1,0 +1,130 @@
+[
+  {
+    "id": "swiss",
+    "name": "Poster House · The Swiss Grid",
+    "url": "https://swissgrid.posterhouse.org/",
+    "observation": "首屏把三个单词叠成近乎整版的黑白图形。展览列出同系列海报里三栏、整块文字和双栏的变化，以及可换每周排期的剧场海报。",
+    "apply": "先画贯穿三屏的基线。让标题或图像有一次跨栏，日期、地点、票价沿同一边排齐。变更排期只替换信息带。",
+    "avoid": "把网格做成满屏等大卡片会抹掉顺序。"
+  },
+  {
+    "id": "mplus",
+    "name": "M+ · 石汉瑞《香港之进展》",
+    "url": "https://www.mplus.org.hk/sc/collection/objects/poster-progress-hong-kong-20175/",
+    "observation": "黑底留空，粗体斜向展名与较小的横排中文共存。同一字形系统用于不同媒介比例。",
+    "apply": "海报裁成竖屏时让两种文字共用一个起点。只让装饰形状偏轴，中文标题和购票信息保留可读方向。",
+    "avoid": "别让无意义的英文小字抢掉中文的入口，也别直接旋转正文。"
+  },
+  {
+    "id": "public",
+    "name": "Pentagram · The Public Theater",
+    "url": "https://www.pentagram.com/work/the-public-theater/story",
+    "observation": "演出海报用字形和演员动作组织画面，字块围绕人物轮廓，字本身传达节奏。",
+    "apply": "从活动里提取一个形状动机。主标题和形状互相借边，正文退到安静的横排区。",
+    "avoid": "没有合适照片时用原创几何和标题，不能拿表演者的图充素材。"
+  },
+  {
+    "id": "museum",
+    "name": "DEPT® · Louisiana 现代艺术馆",
+    "url": "https://www.dept.global/case/bringing-art-to-life-in-a-digital-manner/",
+    "observation": "团队把参观信息、当期展览和活动提到首页，用 24 列非对称布局为作品留位置，辅以悬停反馈。",
+    "apply": "宽屏按 5∶7 或 4∶8 安排说明与作品。让开放时间和预约常显，焦点和点击能做悬停时的事。",
+    "avoid": "进入展览不应先看完一段强制片头。"
+  },
+  {
+    "id": "mersi",
+    "name": "FLOT NOIR · MERSI 建筑作品集",
+    "url": "https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/",
+    "observation": "设计者把较多的竖幅图片当作编排条件。分割画面中间的标签提供定位，留白和比例随作品变化。",
+    "apply": "先数横竖图。竖幅用窄栏、图注与留白，换图时保留同一标题锚点，返回列表还原浏览位置。",
+    "avoid": "不能一律把竖图截成横幅，更不能把标注放在被裁走的图角。"
+  },
+  {
+    "id": "duten",
+    "name": "Duten · 产品网站制作复盘",
+    "url": "https://tympanus.net/codrops/2024/10/17/case-study-dutens-2024-website/",
+    "observation": "叙事区和精确的产品网格交替。作者用渲染序列随横向指针运动展示产品角度。",
+    "apply": "先放一张能看清工艺的静帧。材质变化由真正的选择控件驱动，尺寸、库存和按钮共享选中型号。",
+    "avoid": "仅有一张照片时别伪造 360°，别让大序列推迟首屏操作。"
+  },
+  {
+    "id": "vevo",
+    "name": "PORTO ROCHA · Vevo 动态识别",
+    "url": "https://www.portorocha.com/vevo/",
+    "observation": "动态系统通过模块的缩放给内容取景，静帧里也保留相同的大小关系。",
+    "apply": "取一种能说明主次变化的动作，例如选中场次的窗框向内收。出现、切换、回退沿同一条轴，静态终态也要成立。",
+    "avoid": "不要让标题、正文、按钮、背景同时缩放。"
+  },
+  {
+    "id": "pudding",
+    "name": "The Pudding · 图文滚动叙事",
+    "url": "https://pudding.cool/process/scrollytelling-sticky/",
+    "observation": "图表进入一个章节后停靠，文字按步骤推进，结束便随容器离开。定位交给 CSS。",
+    "apply": "章节编号是唯一选中值，图形、数值和注释读同一份数据。反向滚动可回看，短屏与低动态环境可切成顺排。",
+    "avoid": "禁止劫持滚轮或锁死滚动。没有脚本也应读到结论。"
+  },
+  {
+    "id": "linear",
+    "name": "Linear · 产品界面改版",
+    "url": "https://linear.app/now/how-we-redesigned-the-linear-ui",
+    "observation": "团队调低侧栏、页头和标签的噪声，校准导航与内容的对齐，用不同界面和操作流程做压力测试。",
+    "apply": "工作台先给查询结果、异常行和下一步，压低外框对比，用行距和字重分组。数字按个位对齐。",
+    "avoid": "后台不放占半屏的营销大标题。不能为了整齐裁掉异常原因。"
+  },
+  {
+    "id": "points",
+    "name": "Codrops · Interactive Points",
+    "url": "https://tympanus.net/Development/InteractivePoints/",
+    "observation": "地图热点在悬停或点击时改变背景明暗，地图位置对应文本地点。原演示有大屏提示。",
+    "apply": "把热点与列表绑定同一 ID。地图展示空间关系，文字列表承担可达入口，小屏先让地点和顺序可读。",
+    "avoid": "触摸屏与键盘要有同等入口。不能靠模糊让其他地点消失。"
+  },
+  {
+    "id": "puzzle",
+    "name": "Google Arts & Culture · Puzzle Party",
+    "url": "https://experiments.withgoogle.com/puzzle-party",
+    "observation": "一幅艺术作品同时是观察对象与游戏材料，允许独自或结伴拼合。",
+    "apply": "让玩家通过看清画面细节完成动作。命中反馈留在目标附近，成绩与重玩放在画外。",
+    "avoid": "避免全屏庆祝挡住下一题。例子仅借鉴玩法与画面关系。"
+  },
+  {
+    "id": "gov",
+    "name": "GOV.UK · 表单校验",
+    "url": "https://design-system.service.gov.uk/patterns/validation/",
+    "observation": "提交后把焦点带到错误摘要，同时在对应字段旁显示可执行的修复建议。",
+    "apply": "摘要链接到具体字段，失败保留已填值，重试不重复写入。回执只能来自成功结果。",
+    "avoid": "瞬时气泡不能独自承担失败原因。"
+  },
+  {
+    "id": "carbon",
+    "name": "IBM Carbon · 动效",
+    "url": "https://v10.carbondesignsystem.com/guidelines/motion/overview/",
+    "observation": "系统区分频繁操作与少见的表达时刻，后者留在值得强调的节点。",
+    "apply": "点击立即有静态反馈。频繁操作短，叙事转场稍长，同一视区同时只有一处显著运动。",
+    "avoid": "本文时间均为积木起点。不要把毫秒值说成来源网站的测量值。"
+  },
+  {
+    "id": "cjk",
+    "name": "W3C · 中文排版需求",
+    "url": "https://www.w3.org/TR/clreq/",
+    "observation": "中文标点有行首行尾禁则，中西混排与竖排需要照顾标点、方向及字距。",
+    "apply": "先用真实中文长标题、日期、单位和英数混排试排。使用严格断行，短数值与单位成组。",
+    "avoid": "不要把整段放进禁止换行的标签。"
+  },
+  {
+    "id": "wcag",
+    "name": "W3C · WCAG 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "observation": "参照 1.4.3、1.4.10、1.4.11、2.1.1、2.4.7、2.4.11、2.5.8 与 4.1.3 检查对比、回流、焦点、目标和反馈。",
+    "apply": "正文与底色至少 4.5∶1，大字至少 3∶1。普通竖向页面在 320 CSS 像素下回流。主要触控目标建议做到 44×44，另核对例外与标准要求。",
+    "avoid": "44 是本库建议。自动计算对比度无法替代图片叠字、键盘与读屏测试。"
+  },
+  {
+    "id": "reduce",
+    "name": "W3C · C39 减少动画",
+    "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html",
+    "observation": "按用户的减少动态效果偏好，有选择地引入或去除动画。",
+    "apply": "默认给内容终态，只有在允许动画时才叠加过渡。脚本创建的动画也要停止。",
+    "avoid": "动作被关掉后保留进度、错误原因和选中态。"
+  }
+]

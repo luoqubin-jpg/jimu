@@ -1,5 +1,26 @@
 # 积木案例库
 
+## 用一句话选前端设计
+
+**[下载仓库 ZIP](https://github.com/luoqubin-jpg/jimu/archive/refs/heads/main.zip)**　·　[设计室单文件](docs/前端设计室.html)　·　[给其他 AI 的入口](design/START.md)　·　[设计案例拆解](docs/前端设计拆解.md)　·　[验证记录](docs/前端设计验收.md)
+
+GitHub 上点上面的 ZIP 下载，解压后用浏览器打开 `docs/前端设计室.html`。也可以只带这个文件。输入需求，点「按需求匹配」。试过示例后点「复制给 AI」或「下载方案包」。页面预览展示已有的设计手法。你的实际项目需要由接手的 AI 根据执行单和已有代码实现。
+
+![前端设计室实拍，左边输入需求与选择方向，右边可切换画作并导出](docs/前端设计预览.png)
+
+- 做新页面，先定功能和状态，再从 10 个可操作的原创示例中选一个方向。点击其他方向只换视觉建议。
+- 改已有项目，写“只给按钮加按压反馈，保留原来的接口和布局”。仅导出对应积木。也能整理静态海报的版式与出稿检查。
+- 想直接交给其他 AI，把库交给它后让它读 `AI-INDEX.json`、`AGENTS.md` 和 `design/START.md`。若只能上传一份文件，先用设计室按单生成 ZIP。ZIP 根目录的 `AGENTS.md` 就是这次的指令。保留在独立文件夹，不要覆盖目标工程的同名文件。
+- 双击 `打开积木库.cmd` 选择 **11** 可直接生成方案包。命令行支持查看命中理由、换视觉方向、生成 Markdown 或 ZIP。
+
+~~~powershell
+python -B -X utf8 catalog.py design "做一个美术馆展览预约页，手机优先，没有照片"
+python -B -X utf8 catalog.py design "只给地图加选中动效，保留路线" --json
+python -B -X utf8 catalog.py design "独立音乐节页面，有场次和报名" --style poster --pack exports/music.zip
+~~~
+
+离线选择不调用第三方服务。方案包里有你的需求原话，交给外部 AI 前请自行去除隐私资料。更新条目后需重建库、根索引与设计室。执行 `python -B scripts/build_design_page.py` 可重新生成设计室，加 `--check` 可检查文件是否最新。
+
 ## 从 GitHub 开始
 
 这个仓库提供可组装的案例和积木。让另一款 AI 先读 [AGENTS.md](AGENTS.md) 与 [AI-INDEX.json](AI-INDEX.json)。索引里有用途、标签、版本、执行说明和验收路径。
@@ -14,7 +35,7 @@ python catalog.py menu
 
 [里份游艺厅试玩入口](cases/old-street-hunt/v1/play/index.html) 可在下载或克隆后用浏览器打开。[武汉接待员案例](cases/wuhan-ai-reception/v1/LOAD.md) 提供业务流程、画报主题、版式及动效的拆解。引用的外部案例和第三方资源依各自来源和许可使用。
 
-新增或升版后，运行 `python catalog.py rebuild`、`python scripts/build_ai_index.py` 和 `python scripts/build_ai_index.py --check`，一并提交新旧版本与最新索引。真实订单等私有工作资料在本地管理。
+新增或升版后，运行 `python catalog.py rebuild`、`python scripts/build_ai_index.py`、`python scripts/build_design_page.py`，再用两者的 `--check` 选项校验，一并提交新旧版本与最新索引。真实订单等私有工作资料在本地管理。
 
 双击 `打开积木库.cmd` 进入中文菜单。也可以在本目录运行 `python catalog.py menu`。使用 Python 3.10 或更高版本，运行依赖均来自 Python 标准库。搜索、查看、导出、版本管理和备份可离线完成。源网页与原站演示需要联网。
 

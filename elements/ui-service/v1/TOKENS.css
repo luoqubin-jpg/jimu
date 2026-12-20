@@ -1,0 +1,17 @@
+/* 使用示例 <main data-jimu="service">，保持作用域。先沿用项目已有变量。 */
+[data-jimu="service"] {
+  --ji-paper: #fcf8f0;
+  --ji-ink: #212538;
+  --ji-accent: #363c99;
+  --ji-on-accent: #ffffff;
+  --ji-soft: #eceaf7;
+  --ji-muted: #52556a;
+  --ji-display: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ji-body: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --ji-gap: clamp(1rem, 2vw, 2rem);
+  --ji-inset: clamp(1rem, 4vw, 5rem);
+  color: var(--ji-ink);
+  background: var(--ji-paper);
+  font-family: var(--ji-body);
+}
+[data-jimu="service"] :focus-visible { outline: 3px solid var(--ji-accent); outline-offset: 4px; }

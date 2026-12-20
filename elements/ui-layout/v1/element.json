@@ -1,0 +1,55 @@
+{
+  "id": "ui-layout",
+  "version": 1,
+  "title": "非对称布局与窄屏重排",
+  "kind": "视觉布局",
+  "tags": [
+    "网格",
+    "栅格",
+    "布局",
+    "留白",
+    "手机",
+    "首屏",
+    "响应式"
+  ],
+  "summary": "先写出首屏第一眼、第二眼和下一步。",
+  "design": {
+    "key": "layout",
+    "code": "layout.css",
+    "rule": "先写出首屏第一眼、第二眼和下一步。用两条跨区对齐线串起标题、图注和主要动作，让留白区分组别。相邻两屏变一次比例或密度。工具页压缩装饰，把空间还给工作区。",
+    "usage": "使用 .ji-spread 包裹语义顺序排好的两个孩子。主文 .ji-copy、作品 .ji-art。小容器顺排，大容器才分栏。只给确有分组含义的区域加框。横屏表格独立滚动，外层不许用 overflow-x:hidden 掩盖问题。",
+    "test": "以 320、390、768 和 1440 宽检查真实长标题、空图及键盘顺序。视觉顺序与键盘一致，不出现页级水平卷轴。"
+  },
+  "sources": [
+    {
+      "name": "Poster House · The Swiss Grid",
+      "url": "https://swissgrid.posterhouse.org/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "DEPT® · Louisiana 现代艺术馆",
+      "url": "https://www.dept.global/case/bringing-art-to-life-in-a-digital-manner/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "单独修改",
+      "expected": "以 320、390、768 和 1440 宽检查真实长标题、空图及键盘顺序。视觉顺序与键盘一致，不出现页级水平卷轴。"
+    },
+    {
+      "scenario": "回归原功能",
+      "expected": "与修改前对照相同数据，原来的接口、键盘顺序与任务结果一致。"
+    }
+  ],
+  "reuse": "原创前端示例与设计方法。替换品牌、演示数据和素材，外站图片、字体与商标未打包。",
+  "stack": "HTML、CSS 与原生 JavaScript，无外部请求"
+}

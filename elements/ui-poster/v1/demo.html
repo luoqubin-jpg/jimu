@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>折频，独立音乐季 · 原创演示</title>
+<style>
+:root{--bg:#ff582e;--ink:#1d1816;--accent:#201c19;--on:#fff6dd;--soft:#ff805b;--muted:#402117;--serif:"Bodoni MT",Baskerville,Georgia,"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;--sans:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,monospace;--pad:clamp(18px,4.15vw,88px)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;line-break:strict}
+button,input,select{color:inherit;font:inherit}button,a{touch-action:manipulation}button{border:0;background:transparent;cursor:pointer;min-height:44px;padding:0 12px}button:disabled{cursor:default}button:active:not(:disabled){transform:translateY(1px)}a{color:inherit;text-underline-offset:.26em}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--bg)}h1,h2,h3,p,figure,dl,dd{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}svg{display:block;width:100%;height:auto}small,.mono{font:12px/1.4 var(--mono);letter-spacing:.06em}.label{font-size:13px;letter-spacing:.07em}main,section,aside,div,button,figure{min-width:0}[hidden]{display:none!important}.action{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);padding:11px 20px;min-height:46px;font-weight:700;text-decoration:none;gap:1.5em}.action:hover{filter:brightness(1.1)}.num{font-variant-numeric:tabular-nums}.demo{color:var(--muted);font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.fine{border-top:1px solid currentColor;opacity:.35}button,summary,a{transition:color .16s,background-color .16s,outline-color .16s}button svg{pointer-events:none}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:1.2rem}details>summary:before{content:"+";font:22px var(--mono)}details[open]>summary:before{content:"−"}summary::-webkit-details-marker{display:none}
+@media(max-width:480px){.mono,small{font-size:11px}.label{font-size:12px}}
+
+body{background:var(--bg);color:#171612;padding:0 var(--pad) 18px}header{border-bottom:3px solid;padding:15px 0 13px;font-weight:900;letter-spacing:.065em}header .mono{font-weight:bold}header .brand{display:flex;align-items:center;gap:9px}header svg{width:30px}
+.hero{position:relative;display:grid;grid-template-columns:41% 59%;align-items:center;isolation:isolate;padding:clamp(30px,4vw,74px) 0}
+h1{letter-spacing:-.095em;font:1000 clamp(96px,16.4vw,260px)/.98 var(--sans);letter-spacing:-.1em;margin-left:-.045em;-webkit-text-stroke:.013em}
+h1 span{font-size:.26em;letter-spacing:-.035em;-webkit-text-stroke:0;display:block;margin:.45em 0 0 .18em}
+#art{position:relative;z-index:-1;display:grid;align-items:center}#art svg{transform:rotate(-8deg) scale(.95);transform-origin:center}#waves{transform-box:fill-box;transform-origin:center;transition:transform .42s cubic-bezier(.22,.75,.16,1)}#art[data-index="1"] #waves{transform:scale(.85,1.08) rotate(7deg)}#art[data-index="2"] #waves{transform:rotate(-9deg) scale(1,.82)}
+.date{display:flex;align-items:center;gap:1.35vw;margin-block:2.5vw 0;font-weight:800;font-size:clamp(16px,2vw,32px)}.date b{display:inline-block;width:2em;height:3px;background:currentColor}
+.schedule{border-block:3px solid;display:grid;grid-template-columns:repeat(3,1fr);padding:0}
+button{font-weight:900;font-size:clamp(22px,3vw,46px);display:flex;align-items:baseline;gap:10px;justify-content:space-between;padding:12px;line-height:1.1}button small{font-size:13px;font-weight:700}button+button{border-left:2px solid}button:hover{background:#ff875d}button[aria-pressed=true]{color:#fff5dc;background:var(--ink)}button:focus-visible{position:relative;z-index:1}
+.line{padding:20px 0}.line strong{font-size:clamp(18px,2.5vw,39px);letter-spacing:-.035em}footer{border-top:1px solid;padding:12px 0}
+@media(max-width:570px){header{font-size:13px}.hero{grid-template-columns:1fr;gap:10px;padding:26px 0 18px}.hero h1{display:flex;align-items:flex-end;gap:.18em;flex-wrap:wrap;font-size:24vw}.hero h1 span{font-size:.22em;padding-bottom:.2em}.date{margin-top:14px;gap:12px}#art{margin:-5px auto 0;width:86%}#art svg{transform:rotate(-6deg) scale(.91)}button{font-size:20px;display:block;text-align:center;padding:8px 3px}button small{font-size:11px;display:block;margin-top:5px}.line{align-items:flex-start;flex-direction:column-reverse;gap:6px;padding:15px 0}.line strong{font-size:20px}header .mono{max-width:98px;text-align:right}footer .mono{display:none}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.schedule .mono{display:block}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="row"><div class="brand"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M0 12h4v2H0zm6-7h4v16H6zm6-5h4v26h-4zm6 4h4v18h-4zm6 5h4v8h-4z" fill="currentColor"/></svg>折频独立音乐季</div><span class="mono">PHASE SHIFT　—　VOL.03</span></header>
+<main><section class="hero"><div><h1>折频<span>PHASE SHIFT</span></h1><p class="date num">09.18 <b></b> 09.20</p></div>
+<div id="art" aria-hidden="true"><svg viewBox="0 0 590 446">
+<defs><filter id="dust" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch" seed="11"/><feColorMatrix type="saturate" values="0"/></filter></defs><circle cx="315" cy="220" r="210" fill="#ffefc4"/>
+<g fill="none" stroke="#161715" stroke-width="7" id="waves"><ellipse cx="126" cy="244" rx="62" ry="161" transform="rotate(-28 126 244)"/>
+<ellipse cx="141.6" cy="247" rx="62.98" ry="160.3" transform="rotate(-25 141.6 247)"/>
+<ellipse cx="157.2" cy="248" rx="63.96" ry="159.6" transform="rotate(-21 157.2 248)"/>
+<ellipse cx="172.8" cy="246" rx="64.94" ry="158.9" transform="rotate(-18 172.8 246)"/>
+<ellipse cx="188.4" cy="242" rx="65.92" ry="158.2" transform="rotate(-15 188.4 242)"/>
+<ellipse cx="204" cy="235" rx="66.9" ry="157.5" transform="rotate(-11 204 235)"/>
+<ellipse cx="219.6" cy="225" rx="67.88" ry="156.8" transform="rotate(-8 219.6 225)"/>
+<ellipse cx="235.2" cy="215" rx="68.86" ry="156.1" transform="rotate(-5 235.2 215)"/>
+<ellipse cx="250.8" cy="202" rx="69.84" ry="155.4" transform="rotate(-1 250.8 202)"/>
+<ellipse cx="266.4" cy="189" rx="70.82" ry="154.7" transform="rotate(2 266.4 189)"/>
+<ellipse cx="282" cy="176" rx="71.8" ry="154" transform="rotate(6 282 176)"/>
+<ellipse cx="297.6" cy="163" rx="72.78" ry="153.3" transform="rotate(9 297.6 163)"/>
+<ellipse cx="313.2" cy="151" rx="73.76" ry="152.6" transform="rotate(12 313.2 151)"/>
+<ellipse cx="328.79999999999995" cy="140" rx="74.74" ry="151.9" transform="rotate(16 328.79999999999995 140)"/>
+<ellipse cx="344.4" cy="131" rx="75.72" ry="151.2" transform="rotate(19 344.4 131)"/>
+<ellipse cx="360" cy="124" rx="76.7" ry="150.5" transform="rotate(22 360 124)"/>
+<ellipse cx="375.6" cy="120" rx="77.68" ry="149.8" transform="rotate(26 375.6 120)"/>
+<ellipse cx="391.2" cy="118" rx="78.66" ry="149.1" transform="rotate(29 391.2 118)"/>
+<ellipse cx="406.8" cy="119" rx="79.64" ry="148.4" transform="rotate(32 406.8 119)"/>
+<ellipse cx="422.4" cy="123" rx="80.62" ry="147.7" transform="rotate(36 422.4 123)"/>
+<ellipse cx="438" cy="129" rx="81.6" ry="147" transform="rotate(39 438 129)"/>
+<ellipse cx="453.59999999999997" cy="137" rx="82.58" ry="146.3" transform="rotate(42 453.59999999999997 137)"/></g>
+<clipPath id="paper"><circle cx="315" cy="220" r="210"/></clipPath><g clip-path="url(#paper)"><path d="M0 0h590v446H0Z" opacity=".27" filter="url(#dust)" style="mix-blend-mode:multiply"/></g></svg></div></section>
+<div class="schedule" role="group" aria-label="演出日期"><button type="button" aria-pressed="true">09.18 <small>电子</small></button><button type="button" aria-pressed="false">09.19 <small>器乐</small></button><button type="button" aria-pressed="false">09.20 <small>即兴</small></button></div>
+<div class="row line" role="status" aria-atomic="true"><strong id="artists">低空列车　海面以外　陈小舟</strong><span id="time" class="num">18:30　旧站台东厅</span></div></main>
+<footer class="row"><span class="demo">模拟演出排期 · 点击日期看阵容</span><small class="mono">LIVE SETS　/　03 NIGHTS</small></footer>
+
+<script>
+"use strict";
+
+const lineups=[['低空列车　海面以外　陈小舟','18:30　旧站台东厅'],['南方白昼　竹声社　松花','19:30　旧站台西厅'],['蓝色意外　入夜合奏团','17:00　露天站台']];
+const days=[...document.querySelectorAll('.schedule button')];
+days.forEach((b,i)=>b.onclick=()=>{
+ days.forEach((x,k)=>x.setAttribute('aria-pressed',String(k===i)));
+ document.getElementById('art').dataset.index=i;
+ document.getElementById('artists').textContent=lineups[i][0];
+ document.getElementById('time').textContent=lineups[i][1];
+});
+</script>
+</body></html>

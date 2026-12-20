@@ -349,6 +349,270 @@
       ]
     },
     {
+      "ref": "web-atlas@1",
+      "title": "地点目录与路线联动",
+      "kind": "前端案例",
+      "tags": [
+        "城市",
+        "街区",
+        "场馆",
+        "路线",
+        "前端",
+        "排版"
+      ],
+      "summary": "可点选地图、文字地点列表和路线详情。",
+      "load": "cases/web-atlas/v1/LOAD.md",
+      "checks": "cases/web-atlas/v1/CHECKS.md",
+      "deliverable": "可点选地图、文字地点列表和路线详情。",
+      "use": [
+        {
+          "ref": "reception-map-engine@1",
+          "required": true
+        },
+        {
+          "ref": "ui-atlas@1",
+          "required": false
+        },
+        {
+          "ref": "reception-atlas-art@1",
+          "required": false
+        },
+        {
+          "ref": "reception-map-motion@1",
+          "required": false
+        },
+        {
+          "ref": "ui-feedback@1",
+          "required": false
+        }
+      ],
+      "source_notes": "cases/web-atlas/v1/SOURCE.md"
+    },
+    {
+      "ref": "web-console@1",
+      "title": "可筛选数据工作台",
+      "kind": "前端案例",
+      "tags": [
+        "审批",
+        "后台",
+        "库存",
+        "数据工具",
+        "前端",
+        "排版"
+      ],
+      "summary": "统一过滤、汇总、明细与状态反馈。",
+      "load": "cases/web-console/v1/LOAD.md",
+      "checks": "cases/web-console/v1/CHECKS.md",
+      "deliverable": "统一过滤、汇总、明细与状态反馈。",
+      "use": [
+        {
+          "ref": "ui-feedback@1",
+          "required": true
+        },
+        {
+          "ref": "ui-console@1",
+          "required": false
+        },
+        {
+          "ref": "ui-layout@1",
+          "required": false
+        },
+        {
+          "ref": "ui-color@1",
+          "required": false
+        }
+      ],
+      "source_notes": "cases/web-console/v1/SOURCE.md"
+    },
+    {
+      "ref": "web-gallery@1",
+      "title": "作品浏览与展览信息",
+      "kind": "前端案例",
+      "tags": [
+        "摄影",
+        "建筑",
+        "展览",
+        "作品集",
+        "前端",
+        "排版"
+      ],
+      "summary": "浏览作品、图注和展期，保留当前位置。",
+      "load": "cases/web-gallery/v1/LOAD.md",
+      "checks": "cases/web-gallery/v1/CHECKS.md",
+      "deliverable": "浏览作品、图注和展期，保留当前位置。",
+      "use": [
+        {
+          "ref": "ui-artwork@1",
+          "required": true
+        },
+        {
+          "ref": "ui-gallery@1",
+          "required": false
+        },
+        {
+          "ref": "thumbnail-gallery@1",
+          "required": false
+        },
+        {
+          "ref": "modal-detail@1",
+          "required": false
+        }
+      ],
+      "source_notes": "cases/web-gallery/v1/SOURCE.md"
+    },
+    {
+      "ref": "web-object@1",
+      "title": "商品规格与材质对照",
+      "kind": "前端案例",
+      "tags": [
+        "品牌",
+        "电商",
+        "产品",
+        "材质",
+        "前端",
+        "排版"
+      ],
+      "summary": "选择型号、核对规格和可用状态。",
+      "load": "cases/web-object/v1/LOAD.md",
+      "checks": "cases/web-object/v1/CHECKS.md",
+      "deliverable": "选择型号、核对规格和可用状态。",
+      "use": [
+        {
+          "ref": "ui-feedback@1",
+          "required": true
+        },
+        {
+          "ref": "ui-object@1",
+          "required": false
+        },
+        {
+          "ref": "ui-artwork@1",
+          "required": false
+        },
+        {
+          "ref": "thumbnail-gallery@1",
+          "required": false
+        }
+      ],
+      "source_notes": "cases/web-object/v1/SOURCE.md"
+    },
+    {
+      "ref": "web-poster@1",
+      "title": "活动主视觉与日程",
+      "kind": "前端案例",
+      "tags": [
+        "音乐",
+        "演出",
+        "节庆",
+        "无照片活动",
+        "前端",
+        "排版"
+      ],
+      "summary": "一套可变尺寸的主视觉、活动事实和可选日程。",
+      "load": "cases/web-poster/v1/LOAD.md",
+      "checks": "cases/web-poster/v1/CHECKS.md",
+      "deliverable": "一套可变尺寸的主视觉、活动事实和可选日程。",
+      "use": [
+        {
+          "ref": "ui-type@1",
+          "required": true
+        },
+        {
+          "ref": "ui-poster@1",
+          "required": false
+        },
+        {
+          "ref": "ui-artwork@1",
+          "required": false
+        },
+        {
+          "ref": "active-tab-indicator@1",
+          "required": false
+        },
+        {
+          "ref": "check-before-submit@1",
+          "required": false
+        }
+      ],
+      "source_notes": "cases/web-poster/v1/SOURCE.md"
+    },
+    {
+      "ref": "web-product@1",
+      "title": "数字产品展示与试用",
+      "kind": "前端案例",
+      "tags": [
+        "AI 产品",
+        "软件",
+        "工具官网",
+        "试用",
+        "前端",
+        "排版"
+      ],
+      "summary": "把产品用途连到一次可核实的试用，提供输入、结果与回看。",
+      "load": "cases/web-product/v1/LOAD.md",
+      "checks": "cases/web-product/v1/CHECKS.md",
+      "deliverable": "把产品用途连到一次可核实的试用，提供输入、结果与回看。",
+      "use": [
+        {
+          "ref": "ui-feedback@1",
+          "required": true
+        },
+        {
+          "ref": "ui-product@1",
+          "required": false
+        },
+        {
+          "ref": "ui-motion@1",
+          "required": false
+        },
+        {
+          "ref": "ui-layout@1",
+          "required": false
+        },
+        {
+          "ref": "ui-type@1",
+          "required": false
+        }
+      ],
+      "source_notes": "cases/web-product/v1/SOURCE.md"
+    },
+    {
+      "ref": "web-story@1",
+      "title": "分章节的图文叙事",
+      "kind": "前端案例",
+      "tags": [
+        "科普",
+        "数据故事",
+        "专题",
+        "长文",
+        "前端",
+        "排版"
+      ],
+      "summary": "按段落探索图表，可回退、跳转并阅读静态内容。",
+      "load": "cases/web-story/v1/LOAD.md",
+      "checks": "cases/web-story/v1/CHECKS.md",
+      "deliverable": "按段落探索图表，可回退、跳转并阅读静态内容。",
+      "use": [
+        {
+          "ref": "ui-type@1",
+          "required": true
+        },
+        {
+          "ref": "ui-story@1",
+          "required": false
+        },
+        {
+          "ref": "chapter-title-reveal@1",
+          "required": false
+        },
+        {
+          "ref": "ui-motion@1",
+          "required": false
+        }
+      ],
+      "source_notes": "cases/web-story/v1/SOURCE.md"
+    },
+    {
       "ref": "wuhan-ai-reception@1",
       "title": "武汉城市 AI 接待员",
       "kind": "城市 AI 接待",
@@ -1342,6 +1606,678 @@
       "checks": "elements/thumbnail-gallery/v1/CHECKS.md",
       "stack": "CSS 滚动或 Embla",
       "preview": "elements/thumbnail-gallery/v1/PREVIEW.md"
+    },
+    {
+      "ref": "ui-artwork@1",
+      "title": "主视觉与素材裁切",
+      "kind": "视觉风格",
+      "tags": [
+        "主视觉",
+        "首图",
+        "封面",
+        "图片",
+        "海报",
+        "插画",
+        "素材"
+      ],
+      "summary": "先从项目本身提取一个能辨认的细节作为视觉动机，例如桥孔、商品切面、票据齿口。",
+      "load": "elements/ui-artwork/v1/LOAD.md",
+      "checks": "elements/ui-artwork/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "artwork",
+        "code": "elements/ui-artwork/v1/artwork.css"
+      },
+      "source_notes": "elements/ui-artwork/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-atlas@1",
+      "title": "城市画报",
+      "kind": "视觉方案",
+      "tags": [
+        "城市",
+        "街区",
+        "场馆",
+        "路线",
+        "前端",
+        "排版"
+      ],
+      "summary": "地图或地标插画承担主视觉，站名、距离依据和实际入口保留横向可读。",
+      "load": "elements/ui-atlas/v1/LOAD.md",
+      "checks": "elements/ui-atlas/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "atlas",
+        "code": "elements/ui-atlas/v1/TOKENS.css",
+        "references": [
+          "points",
+          "mplus",
+          "museum",
+          "cjk"
+        ],
+        "example": "做武汉江岸的城市导览网页，手绘地图和散步路线能互相定位。",
+        "interaction": "选择站点，核对地图和行程",
+        "palette": [
+          "#f4ebd5",
+          "#173638",
+          "#9d341d",
+          "#fff9ee",
+          "#e4dac0",
+          "#3b5652"
+        ]
+      },
+      "demo": "elements/ui-atlas/v1/demo.html",
+      "source_notes": "elements/ui-atlas/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-chat@1",
+      "title": "有据问答",
+      "kind": "视觉方案",
+      "tags": [
+        "接待助手",
+        "智能客服",
+        "搜索",
+        "问答",
+        "前端",
+        "排版"
+      ],
+      "summary": "让用户先看见能问什么、当前问题和可信答案。来源与答复放在一起，保留追问位置。",
+      "load": "elements/ui-chat/v1/LOAD.md",
+      "checks": "elements/ui-chat/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "chat",
+        "code": "elements/ui-chat/v1/TOKENS.css",
+        "references": [
+          "museum",
+          "linear",
+          "gov",
+          "wcag"
+        ],
+        "example": "设计一个图书馆问答助手，能查到开放时间与资料来源，答不出时明确告诉我。",
+        "interaction": "试问开放时间，再问一条未知问题",
+        "palette": [
+          "#f2f0e6",
+          "#202f33",
+          "#265644",
+          "#ffffff",
+          "#e4e9da",
+          "#4d5f5a"
+        ]
+      },
+      "demo": "elements/ui-chat/v1/demo.html",
+      "source_notes": "elements/ui-chat/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-color@1",
+      "title": "品牌色与可读对比",
+      "kind": "视觉风格",
+      "tags": [
+        "换色",
+        "配色",
+        "主题色",
+        "对比度",
+        "深色",
+        "明暗"
+      ],
+      "summary": "只改语义色变量，保留品牌主色和已有布局。",
+      "load": "elements/ui-color/v1/LOAD.md",
+      "checks": "elements/ui-color/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "color",
+        "code": "elements/ui-color/v1/contrast.mjs"
+      },
+      "source_notes": "elements/ui-color/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-console@1",
+      "title": "清晰工作台",
+      "kind": "视觉方案",
+      "tags": [
+        "审批",
+        "后台",
+        "库存",
+        "数据工具",
+        "前端",
+        "排版"
+      ],
+      "summary": "结果、异常原因和下一步优先，视觉识别来自数据形状和精密的行列关系。",
+      "load": "elements/ui-console/v1/LOAD.md",
+      "checks": "elements/ui-console/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "console",
+        "code": "elements/ui-console/v1/TOKENS.css",
+        "references": [
+          "linear",
+          "swiss",
+          "carbon",
+          "wcag"
+        ],
+        "example": "我要一个展馆客流数据看板，可以筛选场馆并看分时明细，清爽专业。",
+        "interaction": "筛选场馆，展开时段详情",
+        "palette": [
+          "#f5f7f8",
+          "#15242b",
+          "#075f52",
+          "#ffffff",
+          "#e5eceb",
+          "#435961"
+        ]
+      },
+      "demo": "elements/ui-console/v1/demo.html",
+      "source_notes": "elements/ui-console/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-feedback@1",
+      "title": "操作反馈与失败恢复",
+      "kind": "组件交互",
+      "tags": [
+        "反馈",
+        "错误",
+        "加载",
+        "撤销",
+        "重试",
+        "按钮",
+        "键盘",
+        "焦点"
+      ],
+      "summary": "把主操作写成可核对的状态变化。",
+      "load": "elements/ui-feedback/v1/LOAD.md",
+      "checks": "elements/ui-feedback/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "feedback",
+        "code": "elements/ui-feedback/v1/feedback.mjs"
+      },
+      "source_notes": "elements/ui-feedback/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-gallery@1",
+      "title": "图录展陈",
+      "kind": "视觉方案",
+      "tags": [
+        "摄影",
+        "建筑",
+        "展览",
+        "作品集",
+        "前端",
+        "排版"
+      ],
+      "summary": "展名与一张能独立成立的主作先形成对视，访问信息落在同一条基线上。",
+      "load": "elements/ui-gallery/v1/LOAD.md",
+      "checks": "elements/ui-gallery/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "gallery",
+        "code": "elements/ui-gallery/v1/TOKENS.css",
+        "references": [
+          "museum",
+          "mersi",
+          "swiss",
+          "cjk"
+        ],
+        "example": "左岸书店要做一个摄影展作品集，图像要有杂志感，可以切换作品。",
+        "interaction": "换一件作品，观察图像、序号与图注",
+        "palette": [
+          "#f3f0e8",
+          "#202620",
+          "#a6381e",
+          "#ffffff",
+          "#e4e1d8",
+          "#50574c"
+        ]
+      },
+      "demo": "elements/ui-gallery/v1/demo.html",
+      "source_notes": "elements/ui-gallery/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-layout@1",
+      "title": "非对称布局与窄屏重排",
+      "kind": "视觉布局",
+      "tags": [
+        "网格",
+        "栅格",
+        "布局",
+        "留白",
+        "手机",
+        "首屏",
+        "响应式"
+      ],
+      "summary": "先写出首屏第一眼、第二眼和下一步。",
+      "load": "elements/ui-layout/v1/LOAD.md",
+      "checks": "elements/ui-layout/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "layout",
+        "code": "elements/ui-layout/v1/layout.css"
+      },
+      "source_notes": "elements/ui-layout/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-motion@1",
+      "title": "状态驱动的单次动效",
+      "kind": "动效",
+      "tags": [
+        "取消",
+        "减少动态",
+        "动画",
+        "动效",
+        "转场",
+        "滑入"
+      ],
+      "summary": "先提交状态和可见终态，后叠加过渡。",
+      "load": "elements/ui-motion/v1/LOAD.md",
+      "checks": "elements/ui-motion/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "motion",
+        "code": "elements/ui-motion/v1/motion.mjs"
+      },
+      "source_notes": "elements/ui-motion/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-object@1",
+      "title": "器物特写",
+      "kind": "视觉方案",
+      "tags": [
+        "品牌",
+        "电商",
+        "产品",
+        "材质",
+        "前端",
+        "排版"
+      ],
+      "summary": "用一个真实物件和一项能感知的差异做主角，留出能对比规格和行动的位置。",
+      "load": "elements/ui-object/v1/LOAD.md",
+      "checks": "elements/ui-object/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "object",
+        "code": "elements/ui-object/v1/TOKENS.css",
+        "references": [
+          "duten",
+          "mersi",
+          "vevo"
+        ],
+        "example": "给灯具品牌做一个有质感的产品详情页，可以试不同材质并查看型号。",
+        "interaction": "点材料色样，看物件与型号同步",
+        "palette": [
+          "#eeebe3",
+          "#25281e",
+          "#39513e",
+          "#ffffff",
+          "#dce0d2",
+          "#50584d"
+        ]
+      },
+      "demo": "elements/ui-object/v1/demo.html",
+      "source_notes": "elements/ui-object/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-play@1",
+      "title": "插画游乐场",
+      "kind": "视觉方案",
+      "tags": [
+        "寻物",
+        "闯关",
+        "游戏化互动",
+        "前端",
+        "排版"
+      ],
+      "summary": "一眼看清当前任务和能操作的场景。插画内的物件就是玩家会用到的线索。",
+      "load": "elements/ui-play/v1/LOAD.md",
+      "checks": "elements/ui-play/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "play",
+        "code": "elements/ui-play/v1/TOKENS.css",
+        "references": [
+          "puzzle",
+          "points",
+          "carbon"
+        ],
+        "example": "做一款月光森林的亲子寻物小游戏，玩家看提示找东西，能计分和重玩。",
+        "interaction": "按线索寻找物件，完成后重玩",
+        "palette": [
+          "#15284a",
+          "#fff5dc",
+          "#fed45b",
+          "#1b2840",
+          "#243b60",
+          "#c2d6f3"
+        ]
+      },
+      "demo": "elements/ui-play/v1/demo.html",
+      "source_notes": "elements/ui-play/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-poster@1",
+      "title": "节奏海报",
+      "kind": "视觉方案",
+      "tags": [
+        "音乐",
+        "演出",
+        "节庆",
+        "无照片活动",
+        "前端",
+        "排版"
+      ],
+      "summary": "让标题和活动独有的一个形状共同占画面，上半屏即能辨认活动、时间与行动。",
+      "load": "elements/ui-poster/v1/LOAD.md",
+      "checks": "elements/ui-poster/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "poster",
+        "code": "elements/ui-poster/v1/TOKENS.css",
+        "references": [
+          "public",
+          "mplus",
+          "swiss",
+          "vevo"
+        ],
+        "example": "做一个独立音乐节官网，像一张丝网印刷海报，能按日期看演出阵容。",
+        "interaction": "切换演出日期，查看阵容",
+        "palette": [
+          "#ff582e",
+          "#1d1816",
+          "#201c19",
+          "#fff6dd",
+          "#ff805b",
+          "#402117"
+        ]
+      },
+      "demo": "elements/ui-poster/v1/demo.html",
+      "source_notes": "elements/ui-poster/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-product@1",
+      "title": "数字产品",
+      "kind": "视觉方案",
+      "tags": [
+        "AI 产品",
+        "软件",
+        "工具官网",
+        "试用",
+        "前端",
+        "排版"
+      ],
+      "summary": "首屏用一句能验证的产品用途和一个可亲手试的结果占据主位。",
+      "load": "elements/ui-product/v1/LOAD.md",
+      "checks": "elements/ui-product/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "product",
+        "code": "elements/ui-product/v1/TOKENS.css",
+        "references": [
+          "duten",
+          "linear",
+          "vevo",
+          "carbon"
+        ],
+        "example": "做个 AI 录音整理工具官网，首屏能试用示例，能回到原文定位。",
+        "interaction": "切换演示片段，查看原文与重点",
+        "palette": [
+          "#161720",
+          "#f6f5f0",
+          "#f3fd82",
+          "#202125",
+          "#292938",
+          "#c9c9d5"
+        ]
+      },
+      "demo": "elements/ui-product/v1/demo.html",
+      "source_notes": "elements/ui-product/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-service@1",
+      "title": "轻量办理",
+      "kind": "视觉方案",
+      "tags": [
+        "预约",
+        "报名",
+        "查询",
+        "AI 助手",
+        "前端",
+        "排版"
+      ],
+      "summary": "围绕当前一步提供一句任务说明、必要条件和一个主要动作。把品牌留在票面、页眉或编号。",
+      "load": "elements/ui-service/v1/LOAD.md",
+      "checks": "elements/ui-service/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "service",
+        "code": "elements/ui-service/v1/TOKENS.css",
+        "references": [
+          "gov",
+          "linear",
+          "carbon",
+          "wcag"
+        ],
+        "example": "做一个手机端的手工课报名表，先选场次，再复核提交，失败可以重试。",
+        "interaction": "填写、复核并试一次失败重试",
+        "palette": [
+          "#fcf8f0",
+          "#212538",
+          "#363c99",
+          "#ffffff",
+          "#eceaf7",
+          "#52556a"
+        ]
+      },
+      "demo": "elements/ui-service/v1/demo.html",
+      "source_notes": "elements/ui-service/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-story@1",
+      "title": "章节叙事",
+      "kind": "视觉方案",
+      "tags": [
+        "科普",
+        "数据故事",
+        "专题",
+        "长文",
+        "前端",
+        "排版"
+      ],
+      "summary": "围绕一个问题，每一步只有一幅图和一句可核实的解释，读者能回看。",
+      "load": "elements/ui-story/v1/LOAD.md",
+      "checks": "elements/ui-story/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "story",
+        "code": "elements/ui-story/v1/TOKENS.css",
+        "references": [
+          "pudding",
+          "vevo",
+          "cjk",
+          "reduce"
+        ],
+        "example": "设计海洋科普的滚动叙事专题，章节和潮位图联动，能往回看。",
+        "interaction": "翻章节，查看图表顺序与还原",
+        "palette": [
+          "#0d263a",
+          "#f5f2df",
+          "#87e5d0",
+          "#0d263a",
+          "#173749",
+          "#bacfd6"
+        ]
+      },
+      "demo": "elements/ui-story/v1/demo.html",
+      "source_notes": "elements/ui-story/v1/SOURCE.md"
+    },
+    {
+      "ref": "ui-type@1",
+      "title": "中文标题与正文层级",
+      "kind": "视觉排版",
+      "tags": [
+        "字体",
+        "字重",
+        "中英混排",
+        "断行",
+        "行高"
+      ],
+      "summary": "只调整字体、行距与断行。",
+      "load": "elements/ui-type/v1/LOAD.md",
+      "checks": "elements/ui-type/v1/CHECKS.md",
+      "stack": "HTML、CSS 与原生 JavaScript，无外部请求",
+      "design": {
+        "key": "type",
+        "code": "elements/ui-type/v1/type.css"
+      },
+      "source_notes": "elements/ui-type/v1/SOURCE.md"
     }
-  ]
+  ],
+  "design": {
+    "start": "design/START.md",
+    "studio": "docs/前端设计室.html",
+    "command": "python -B -X utf8 catalog.py design \"页面需求\"",
+    "rules": "design/routes.json",
+    "research": "docs/前端设计拆解.md",
+    "note": "先选业务与范围，再选一个视觉方向。只改一处时仅取命中组件。没有运行环境就按 start 的表格执行。",
+    "directions": {
+      "gallery": {
+        "ref": "ui-gallery@1",
+        "title": "图录展陈",
+        "use": "摄影、建筑、展览、作品集"
+      },
+      "poster": {
+        "ref": "ui-poster@1",
+        "title": "节奏海报",
+        "use": "音乐、演出、节庆、无照片活动"
+      },
+      "atlas": {
+        "ref": "ui-atlas@1",
+        "title": "城市画报",
+        "use": "城市、街区、场馆、路线"
+      },
+      "object": {
+        "ref": "ui-object@1",
+        "title": "器物特写",
+        "use": "品牌、电商、产品、材质"
+      },
+      "console": {
+        "ref": "ui-console@1",
+        "title": "清晰工作台",
+        "use": "审批、后台、库存、数据工具"
+      },
+      "story": {
+        "ref": "ui-story@1",
+        "title": "章节叙事",
+        "use": "科普、数据故事、专题、长文"
+      },
+      "play": {
+        "ref": "ui-play@1",
+        "title": "插画游乐场",
+        "use": "寻物、闯关、游戏化互动"
+      },
+      "service": {
+        "ref": "ui-service@1",
+        "title": "轻量办理",
+        "use": "预约、报名、查询、AI 助手"
+      },
+      "product": {
+        "ref": "ui-product@1",
+        "title": "数字产品",
+        "use": "AI 产品、软件、工具官网、试用"
+      },
+      "chat": {
+        "ref": "ui-chat@1",
+        "title": "有据问答",
+        "use": "接待助手、智能客服、搜索、问答"
+      }
+    },
+    "local": [
+      "ui-type@1",
+      "ui-motion@1",
+      "ui-feedback@1",
+      "ui-color@1",
+      "ui-layout@1",
+      "ui-artwork@1"
+    ],
+    "tasks": [
+      {
+        "intent": "分类闯关",
+        "base": "museum-card-sort@1",
+        "direction": "ui-play@1"
+      },
+      {
+        "intent": "限时点击",
+        "base": "lantern-tap-game@1",
+        "direction": "ui-play@1"
+      },
+      {
+        "intent": "场景互动",
+        "base": "old-street-hunt@1",
+        "direction": "ui-play@1"
+      },
+      {
+        "intent": "业务审批",
+        "base": "approval-workflow@1",
+        "direction": "ui-console@1"
+      },
+      {
+        "intent": "库存补货",
+        "base": "stock-replenishment@1",
+        "direction": "ui-console@1"
+      },
+      {
+        "intent": "数据查询与操作",
+        "base": "web-console@1",
+        "direction": "ui-console@1"
+      },
+      {
+        "intent": "城市接待",
+        "base": "wuhan-ai-reception@1",
+        "direction": "ui-atlas@1"
+      },
+      {
+        "intent": "资料问答",
+        "base": "street-venue-faq@1",
+        "direction": "ui-chat@1"
+      },
+      {
+        "intent": "地点与行程",
+        "base": "web-atlas@1",
+        "direction": "ui-atlas@1"
+      },
+      {
+        "intent": "滚动图文",
+        "base": "web-story@1",
+        "direction": "ui-story@1"
+      },
+      {
+        "intent": "产品选择",
+        "base": "web-object@1",
+        "direction": "ui-object@1"
+      },
+      {
+        "intent": "活动与宣传",
+        "base": "web-poster@1",
+        "direction": "ui-poster@1"
+      },
+      {
+        "intent": "作品与展陈",
+        "base": "web-gallery@1",
+        "direction": "ui-gallery@1"
+      },
+      {
+        "intent": "预约与办理",
+        "base": "event-registration@1",
+        "direction": "ui-service@1"
+      },
+      {
+        "intent": "展览预约",
+        "base": "street-exhibition-page@1",
+        "direction": "ui-gallery@1"
+      },
+      {
+        "intent": "数字产品试用",
+        "base": "web-product@1",
+        "direction": "ui-product@1"
+      }
+    ]
+  }
 }

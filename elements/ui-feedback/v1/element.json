@@ -1,0 +1,56 @@
+{
+  "id": "ui-feedback",
+  "version": 1,
+  "title": "操作反馈与失败恢复",
+  "kind": "组件交互",
+  "tags": [
+    "反馈",
+    "错误",
+    "加载",
+    "撤销",
+    "重试",
+    "按钮",
+    "键盘",
+    "焦点"
+  ],
+  "summary": "把主操作写成可核对的状态变化。",
+  "design": {
+    "key": "feedback",
+    "code": "feedback.mjs",
+    "rule": "把主操作写成可核对的状态变化。空、忙、成功、失败、重试按实际需要接入，选择保留原值，提示紧邻触发点并能由读屏读取。主要点击区优先做到 44×44。鼠标、触摸、键盘都应有对应入口。",
+    "usage": "writeOnce(render) 返回可等待函数，参数为实际异步写入操作。render 根据 phase 改按钮文字、aria-busy、可见提示和焦点。服务端写入仍需自己的幂等机制，未知结果先查询。只读搜索用 latestRead(render) 丢弃晚到结果。用 textContent 写入不可信文本。",
+    "test": "断网、空结果、连续提交、输入更正、乱序响应和键盘返回。成功凭据由数据源给出。未知写入状态先查证，不展示虚假成功。"
+  },
+  "sources": [
+    {
+      "name": "GOV.UK · 表单校验",
+      "url": "https://design-system.service.gov.uk/patterns/validation/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "IBM Carbon · 动效",
+      "url": "https://v10.carbondesignsystem.com/guidelines/motion/overview/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    },
+    {
+      "name": "W3C · WCAG 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "checked_on": "2026-12-20",
+      "note": "研究公开作品与方法。代码、示意图和参数为本库独立实现。"
+    }
+  ],
+  "tests": [
+    {
+      "scenario": "单独修改",
+      "expected": "断网、空结果、连续提交、输入更正、乱序响应和键盘返回。成功凭据由数据源给出。未知写入状态先查证，不展示虚假成功。"
+    },
+    {
+      "scenario": "回归原功能",
+      "expected": "与修改前对照相同数据，原来的接口、键盘顺序与任务结果一致。"
+    }
+  ],
+  "reuse": "原创前端示例与设计方法。替换品牌、演示数据和素材，外站图片、字体与商标未打包。",
+  "stack": "HTML、CSS 与原生 JavaScript，无外部请求"
+}

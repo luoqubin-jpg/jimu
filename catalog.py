@@ -261,6 +261,12 @@ def export(root, selectors, out=None, checks_out=None, required_only=False):
                 folder = verify_row(root, item)
                 parts.append(f"## {item['title']} · {item['ref']}\n\n{text_file(folder / 'LOAD.md').strip()}")
                 add_tests(db, item_group, item, folder, checks)
+    if (root / 'design' / 'routes.json').is_file():
+        from scripts.design import export_guide
+        guide, acceptance_guide = export_guide(root, included)
+        if guide:
+            parts.insert(1, guide)
+            checks.append(acceptance_guide)
     stamp = datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     target = out or root / 'exports' / f'{selectors[0]}-{stamp}-LOAD.txt'
     acceptance = checks_out or target.with_name(f'{target.stem}-CHECKS.md')
@@ -410,6 +416,30 @@ def backup(root, out=None):
                     if path.is_file():
                         archive.write(path, path.relative_to(root).as_posix())
             runtime = [APP / name for name in ('catalog.py', 'schema.sql', 'README.md', '打开积木库.cmd')]
+            for relative in (
+                'AGENTS.md',
+                'AI-INDEX.json',
+                'scripts/build_ai_index.py',
+                'docs/前端设计室.html',
+                'docs/前端设计拆解.md',
+                'docs/前端设计验收.md',
+                'docs/前端设计预览.png',
+                'design/START.md',
+                'design/references.json',
+                'design/routes.json',
+                'design/studio.js',
+                'design/engine.js',
+                'design/check-ui.mjs',
+                'design/studio.html',
+                'scripts/design.py',
+                'scripts/build_design_page.py',
+                'tests/design_browser.py',
+                'tests/design_core.cjs',
+                'tests/design-orders.json',
+            ):
+                path = root / relative
+                if path.is_file():
+                    archive.write(path, relative)
             runtime.extend(sorted((APP / 'tests').glob('test_*.py')))
             for path in runtime:
                 if path.is_file():
@@ -425,6 +455,7 @@ MENU = '''
 1 搜索    2 查看详情    3 导出案例或积木
 4 新增积木    5 新增案例    6 升版
 7 重建索引    8 检查    9 备份    0 退出
+11 用一句话搭前端，匹配视觉、功能和反馈
 '''
 
 
@@ -463,6 +494,9 @@ def menu(root):
                 check(root)
             elif action == '9':
                 backup(root)
+            elif action == '11':
+                from scripts.design import interactive
+                interactive(root)
             else:
                 print('请输入菜单上的编号。')
         except (EOFError, KeyboardInterrupt):
@@ -484,6 +518,9 @@ def cli():
     find.add_argument('--type', choices=TABLES)
     find.add_argument('--all', action='store_true')
     commands.add_parser('show').add_argument('selector')
+    if (APP / 'scripts' / 'design.py').is_file():
+        from scripts.design import arguments
+        arguments(commands.add_parser('design', help='读中文需求，选择前端积木与示例'))
     output = commands.add_parser('export')
     output.add_argument('selectors', nargs='+')
     output.add_argument('--out', type=Path)
@@ -510,6 +547,9 @@ def cli():
             case 'rebuild': rebuild(root)
             case 'check': check(root)
             case 'menu': menu(root)
+            case 'design':
+                from scripts.design import execute
+                execute(root,args)
             case 'search': search(root, args.query, args.kind, args.tag, args.type, args.all)
             case 'show': show(root, args.selector)
             case 'export': export(root, args.selectors, args.out, args.checks_out, args.required_only)
