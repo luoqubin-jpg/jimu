@@ -10,20 +10,36 @@ function classify(db,brief,style="auto") {
   const R=db.rules,q0=brief.trim();
   if(!q0 || Array.from(q0).length>3000) throw Error("请输入 1 至 3000 字需求");
   if(style!=="auto" && !Object.hasOwn(db.profiles,style)) throw Error("未知设计方向");
-  const q=q0.replace(/\n/g,"，").normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+  let q=q0.replace(/\n/g,"，").normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+  const clauses=q.split(new RegExp(R.flags.decisionBreak,"u"));
+  const pending=clauses.some(s=>hitPattern(R.flags.candidate,s));
+  const retained=clauses.filter(s=>!hitPattern(R.flags.declined,s)&&!hitPattern(R.flags.candidate,s));
+  if(retained.length!==clauses.length)q=retained.join("，");
   const hit=(k,text=q)=>hitPattern(R.flags[k],text);
-  const positive=q.split(new RegExp(R.flags.parts,"u")).map(p=>p.replace(new RegExp(R.flags.negPrefix,"u"),"")).filter(p=>p && !hit("neg",p));
+  const positive=[];
+  let chosen="";
+  for(const raw of q.split(new RegExp(R.flags.parts,"u"))){
+    const part=raw.replace(new RegExp(R.flags.negPrefix,"u"),"");
+    const label=part.replace(new RegExp(R.flags.stylePrefix,"u"),"");
+    if(label!==part){
+      const key=Object.keys(db.profiles).find(k=>label===k||label===db.profiles[k].name||
+        hitPattern("^(?:"+R.styles[k]+")$",label));
+      if(key){chosen=key;continue;}
+    }
+    if(part&&(!hit("neg",part)||hit("keptFeature",part)))positive.push(part);
+  }
   const active=positive.join("，");
   const focus=active.split(new RegExp(R.flags.focus,"u")).at(-1)||active;
   const narrow=positive.some(p=>hit("explicitEdit",p))||hit("forceOff");
   let local=(hit("edit",active)||hit("pinned")||narrow)&&!hit("wide")&&!hit("bad");
   if(hit("newPage",active)&&!narrow)local=false;
   const printOnly=(hit("static",active)&&!hit("web",active))||hit("brochure",active);
-  const protect=hit("onlybiz")||(hit("noBody")&&!printOnly)||(hit("nonui",active)&&!hit("web",active));
+  const protect=!q.replace(/，/g,"")||hit("onlybiz")||(hit("noBody")&&!printOnly)||(hit("nonui",active)&&!hit("web",active));
   const mode=protect?"none":printOnly&&!(local&&!hit("brochure"))?"print":local?"edit":"page";
   const flat=hit("flat")||mode==="print"||mode==="none";
-  const flags=["noimg","offline","touch","preserve","keepcolor","outsideUI","noform","submit"].filter(k=>hit(k))
+  const flags=["noimg","offline","touch","preserve","keepcolor","outsideUI","noform","submit","confirmed","keeplayout"].filter(k=>hit(k))
     .concat(["dark","light","clean","rare"].filter(k=>hit(k,active)));
+  if(pending)flags.push("candidate");
   if(flat)flags.push("flat");
   const findTask=id=>R.tasks.find(t=>t.id===id);
   let task=findTask("generic"),score=0,why=[];
@@ -35,13 +51,13 @@ function classify(db,brief,style="auto") {
   if(mode==="print")task=findTask("poster");
   if(task.id==="exhibit"&&hit("noform"))task=findTask("gallery");
   for(const [tid,pattern,sub] of R.pairs) if(task.id===tid&&hitPattern(pattern,active))task=findTask(sub);
-  let look=Object.keys(R.styles).find(k=>hitPattern(R.styles[k],active))||task.style;
+  let look=chosen||Object.keys(R.styles).find(k=>hitPattern(R.styles[k],active))||task.style;
   if(style!=="auto")look=style;
   let refs=[],base="";
   if(mode==="none") look="";
   else if(mode==="edit"){
     look="";
-    let target=hit("secondary",active)?active:focus;
+    let target=hit("confirmed")||!hit("secondary",active)?focus:active;
     if(hit("forceOff")&&!target)target=q;
     if(hit("gameLink",target))flags.push("gameLink");
     for(const item of R.local){
@@ -90,6 +106,8 @@ function assemble(db,plan){
   const {flags,mode}=plan,has=k=>flags.includes(k),task=R.tasks.find(x=>x.id===plan.task);
   const lines=(...args)=>args.filter(Boolean).join("\n");
   const parts=["# 前端执行单 · "+R.names[mode],plan.brief,w.start,w[mode]],checks=[];
+  if(has("candidate"))parts.push(w.candidate);
+  if(has("confirmed")&&mode!=="none")parts.push(w.confirmed);
   if(mode==="none"){
     if(has("outsideUI"))parts.push(w.outsideUI);
     checks.push("仅验证目标功能与原页面无变化。");
@@ -115,7 +133,10 @@ function assemble(db,plan){
     }
     const cross=task.style!==plan.style||task.id==="generic";
     const motif=R.motifs.find(m=>m.id===plan.motif)?.line;
-    if(mode==="print"){
+    if(has("keeplayout")){
+      parts.push(lines("## 保留版式",w.keeplayout,mode==="print"?w.static:w.hierarchy));
+      checks.push(mode==="print"?w.posterInfo:w.neutralCheck);
+    }else if(mode==="print"){
       parts.push(lines("## "+p.name,w.staticVisual,w.staticLayout,w.static));
       checks.push(w.posterInfo);
     } else {
@@ -123,9 +144,9 @@ function assemble(db,plan){
         lines("## "+p.name,w.visual,p.focus,p.type,p.grid,p.mobile,w.hierarchy));
       checks.push(cross?w.neutralCheck:p.check);
     }
-    if(motif)parts.push(motif);
-    parts.push(has("noimg")?(mode==="print"?w.staticNoimg:w.noimg):mode==="print"||cross?w.staticArt:p.art);
-    parts.push(mode==="print"?w.staticAvoid:cross?w.inform:p.avoid);
+    if(motif&&!has("keeplayout"))parts.push(motif);
+    parts.push(has("noimg")?(mode==="print"?w.staticNoimg:w.noimg):has("keeplayout")?w.inform:mode==="print"||cross?w.staticArt:p.art);
+    if(!has("keeplayout"))parts.push(mode==="print"?w.staticAvoid:cross?w.inform:p.avoid);
     if(has("keepcolor")||has("preserve"))parts.push(w.keep);
     else {
       const palette=has("dark")?R.dark:has("light")?R.light:p.colors;
@@ -154,7 +175,7 @@ function filesFor(db,plan){
     const folder=db.records[ref].path+"/";
     for(const [key,text] of Object.entries(db.files)){
       if(!key.startsWith(folder))continue;
-      if(key.endsWith("demo.html")&&(plan.mode!=="page"||plan.flags.includes("flat")))continue;
+      if(key.endsWith("demo.html")&&(plan.mode!=="page"||plan.flags.includes("flat")||plan.flags.includes("keeplayout")))continue;
       if(key.endsWith("TOKENS.css")&&["preserve","keepcolor","dark","light"].some(t=>plan.flags.includes(t)))continue;
       if(key.endsWith("CHECKS.md"))tests.push("## "+ref+"\n\n"+text.trim());
       out[key]=text;

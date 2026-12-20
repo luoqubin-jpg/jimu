@@ -101,6 +101,30 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(plan["refs"],["ui-feedback@1"])
         self.assertIn("目标路由",design.assemble(self.db,plan))
 
+    def test_pass_on_confirmed_choices(self):
+        for text in (
+            "已定古城导览，沿用城市画报，放弃小游戏，离线使用",
+            "音乐节网页，排除：找物小游戏、报名表、地图联动。只展示节目单",
+            "古城导览，小游戏方案已否决",
+        ):
+            plan=self.select(text)
+            self.assertFalse(any(r.startswith("game-") for r in plan["refs"]),text)
+            self.assertFalse(set(design.GAME_KIT)&design.package(self.db,plan).keys())
+            self.assertIn(text,design.assemble(self.db,plan))
+        excluded=self.select("音乐节网页，排除：找物小游戏、报名表、地图联动。只展示节目单")
+        self.assertFalse(any(r.startswith(("event-registration-","reception-map-")) for r in excluded["refs"]))
+        plan=self.select("方案已确认，做音乐节预约网页，已定配色和布局，请直接实现")
+        prompt=design.assemble(self.db,plan)
+        self.assertNotIn("建议色值",prompt)
+        self.assertIn(self.db["rules"]["words"]["keeplayout"],prompt)
+        self.assertNotIn(self.db["profiles"]["poster"]["grid"],prompt)
+        self.assertFalse(any(f.endswith("TOKENS.css") for f in design.package(self.db,plan)))
+        self.assertNotIn("dark",self.select("产品详情网页，放弃深色模式")["flags"])
+        self.assertNotIn("flat",self.select("展览预约，已选图录展陈，已否决方案：无动画海报")["flags"])
+        text="已选报名方案和按钮动画，本次只改标题字体和间距"
+        self.assertEqual(set(self.select(text)["refs"]),{"ui-type@1","ui-layout@1"})
+        self.assertIn(self.db["rules"]["words"]["confirmed"],design.assemble(self.db,self.select(text)))
+
     def test_export_no_collision(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/"交给 AI.zip"

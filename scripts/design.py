@@ -84,11 +84,29 @@ def classify(db, brief, style="auto"):
     if style not in ("auto",*db["profiles"]):
         raise ValueError("未知设计方向 "+style)
     q=re.sub(r"\s+","",unicodedata.normalize("NFKC",query.replace("\n","，")).lower())
+    # 保留需求原话。被否决的分句不参与功能、视觉或约束匹配。
+    clauses=re.split(flags["decisionBreak"],q)
+    pending=any(re.search(flags["candidate"],s) for s in clauses)
+    retained=[s for s in clauses if not re.search(flags["declined"],s) and not re.search(flags["candidate"],s)]
+    if len(retained)!=len(clauses):
+        q="，".join(retained)
     def hit(k,s=q):
         return bool(re.search(flags[k],s))
     parts=[p for p in re.split(flags["parts"],q) if p]
     parts=[re.sub(flags["negPrefix"],"",p) for p in parts]
-    positive=[p for p in parts if p and not hit("neg",p)]
+    # 视觉方向可以跨行业使用。单列的“风格选清晰工作台”不应把预约改成后台。
+    chosen=""
+    positive=[]
+    for part in parts:
+        label=re.sub(flags["stylePrefix"],"",part)
+        if label!=part:
+            key=next((k for k,meta in db["profiles"].items()
+                      if label in (k,meta["name"]) or re.fullmatch(R["styles"][k],label)),None)
+            if key:
+                chosen=key
+                continue
+        if part and (not hit("neg",part) or hit("keptFeature",part)):
+            positive.append(part)
     active="，".join(positive)
     focus=re.split(flags["focus"],active)[-1] or active
     narrow=any(hit("explicitEdit",p) for p in positive) or hit("forceOff")
@@ -96,11 +114,13 @@ def classify(db, brief, style="auto"):
     if hit("newPage",active) and not narrow:
         local=False
     print_only=(hit("static",active) and not hit("web",active)) or hit("brochure",active)
-    protected=(hit("onlybiz") or (hit("noBody") and not print_only) or (hit("nonui",active) and not hit("web",active)))
+    protected=(not q.strip("，") or hit("onlybiz") or (hit("noBody") and not print_only) or (hit("nonui",active) and not hit("web",active)))
     mode="none" if protected else "print" if print_only and not (local and not hit("brochure")) else "edit" if local else "page"
     flat=hit("flat") or mode in ("print","none")
-    tags=[k for k in ["noimg","offline","touch","preserve","keepcolor","outsideUI","noform","submit"] if hit(k)]
+    tags=[k for k in ["noimg","offline","touch","preserve","keepcolor","outsideUI","noform","submit","confirmed","keeplayout"] if hit(k)]
     tags.extend(k for k in ["dark","light","clean","rare"] if hit(k,active))
+    if pending:
+        tags.append("candidate")
     if flat:
         tags.append("flat")
     scores=[]
@@ -119,7 +139,7 @@ def classify(db, brief, style="auto"):
     for tid,pattern,substitute in R.get("pairs",[]):
         if task["id"]==tid and re.search(pattern,active):
             task=tasks[substitute]
-    look=next((k for k,pattern in R["styles"].items() if re.search(pattern,active)),task["style"])
+    look=chosen or next((k for k,pattern in R["styles"].items() if re.search(pattern,active)),task["style"])
     if style!="auto":
         look=style
     refs=[]
@@ -128,7 +148,7 @@ def classify(db, brief, style="auto"):
         look=""
     elif mode=="edit":
         look=""
-        target=active if hit("secondary",active) else focus
+        target=focus if hit("confirmed") or not hit("secondary",active) else active
         if hit("forceOff") and not target:
             target=q
         if hit("gameLink",target):
@@ -205,6 +225,10 @@ def assemble(db, plan):
     p=db["profiles"].get(plan["style"])
     parts=["# 前端执行单 · "+R["names"][mode],plan["brief"],w["start"],w[mode]]
     checks=[]
+    if "candidate" in tags:
+        parts.append(w["candidate"])
+    if "confirmed" in tags and mode!="none":
+        parts.append(w["confirmed"])
     if mode=="none":
         if "outsideUI" in tags:
             parts.append(w["outsideUI"])
@@ -234,7 +258,10 @@ def assemble(db, plan):
                 checks.append(w["gameCheck"])
         cross=task["style"]!=plan["style"] or task["id"]=="generic"
         motif=next((m["line"] for m in R["motifs"] if m["id"]==plan["motif"]),"")
-        if mode=="print":
+        if "keeplayout" in tags:
+            parts.append(lines("## 保留版式",w["keeplayout"],w["static"] if mode=="print" else w["hierarchy"]))
+            checks.append(w["posterInfo"] if mode=="print" else w["neutralCheck"])
+        elif mode=="print":
             parts.append(lines("## "+p["name"],w["staticVisual"],w["staticLayout"],w["static"]))
             checks.append(w["posterInfo"])
         else:
@@ -243,15 +270,18 @@ def assemble(db, plan):
             else:
                 parts.append(lines("## "+p["name"],w["visual"],p["focus"],p["type"],p["grid"],p["mobile"],w["hierarchy"]))
             checks.append(w["neutralCheck"] if cross else p["check"])
-        if motif:
+        if motif and "keeplayout" not in tags:
             parts.append(motif)
         if "noimg" in tags:
             parts.append(w["staticNoimg" if mode=="print" else "noimg"])
+        elif "keeplayout" in tags:
+            parts.append(w["inform"])
         elif mode=="print" or cross:
             parts.append(w["staticArt"])
         else:
             parts.append(p["art"])
-        parts.append(w["staticAvoid"] if mode=="print" else w["inform"] if cross else p["avoid"])
+        if "keeplayout" not in tags:
+            parts.append(w["staticAvoid"] if mode=="print" else w["inform"] if cross else p["avoid"])
         if "keepcolor" in tags or "preserve" in tags:
             parts.append(w["keep"])
         else:
@@ -289,7 +319,7 @@ def package(db,plan):
         for path,body in db["files"].items():
             if not path.startswith(folder):
                 continue
-            if path.endswith("demo.html") and (plan["mode"]!="page" or "flat" in plan["flags"]):
+            if path.endswith("demo.html") and (plan["mode"]!="page" or "flat" in plan["flags"] or "keeplayout" in plan["flags"]):
                 continue
             if path.endswith("TOKENS.css") and any(s in plan["flags"] for s in ("preserve","keepcolor","dark","light")):
                 continue
@@ -330,7 +360,7 @@ def export_guide(root, included):
     if not tasks and not looks:
         return "## 局部改动\n\n"+w["edit"],"# 局部回归\n\n"+w["localcheck"]
     p=looks[0] if len(looks)==1 else db["profiles"][tasks[0]["style"]] if tasks and not looks else {}
-    text=lines("## 前端设计要求",w["page"],w["visual"],
+    text=lines("## 前端设计要求",w["page"],w["confirmed"],w["visual"],
                p.get("focus"),p.get("grid"),p.get("mobile"),w["ink"],w["hierarchy"],w["motion"],
                "仅在订单要求网页或界面时执行。仅静态或指定了禁动效时，直接使用静态终态。")
     return text,lines("# 前端回归",w["verify"],w["finish"])

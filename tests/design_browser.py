@@ -166,11 +166,15 @@ def check_studio(page,output):
     with page.expect_download() as event:
         loc("#refPanel .guide").click()
     assert event.value.path().read_text(encoding="utf8")==db["files"]["elements/ui-object/v1/demo.html"]
-    for q in ("古城导览，附找物小游戏","现有首页只加一个小游戏入口","只改标题字号，保留品牌色","做个美术馆预约页面，没有图片，不要动效","音乐节海报，竖版","请给产品官网做材质选择","只改报警时间","做一个简洁的展览网站，<img src=x onerror=print()>"):
+    for q in ("已定展览预约，风格选节奏海报，配色已定，放弃小游戏","已确定古城导览，布局已定，保留报名","古城导览，附找物小游戏","现有首页只加一个小游戏入口","只改标题字号，保留品牌色","做个美术馆预约页面，没有图片，不要动效","音乐节海报，竖版","请给产品官网做材质选择","只改报警时间","做一个简洁的展览网站，<img src=x onerror=print()>"):
         loc("#brief").fill(q)
         expect(loc("#zip")).to_be_disabled()
         loc("#run").click()
         plan=design.classify(db,q)
+        if "keeplayout" in plan["flags"]:
+            expect(loc("#hint")).to_contain_text("保留已定版式")
+        elif "keepcolor" in plan["flags"] and plan["mode"]=="page":
+            expect(loc("#hint")).to_contain_text("沿用指定配色")
         loc("[data-tab=prompt]").click()
         assert loc("#text").text_content()==design.assemble(db,plan),q
         assert not loc("#text img").count()

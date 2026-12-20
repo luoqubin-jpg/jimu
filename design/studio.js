@@ -45,14 +45,14 @@ function briefPanel(){
   add(el,"span",R.names[plan.mode],"kicker");
   if(plan.mode==="none"){
     add(el,"h2","界面保持原样");
-    add(el,"p",R.words.none);
+    add(el,"p",plan.flags.includes("candidate")?R.words.candidate:R.words.none);
     if(plan.flags.includes("outsideUI"))add(el,"p",R.words.outsideUI);
     return;
   }
   if(plan.mode==="print"){
     add(el,"h2",db.profiles[plan.style].name+" · 平面稿");
     add(el,"p",R.motifs.find(m=>m.id===plan.motif)?.line||R.words.staticArt,"lead");
-    add(el,"h3","主次与比例");add(el,"p",R.words.staticLayout);
+    add(el,"h3","主次与比例");add(el,"p",plan.flags.includes("keeplayout")?R.words.keeplayout:R.words.staticLayout);
     add(el,"h3","出稿检查");add(el,"p",R.words.static);
     return;
   }
@@ -82,7 +82,10 @@ function details(p,task){
   add(el,"p",plan.mode==="page"?task.flow:R.words[plan.mode]);
   if(plan.flags.includes("flat")&&plan.mode==="page")add(el,"p",R.words.off);
   if(plan.mode==="page"&&plan.refs.includes("game-result-replay@1"))add(el,"p",R.words.gameKit.split("\n").at(-1));
-  if(plan.mode==="page"&&p)add(el,"p","视觉方向为"+p.name+"。"+p.focus);
+  if(plan.flags.includes("candidate"))add(el,"p",R.words.candidate);
+  if(plan.mode!=="none"&&plan.flags.includes("confirmed"))add(el,"p",R.words.confirmed);
+  if(plan.flags.includes("keeplayout")&&p)add(el,"p",R.words.keeplayout);
+  else if(plan.mode==="page"&&p)add(el,"p","视觉方向为"+p.name+"。"+p.focus);
   add(el,"h3","本次选用 "+plan.refs.length+" 个版本");
   for(const ref of plan.refs){
     const r=db.records[ref],box=add(el,"details","","record"),s=add(box,"summary");
@@ -111,6 +114,12 @@ function render(reset=true){
   $("purpose").textContent=demo?task.name:plan.mode==="print"?"静态稿":plan.refs.length+" 个版本";
   $("try").textContent=demo?(flat?"静态反馈示意 · 方案包不附带动画样例":"示例可操作 · "+p.tryIt):plan.mode==="print"?"按实际尺寸核对成品，不套网页控件。":"只取点名的组件，不引入整页主题。";
   $("hint").textContent=editing?"当前保留原有视觉。换成整页需求后，可重新选方向。":demo?"切换方向仅调整视觉。示例可操作，执行单保留实际需求。":"当前为平面设计。只生成版式建议与出稿检查。";
+  if(demo&&plan.flags.includes("keeplayout")){
+    $("hint").textContent="保留已定版式。右侧仅作交互参考，方案包不附整页示例。";
+    $("try").textContent="参考操作 · "+p.tryIt;
+  }else if(demo&&plan.flags.includes("keepcolor")){
+    $("hint").textContent="沿用指定配色。示例颜色仅供预览，方案包不附示例色板。";
+  }
   $("see").textContent=demo?"页面示例":plan.mode==="print"?"排版建议":"改动范围";
   $("total").textContent=plan.refs.length;
   $("text").textContent=JimuDesign.assemble(db,plan);
@@ -203,7 +212,8 @@ $("help").onclick=()=>{
     ["2　选视觉，核对功能","页面示例展示可运行的原创交互，不会自动生成订单成品。点视觉方向只换视觉建议。打开积木清单看选中的业务案例和组件。遇到错误匹配，直接补充需求，重新匹配。"],
     ["3　复制或打包","“复制给 AI”包含原话、实现要求和检查项。需要实际代码时选“下载方案包”，把 ZIP 与目标项目分开存放。让 AI 先读包内 AGENTS.md。不能读 ZIP 就解压并传入指令、选中的示例和对应代码。"],
     ["4　小改动写清楚范围","可写“只换标题字体，别动配色”。局部调整不会附带整页示例。若不需要动画，直接写“不要动效”。写“只改报警时间”会保留现有界面。"],
-    ["5　保护订单资料","匹配在本页完成。导出包包含你输入的原话。交给外部服务前请去除姓名、未公开资料和密钥。关闭页面后不保存输入。"]
+    ["5　接着已定方案做","写成“已定展览预约，风格选节奏海报，配色已定，放弃小游戏”。请把放弃的选项单独写一行。只改局部时，写清本次只改哪一处。"],
+    ["6　保护订单资料","匹配在本页完成。导出包包含你输入的原话。交给外部服务前请去除姓名、未公开资料和密钥。关闭页面后不保存输入。"]
   ]){add(el,"h3",title);add(el,"p",text);}
 };
 $("close").onclick=()=>$("dialog").close();
